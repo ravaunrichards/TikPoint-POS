@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TfrxReport Version="4.3" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.AllowEdit="False" PreviewOptions.Buttons="1369" PreviewOptions.Zoom="1" PreviewOptions.ZoomMode="zmPageWidth" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="38417.4558931597" ReportOptions.Description.Text="" ReportOptions.LastChange="39730.7043341204" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end." StoreInDFM="False" OnStartReport="frxReport1OnStartReport" PropData="044C656674023C03546F70020408446174617365747301010C4B00000020446174615365743D2244617461466F726D2E66727844424461746173657452656769737465722220446174615365744E616D653D2266727844424461746173657452656769737465722200010C4A00000020446174615365743D2266727844424461746173657453616C657353756D6D6172792220446174615365744E616D653D2266727844424461746173657453616C657353756D6D6172792200010C4C00000020446174615365743D2266727844424461746173657453616C657353756D6D617279322220446174615365744E616D653D2266727844424461746173657453616C657353756D6D61727932220000095661726961626C657301010C0C000000204E616D653D22204E65772200010C11000000204E616D653D225374617274446174652200010C10000000204E616D653D2253746F7044617465220000055374796C650100">
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="Page1" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" PaperWidth="215.9" PaperHeight="279.4" PaperSize="1" LeftMargin="7.62" RightMargin="7.62" TopMargin="7.62" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" LargeDesignHeight="True" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="ReportTitle1" Height="65.8" Left="0" Top="18.89765" Width="758.4004898">
+      <TfrxMemoView Name="Memo5" Left="2" Top="0" Width="333" Height="16" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial Black" Font.Style="0" ParentFont="False" Text="[frxDBDatasetRegister.&#34;CompanyName&#34;]"/>
+      <TfrxMemoView Name="Memo6" Left="2" Top="36" Width="56" Height="28" AutoWidth="True" Text="From :&#13;&#10;To     :"/>
+      <TfrxMemoView Name="Memo1" Left="63" Top="35.8" Width="361" Height="29" AutoWidth="True" Text="[StartDate #d mmm dd, yyyy]&#13;&#10;[StopDate #d mmm dd, yyyy]"/>
+      <TfrxMemoView Name="Memo24" Left="2" Top="18.8" Width="297.84261" Height="16" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="CASH & CARD RECONCILIATION"/>
+      <TfrxMemoView Name="Memo25" Align="baRight" Left="586.4004898" Top="0.800000000000001" Width="172" Height="12.2" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Printed [Date] [Time]"/>
+    </TfrxReportTitle>
+    <TfrxPageHeader Name="PageHeader1" Height="17.6" Left="0" Top="105.82684" Width="758.4004898" PrintChildIfInvisible="True" PrintOnFirstPage="False">
+      <TfrxMemoView Name="Memo23" Align="baRight" Left="586.4004898" Top="0.400000000000006" Width="172" Height="12.2" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Page [Page#] of [TotalPages#]"/>
+    </TfrxPageHeader>
+    <TfrxMasterData Name="MasterData1" Height="0" Left="0" Top="230.55133" Width="758.4004898" ColumnWidth="0" ColumnGap="0" DataSet="frxDBDatasetSalesSummary" DataSetName="frxDBDatasetSalesSummary" KeepChild="True" KeepFooter="True" KeepHeader="True" PrintChildIfInvisible="True" PrintIfDetailEmpty="True" RowCount="0"/>
+    <TfrxHeader Name="Header1" Height="22.67718" Left="0" Top="185.19697" Width="758.4004898" PrintChildIfInvisible="True">
+      <TfrxMemoView Name="Memo2" Left="3.84" Top="0" Width="95.71415" Height="19.11812" Visible="False" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Station: [frxDBDatasetSalesSummary.&#34;Station&#34;]"/>
+      <TfrxMemoView Name="Memo3" Left="173.78141" Top="0" Width="115.87415" Height="19.11812" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Amount"/>
+      <TfrxMemoView Name="Memo7" Left="309.78141" Top="0" Width="115.87415" Height="19.11812" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Actual"/>
+      <TfrxMemoView Name="Memo8" Left="445.78141" Top="0" Width="115.87415" Height="19.11812" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Variance"/>
+    </TfrxHeader>
+    <TfrxFooter Name="Footer1" Height="2.88" Left="0" Top="279.68522" Width="758.4004898"/>
+    <TfrxMasterData Name="MasterData2" Height="1.92" Left="0" Top="253.22851" Width="758.4004898" ColumnWidth="0" ColumnGap="0" DataSet="frxDBDatasetSalesSummary2" DataSetName="frxDBDatasetSalesSummary2" PrintChildIfInvisible="True" PrintIfDetailEmpty="True" RowCount="0"/>
+    <TfrxReportSummary Name="ReportSummary1" Height="831.36" Left="0" Top="343.93723" Width="758.4004898">
+      <TfrxShapeView Name="Shape22" Left="61.16" Top="499" Width="348" Height="28"/>
+      <TfrxShapeView Name="Shape1" Left="61.16" Top="471" Width="348" Height="28"/>
+      <TfrxShapeView Name="Shape2" Left="135.16" Top="331" Width="126" Height="251.94295"/>
+      <TfrxShapeView Name="Shape3" Left="61.16" Top="307" Width="348" Height="24"/>
+      <TfrxShapeView Name="Shape4" Left="61.16" Top="527" Width="348" Height="28"/>
+      <TfrxMemoView Name="Memo4" Left="175.96334" Top="4.55905999999999" Width="115.26778" Height="179.03154" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="0" HAlign="haRight" LineSpacing="4" ParentFont="False" WordWrap="False" Text="[IIF(COUNT(MasterData2) &#62; 0,SUM(&#60;frxDBDatasetSalesSummary.&#34;CashPayment&#34;&#62;, MasterData1) +  SUM(&#60;frxDBDatasetSalesSummary2.&#34;CashPayment&#34;&#62;, MasterData2), SUM(&#60;frxDBDatasetSalesSummary.&#34;CashPayment&#34;&#62;, MasterData1) ) #n%2.2n]&#13;&#10;&#13;&#10;[SUM(&#60;frxDBDatasetSalesSummary.&#34;Change&#34;&#62; ) #n%2.2n]&#13;&#10;&#13;&#10;[IIF(COUNT(MasterData2) &#62; 0,SUM(&#60;frxDBDatasetSalesSummary.&#34;DebitCardPayment&#34;&#62;, MasterData1) + SUM(&#60;frxDBDatasetSalesSummary2.&#34;DebitCardPayment&#34;&#62;, MasterData2),SUM(&#60;frxDBDatasetSalesSummary.&#34;DebitCardPayment&#34;&#62;, MasterData1)) #n%2.2n]&#13;&#10;&#13;&#10;[IIF(COUNT(MasterData2) &#62; 0,SUM(&#60;frxDBDatasetSalesSummary.&#34;CreditCardPayment&#34;&#62;, MasterData1) + SUM(&#60;frxDBDatasetSalesSummary2.&#34;CreditCardPayment&#34;&#62;, MasterData2),SUM(&#60;frxDBDatasetSalesSummary.&#34;CreditCardPayment&#34;&#62;, MasterData1)) #n%2.2n]&#13;&#10;&#13;&#10;[IIF(COUNT(MasterData2) &#62; 0,SUM(&#60;frxDBDatasetSalesSummary.&#34;ChequePayment&#34;&#62;, MasterData1) + SUM(&#60;frxDBDatasetSalesSummary2.&#34;ChequePayment&#34;&#62;, MasterData2),SUM(&#60;frxDBDatasetSalesSummary.&#34;ChequePayment&#34;&#62;, MasterData1)) #n%2.2n]"/>
+      <TfrxMemoView Name="Memo9" Left="73.15227" Top="3.55905999999999" Width="92.03154" Height="182.03154" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="0" LineSpacing="4" ParentFont="False" Text="Cash&#13;&#10;&#13;&#10;Change&#13;&#10;&#13;&#10;Debit Card&#13;&#10;&#13;&#10;Credit Card&#13;&#10;&#13;&#10;Cheque"/>
+      <TfrxMemoView Name="Memo10" Left="176.96334" Top="208.37013" Width="111.26778" Height="19.11812" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" Text="[IIF(COUNT(MasterData2) &#62; 0,SUM(&#60;frxDBDatasetSalesSummary.&#34;CashPayment&#34;&#62;,MasterData1) + SUM(&#60;frxDBDatasetSalesSummary2.&#34;CashPayment&#34;&#62;,MasterData2) - SUM(&#60;frxDBDatasetSalesSummary.&#34;Change&#34;&#62;,MasterData1) + SUM(&#60;frxDBDatasetSalesSummary.&#34;DebitCardPayment&#34;&#62;,MasterData1) + SUM(&#60;frxDBDatasetSalesSummary2.&#34;DebitCardPayment&#34;&#62;,MasterData2) + SUM(&#60;frxDBDatasetSalesSummary.&#34;CreditCardPayment&#34;&#62;,MasterData1) + SUM(&#60;frxDBDatasetSalesSummary2.&#34;CreditCardPayment&#34;&#62;,MasterData2) + SUM(&#60;frxDBDatasetSalesSummary.&#34;ChequePayment&#34;&#62;,MasterData1) + SUM(&#60;frxDBDatasetSalesSummary2.&#34;ChequePayment&#34;&#62;,MasterData2),SUM(&#60;frxDBDatasetSalesSummary.&#34;CashPayment&#34;&#62;,MasterData1) - SUM(&#60;frxDBDatasetSalesSummary.&#34;Change&#34;&#62;,MasterData1) + SUM(&#60;frxDBDatasetSalesSummary.&#34;DebitCardPayment&#34;&#62;,MasterData1) + SUM(&#60;frxDBDatasetSalesSummary.&#34;CreditCardPayment&#34;&#62;,MasterData1) + SUM(&#60;frxDBDatasetSalesSummary.&#34;ChequePayment&#34;&#62;,MasterData1)) #n%2.2n]"/>
+      <TfrxMemoView Name="Memo11" Left="74.15227" Top="208.37013" Width="88.03154" Height="19.11812" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="Grand Total"/>
+      <TfrxShapeView Name="Shape5" Left="310.16" Top="0" Width="116" Height="28"/>
+      <TfrxShapeView Name="Shape6" Left="310.16" Top="41" Width="116" Height="28"/>
+      <TfrxShapeView Name="Shape7" Left="309.16" Top="81" Width="116" Height="28"/>
+      <TfrxShapeView Name="Shape8" Left="308.16" Top="120" Width="116" Height="28"/>
+      <TfrxShapeView Name="Shape9" Left="308.16" Top="160" Width="116" Height="28"/>
+      <TfrxLineView Name="Line1" Left="73.16" Top="198" Width="490" Height="0" Frame.Style="fsDouble" Frame.Typ="4"/>
+      <TfrxShapeView Name="Shape10" Left="446.16" Top="0" Width="116" Height="28"/>
+      <TfrxShapeView Name="Shape11" Left="446.16" Top="41" Width="116" Height="28"/>
+      <TfrxShapeView Name="Shape12" Left="445.16" Top="81" Width="116" Height="28"/>
+      <TfrxShapeView Name="Shape13" Left="444.16" Top="120" Width="116" Height="28"/>
+      <TfrxShapeView Name="Shape14" Left="444.16" Top="160" Width="116" Height="28"/>
+      <TfrxShapeView Name="Shape15" Left="308.16" Top="204" Width="116" Height="28"/>
+      <TfrxShapeView Name="Shape16" Left="444.16" Top="204" Width="116" Height="28"/>
+      <TfrxMemoView Name="Memo12" Left="74.16" Top="588.69295" Width="113" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="DEBIT CARD"/>
+      <TfrxMemoView Name="Memo13" Left="95.16" Top="309" Width="292" Height="16" CharSpacing="7" Font.Charset="1" Font.Color="0" Font.Height="-15" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="CASH SPECIFICATION"/>
+      <TfrxShapeView Name="Shape17" Left="61.16" Top="331" Width="348" Height="28"/>
+      <TfrxShapeView Name="Shape18" Left="61.16" Top="359" Width="348" Height="28"/>
+      <TfrxShapeView Name="Shape19" Left="61.16" Top="387" Width="348" Height="28"/>
+      <TfrxShapeView Name="Shape20" Left="61.16" Top="415" Width="348" Height="28"/>
+      <TfrxShapeView Name="Shape21" Left="61.16" Top="443" Width="348" Height="28"/>
+      <TfrxMemoView Name="Memo14" Left="143.16" Top="335" Width="80" Height="242.91342" DisplayFormat.DecimalSeparator="." Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="0" LineSpacing="12" ParentFont="False" Text="x $1,000&#13;&#10;x $500&#13;&#10;x $100&#13;&#10;x $50&#13;&#10;x $20&#13;&#10;x $10&#13;&#10;x $5&#13;&#10;x $1&#13;&#10;COINS"/>
+      <TfrxMemoView Name="Memo15" Left="57.6" Top="706.8" Width="252.4" Height="92" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="Date: ____________________&#13;&#10;&#13;&#10;&#13;&#10;Sign: ____________________"/>
+      <TfrxShapeView Name="Shape23" Left="61.16" Top="555" Width="348" Height="28"/>
+      <TfrxShapeView Name="Shape24" Left="61.16" Top="583" Width="348" Height="28"/>
+      <TfrxLineView Name="Line2" Left="261.16" Top="528" Width="0" Height="110" Frame.Typ="1"/>
+      <TfrxShapeView Name="Shape25" Left="61.16" Top="611" Width="348" Height="28"/>
+      <TfrxMemoView Name="Memo16" Left="74.16" Top="616.69295" Width="126" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="CREDIT CARD"/>
+      <TfrxMemoView Name="Memo17" Left="74.16" Top="644.69295" Width="80" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="CHEQUES"/>
+      <TfrxMemoView Name="Memo18" Left="75.16" Top="671.69295" Width="80" Height="18" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="TOTAL"/>
+      <TfrxShapeView Name="Shape26" Left="477.04" Top="307.04" Width="205.92" Height="24"/>
+      <TfrxMemoView Name="Memo19" Left="495.68" Top="309.04" Width="172.96" Height="16" CharSpacing="2" Font.Charset="1" Font.Color="0" Font.Height="-15" Font.Name="Arial" Font.Style="0" ParentFont="False" WordWrap="False" Text="CHEQUE NUMBERS"/>
+      <TfrxShapeView Name="Shape27" Left="477.04" Top="331.04" Width="205.92" Height="223.84"/>
+      <TfrxMemoView Name="Memo20" Left="381.04" Top="706.4" Width="371.44" Height="115.04" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="0" LineSpacing="10" ParentFont="False" Text="Note: _________________________________&#13;&#10;______________________________________&#13;&#10;______________________________________&#13;&#10;______________________________________"/>
+      <TfrxShapeView Name="Shape28" Left="61.22248" Top="639.24057" Width="348" Height="28"/>
+      <TfrxShapeView Name="Shape29" Left="61.22248" Top="667.19728" Width="348" Height="28"/>
+    </TfrxReportSummary>
+  </TfrxReportPage>
+</TfrxReport>

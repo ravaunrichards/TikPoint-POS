@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TfrxReport Name="" Version="3.18" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.AllowEdit="False" PreviewOptions.Buttons="1369" PreviewOptions.Zoom="1" PreviewOptions.ZoomMode="zmPageWidth" PrintOptions.Printer="Default" ReportOptions.CreateDate="38417.4558931597" ReportOptions.Description.Text="" ReportOptions.LastChange="38934.4278199074" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end." StoreInDFM="False" OnStartReport="frxReport1OnStartReport" PropData="044C656674023C03546F70020408446174617365747301010C4B00000020446174615365743D2244617461466F726D2E66727844424461746173657452656769737465722220446174615365744E616D653D2266727844424461746173657452656769737465722200010C4A00000020446174615365743D2266727844424461746173657453616C657353756D6D6172792220446174615365744E616D653D2266727844424461746173657453616C657353756D6D617279220000095661726961626C657301010C0C000000204E616D653D22204E65772200010C11000000204E616D653D225374617274446174652200010C10000000204E616D653D2253746F7044617465220000055374796C650100">
+  <TfrxReportPage Name="Page1" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" PaperWidth="215.9" PaperHeight="279.4" PaperSize="1" LeftMargin="7.62" RightMargin="7.62" TopMargin="7.62" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="ReportTitle1" Height="16" Left="0" Top="18.89765" Width="758.4004898">
+      <TfrxMemoView Name="Memo5" Left="2" Top="0" Width="333" Height="16" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial Black" Font.Style="0" ParentFont="False" Text="[frxDBDatasetRegister.&#34;CompanyName&#34;]"/>
+    </TfrxReportTitle>
+    <TfrxMasterData Name="MasterData1" Height="16.2" Left="0" Top="234.33086" Width="758.4004898" ColumnWidth="0" ColumnGap="0" DataSet="frxDBDatasetSalesSummary" DataSetName="frxDBDatasetSalesSummary" PrintChildIfInvisible="True" PrintIfDetailEmpty="True" RowCount="0">
+      <TfrxMemoView Name="Memo34" Left="151.03154" Top="0" Width="49.76376" Height="16" DataSetName="frxDBDatasetSalesJournal" Text="[frxDBDatasetSalesSummary.&#34;InvoiceNumber&#34;]"/>
+      <TfrxMemoView Name="Memo35" Left="2" Top="0" Width="62.66141" Height="16" DataSetName="frxDBDatasetSalesJournal" Text="[frxDBDatasetSalesSummary.&#34;DateTime&#34;]"/>
+      <TfrxMemoView Name="Memo36" Left="440.32282" Top="0" Width="80" Height="16" DataSetName="frxDBDatasetSalesJournal" HAlign="haRight" Text="[frxDBDatasetSalesSummary.&#34;Total&#34; #n%2.2n ]"/>
+      <TfrxMemoView Name="Memo37" Left="70.51175" Top="0" Width="74.2047" Height="16" DataSetName="frxDBDatasetSalesJournal" Text="[frxDBDatasetSalesSummary.&#34;Station&#34;]"/>
+      <TfrxMemoView Name="Memo38" Left="358.10235" Top="0" Width="80" Height="16" DataSetName="frxDBDatasetSalesJournal" HAlign="haRight" Text="[frxDBDatasetSalesSummary.&#34;Discount&#34; #n%2.2n ]"/>
+      <TfrxMemoView Name="Memo39" Left="273.88188" Top="0" Width="80" Height="16" DataSetName="frxDBDatasetSalesJournal" HAlign="haRight" Text="[frxDBDatasetSalesSummary.&#34;SubTotal&#34; #n%2.2n]"/>
+      <TfrxMemoView Name="Memo40" Left="524.8188" Top="0.199999999999989" Width="82.11812" Height="16" DataSetName="frxDBDatasetSalesJournal" HAlign="haRight" Text="[frxDBDatasetSalesSummary.&#34;Tax&#34; #n%2.2n ]"/>
+      <TfrxMemoView Name="Memo41" Left="614.47248" Top="0" Width="76.44094" Height="16" DataSetName="frxDBDatasetSalesJournal" HAlign="haRight" Text="[frxDBDatasetSalesSummary.&#34;NetTotal&#34; #n%2.2n]"/>
+      <TfrxMemoView Name="Memo42" Left="205.09462" Top="0" Width="64.88188" Height="16" DataSetName="frxDBDatasetSalesJournal" Text="[frxDBDatasetSalesSummary.&#34;Type&#34;]"/>
+      <TfrxMemoView Name="Memo43" Left="696.43352" Top="0" Width="61.32282" Height="16" DataSetName="frxDBDatasetSalesJournal" Text="[frxDBDatasetSalesSummary.&#34;PaymentType&#34;]"/>
+    </TfrxMasterData>
+    <TfrxPageFooter Name="PageFooter1" Height="4.64" Left="0" Top="355.27582" Width="758.4004898"/>
+    <TfrxHeader Name="Header1" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Height="84" Left="0" ParentFont="False" Top="128.50402" Width="758.4004898" PrintChildIfInvisible="True" ReprintOnNewPage="True">
+      <TfrxMemoView Name="Memo8" Left="148.25201" Top="61.77952756" Width="55.10235" Height="16" Text="Trans. #"/>
+      <TfrxMemoView Name="Memo9" Left="0" Top="61.77952756" Width="62.66141" Height="16" Text="Date"/>
+      <TfrxMemoView Name="Memo10" Left="445.10235" Top="61.77952756" Width="74" Height="16" HAlign="haRight" Text="Total"/>
+      <TfrxLineView Name="Line2" Align="baWidth" Left="0" Top="82" Width="758.4004898" Height="0" Frame.Typ="4"/>
+      <TfrxMemoView Name="Memo14" Left="67.73222" Top="61.77952756" Width="76.2047" Height="16" Text="Station"/>
+      <TfrxMemoView Name="Memo16" Left="529.32282" Top="61.77952756" Width="77.77953" Height="16" HAlign="haRight" Text="Tax"/>
+      <TfrxMemoView Name="Memo18" Left="280.44094" Top="61.77952756" Width="74" Height="16" HAlign="haRight" Text="Sub Total"/>
+      <TfrxMemoView Name="Memo19" Left="359.32282" Top="61.77952756" Width="74" Height="16" HAlign="haRight" Text="Gl. Disc."/>
+      <TfrxMemoView Name="Memo26" Left="616.30705" Top="61.77952756" Width="74" Height="16" HAlign="haRight" Text="Net"/>
+      <TfrxMemoView Name="Memo28" Left="207.87415" Top="61.77952756" Width="70.22047" Height="16" Text="Type"/>
+      <TfrxMemoView Name="Memo31" Left="695.43352" Top="61.77953" Width="58.88188" Height="16" Text="Payment"/>
+      <TfrxMemoView Name="Memo1" Left="2" Top="24.2" Width="56" Height="28" AutoWidth="True" Text="From :&#13;&#10;To     :"/>
+      <TfrxMemoView Name="Memo2" Left="62" Top="24" Width="361" Height="29" AutoWidth="True" Text="[StartDate #d mmm dd, yyyy]&#13;&#10;[StopDate #d mmm dd, yyyy]"/>
+      <TfrxMemoView Name="Memo3" Left="2" Top="0" Width="158" Height="16" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="AUDIT LIST"/>
+      <TfrxMemoView Name="Memo4" Align="baRight" Left="586.4004898" Top="0" Width="172" Height="12.2" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Printed [Date] [Time]"/>
+    </TfrxHeader>
+    <TfrxFooter Name="Footer1" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Height="21.77953" Left="0" ParentFont="False" Top="272.12616" Width="758.4004898">
+      <TfrxMemoView Name="Memo12" Left="524.76376" Top="2" Width="81" Height="16" HAlign="haRight" Text="[SUM(&#60;frxDBDatasetSalesSummary.&#34;Tax&#34;&#62;,MasterData1) #n%2.2n]"/>
+      <TfrxMemoView Name="Memo13" Left="1" Top="2" Width="127.30705" Height="16" Text="Total Transactions : [COUNT(MasterData1)]"/>
+      <TfrxLineView Name="Line1" Align="baWidth" Left="0" Top="0" Width="758.4004898" Height="0" Frame.Style="fsDouble" Frame.Typ="4"/>
+      <TfrxMemoView Name="Memo7" Left="441.88188" Top="2" Width="78.16141" Height="16" HAlign="haRight" Text="[SUM(&#60;frxDBDatasetSalesSummary.&#34;Total&#34;&#62;,MasterData1) #n%2.2n]"/>
+      <TfrxMemoView Name="Memo11" Left="356.66141" Top="2" Width="80.44094" Height="16" HAlign="haRight" Text="[SUM(&#60;frxDBDatasetSalesSummary.&#34;Discount&#34;&#62;,MasterData1) #n%2.2n]"/>
+      <TfrxMemoView Name="Memo22" Left="275.22047" Top="2" Width="78.94094" Height="16" HAlign="haRight" Text="[SUM(&#60;frxDBDatasetSalesSummary.&#34;SubTotal&#34;&#62;,MasterData1) #n%2.2n]"/>
+      <TfrxMemoView Name="Memo30" Left="612.28386" Top="1.77953000000002" Width="78.44094" Height="16" HAlign="haRight" Text="[SUM(&#60;frxDBDatasetSalesSummary.&#34;NetTotal&#34;&#62;,MasterData1) #n%2.2n]"/>
+      <TfrxMemoView Name="Memo33" Left="150.28355" Top="1.77953000000002" Width="99.30705" Height="16" Text="Grand Totals :"/>
+    </TfrxFooter>
+    <TfrxPageHeader Name="PageHeader1" Height="12.6" Left="0" Top="56.69295" Width="758.4004898" PrintOnFirstPage="False">
+      <TfrxMemoView Name="Memo23" Align="baRight" Left="586.4004898" Top="0.399999999999999" Width="172" Height="12.2" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Page [Page#] of [TotalPages#]"/>
+    </TfrxPageHeader>
+  </TfrxReportPage>
+</TfrxReport>

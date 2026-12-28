@@ -1,0 +1,11 @@
+Alter TABLE Supplier
+Add if not exists      "LastPurchaseDate" TIMESTAMP,
+Add if not exists      "LastPurchaseAmount" MONEY,
+Add if not exists      "LastPurchaseNumber" INTEGER,
+Add if not exists      "LastGoodsReceiveDate" TIMESTAMP,
+Add if not exists      "LastGoodsReceiveAmount" MONEY,
+Add if not exists      "LastGoodsReceiveNumber" INTEGER,
+Add if not exists      "Balance" MONEY,
+Add if not exists      "LastPaymentDate" TIMESTAMP,
+Add if not exists      "LastPaymentAmount" MONEY,
+Add if not exists      "LastPaymentNumber" INTEGER,

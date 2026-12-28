@@ -1,0 +1,1 @@
+delete from Station where StationName = 'MIKOTECH1'

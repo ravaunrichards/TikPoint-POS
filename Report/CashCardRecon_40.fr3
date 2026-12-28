@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TfrxReport Name="" Version="3.15" DotMatrixReport="True" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="1369" PreviewOptions.Zoom="1" PreviewOptions.ZoomMode="zmPageWidth" PrintOptions.Printer="Default" ReportOptions.CreateDate="38598.7825627431" ReportOptions.Description.Text="" ReportOptions.LastChange="38598.8005425231" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end." StoreInDFM="False" PropData="044C656674023C03546F70020408446174617365747301010C5700000020446174615365743D2244617461466F726D2E66727844424461746173657450726F6772616D4F7074696F6E732220446174615365744E616D653D2266727844424461746173657450726F6772616D4F7074696F6E732200010C4B00000020446174615365743D2244617461466F726D2E66727844424461746173657452656769737465722220446174615365744E616D653D2266727844424461746173657452656769737465722200010C4A00000020446174615365743D2266727844424461746173657453616C657353756D6D6172792220446174615365744E616D653D2266727844424461746173657453616C657353756D6D617279220000095661726961626C657301010C16000000204E616D653D22204E65772043617465676F7279312200010C11000000204E616D653D225374617274446174652200010C10000000204E616D653D2253746F7044617465220000055374796C650100">
+  <TfrxDMPPage Name="Page1" PaperWidth="101.599934383376" PaperHeight="278.87065322937" PaperSize="256" LeftMargin="0" RightMargin="0" TopMargin="0" BottomMargin="4.49791376176403" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="" FontStyle="0">
+    <TfrxReportTitle Name="ReportTitle1" Height="102" Left="0" Top="17" Width="384">
+      <TfrxDMPMemoView Name="DMPMemo2" Left="0" Top="0" Width="384" Height="17" FontStyle="0" HAlign="haCenter" Memo.Text="[frxDBDatasetProgramOptions.&#34;ReceiptHeader1&#34;]" ParentFont="False" WordWrap="False"/>
+      <TfrxDMPMemoView Name="DMPMemo6" Left="76.8" Top="68" Width="316.8" Height="34" Memo.Text="[StartDate #d mmm dd, yyyy, hh:mm:ss am/pm]&#13;&#10;[StopDate #d mmm dd, yyyy, hh:mm:ss am/pm]"/>
+      <TfrxDMPMemoView Name="DMPMemo7" Left="0" Top="68" Width="67.2" Height="34" Memo.Text="From&#13;&#10;To"/>
+      <TfrxDMPMemoView Name="DMPMemo10" Left="0" Top="34" Width="230.4" Height="17" FontStyle="4" Memo.Text="CASH CARD REPORT" ParentFont="False"/>
+      <TfrxDMPMemoView Name="DMPMemo11" Left="0" Top="51" Width="211.2" Height="17" AutoWidth="True" Memo.Text="Printed [Date] [Time]"/>
+    </TfrxReportTitle>
+    <TfrxMasterData Name="MasterData1" Height="0" Left="0" Top="238" Width="384" ColumnWidth="0" ColumnGap="0" DataSet="frxDBDatasetSalesSummary" DataSetName="frxDBDatasetSalesSummary" RowCount="0"/>
+    <TfrxGroupHeader Name="GroupHeader1" Height="34" Left="0" Top="187" Width="384" Condition="frxDBDatasetSalesSummary.&#34;Station&#34;">
+      <TfrxDMPMemoView Name="DMPMemo5" Left="0" Top="0" Width="259.2" Height="17" Memo.Text="Station: [frxDBDatasetSalesSummary.&#34;Station&#34;]"/>
+    </TfrxGroupHeader>
+    <TfrxGroupFooter Name="GroupFooter1" Height="323" Left="0" Top="255" Width="384">
+      <TfrxDMPMemoView Name="DMPMemo3" Left="0" Top="0" Width="115.2" Height="119" Memo.Text="Cash       :&#13;&#10;Change     :&#13;&#10;Debit Card :&#13;&#10;Cheque     :&#13;&#10;Credit Card:&#13;&#10;===========&#13;&#10;GRAND TOTAL:"/>
+      <TfrxDMPMemoView Name="DMPMemo4" Left="115.2" Top="0" Width="86.4" Height="119" HAlign="haRight" Memo.Text="[SUM(&#60;frxDBDatasetSalesSummary.&#34;CashPayment&#34;&#62;,MasterData1) #n%2.2n]&#13;&#10;[SUM(&#60;frxDBDatasetSalesSummary.&#34;Change&#34;&#62;,MasterData1) #n%2.2n]&#13;&#10;[SUM(&#60;frxDBDatasetSalesSummary.&#34;DebitCardPayment&#34;&#62;,MasterData1) #n%2.2n]&#13;&#10;[SUM(&#60;frxDBDatasetSalesSummary.&#34;CreditCardPayment&#34;&#62;,MasterData1) #n%2.2n]&#13;&#10;[SUM(&#60;frxDBDatasetSalesSummary.&#34;ChequePayment&#34;&#62;,MasterData1) #n%2.2n]&#13;&#10;======================&#13;&#10;[SUM(&#60;frxDBDatasetSalesSummary.&#34;CashPayment&#34;&#62;,MasterData1) - SUM(&#60;frxDBDatasetSalesSummary.&#34;Change&#34;&#62;,MasterData1) + SUM(&#60;frxDBDatasetSalesSummary.&#34;DebitCardPayment&#34;&#62;,MasterData1) + SUM(&#60;frxDBDatasetSalesSummary.&#34;CreditCardPayment&#34;&#62;,MasterData1) + SUM(&#60;frxDBDatasetSalesSummary.&#34;ChequePayment&#34;&#62;,MasterData1) #n%2.2f]" WordWrap="False"/>
+      <TfrxDMPMemoView Name="DMPMemo8" Left="0" Top="170" Width="115.2" Height="119" Memo.Text="Cash       :&#13;&#10;Change     :&#13;&#10;Debit Card :&#13;&#10;Cheque     :&#13;&#10;Credit Card:&#13;&#10;===========&#13;&#10;GRAND TOTAL:"/>
+      <TfrxDMPMemoView Name="DMPMemo9" Left="115.2" Top="170" Width="86.4" Height="119" HAlign="haRight" Memo.Text="________________&#13;&#10;________________&#13;&#10;________________&#13;&#10;________________&#13;&#10;________________&#13;&#10;================&#13;&#10;________________" WordWrap="False"/>
+    </TfrxGroupFooter>
+    <TfrxHeader Name="Header1" Height="17" Left="0" Top="153" Width="384"/>
+    <TfrxFooter Name="Footer1" Height="136" Left="0" Top="595" Width="384">
+      <TfrxDMPMemoView Name="DMPMemo1" Left="0" Top="0" Width="96" Height="119" Memo.Text="."/>
+    </TfrxFooter>
+  </TfrxDMPPage>
+</TfrxReport>

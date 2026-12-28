@@ -1,0 +1,3908 @@
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=35% ;
+[Disk monitor] : Available to user=291394994176, Total on disk=319546191872, Free total on disk=291394994176 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 192.168.251.123
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 35 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-05-26 18:40:05  ....................Data Module Create.
+2022-05-26 18:40:05  ....................Choose Company Profile...
+2022-05-26 18:40:18  ....................Open Database...
+2022-05-26 18:40:18  Data Path: C:\Program Files\AccuPoint\Data\Sample Wholesale
+2022-05-26 18:40:18  ....................Session Security...
+2022-05-26 18:40:18  ....................First Beep...
+2022-05-26 18:40:18  ............................... Data Access Restriction
+2022-05-26 18:40:18  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=33% ;
+[Disk monitor] : Available to user=291393302528, Total on disk=319546191872, Free total on disk=291393302528 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 192.168.251.123
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 34 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-05-26 18:41:00  ....................Data Module Create.
+2022-05-26 18:41:00  ....................Choose Company Profile...
+2022-05-26 18:41:55  ....................Open Database...
+2022-05-26 18:41:55  Data Path: C:\Program Files\AccuPoint\Data\Sample Hardware
+2022-05-26 18:41:55  ....................Session Security...
+2022-05-26 18:41:55  ....................First Beep...
+2022-05-26 18:41:55  ............................... Data Access Restriction
+2022-05-26 18:41:55  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=34% ;
+[Disk monitor] : Available to user=291393929216, Total on disk=319546191872, Free total on disk=291393929216 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 192.168.251.123
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 34 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-05-26 18:42:48  ....................Data Module Create.
+2022-05-26 18:42:49  ....................Choose Company Profile...
+2022-05-26 18:42:58  ....................Open Database...
+2022-05-26 18:42:58  Data Path: C:\DELPHI\Delphi Projects\AccuPoint\Database Files\SAMPLE MEAT SHOP
+2022-05-26 18:42:58  ....................Session Security...
+2022-05-26 18:42:58  ....................First Beep...
+2022-05-26 18:42:58  ............................... Data Access Restriction
+2022-05-26 18:42:58  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=41% ;
+[Disk monitor] : Available to user=291369201664, Total on disk=319546191872, Free total on disk=291369201664 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 192.168.251.123
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 41 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-05-26 18:43:50  ....................Data Module Create.
+2022-05-26 18:43:50  ....................Choose Company Profile...
+2022-05-26 18:53:26  ....................Open Database...
+2022-05-26 18:53:26  Data Path: C:\Program Files (x86)\AccuPoint\Data\PSRA
+2022-05-26 18:53:26  ....................Session Security...
+2022-05-26 18:53:26  ....................First Beep...
+2022-05-26 18:53:26  Station
+2022-05-26 18:53:26  InvoiceFilter
+2022-05-26 18:53:26  User
+2022-05-26 18:53:26  UserAccess
+2022-05-26 18:53:26  UserGroup
+2022-05-26 18:53:26  InventoryBreakFilter
+2022-05-26 18:53:26 ................................Count: 273
+2022-05-26 18:53:26  InventoryBarcodeFilter
+2022-05-26 18:53:26 ................................Count: 0
+2022-05-26 18:53:26  InventoryConversion
+2022-05-26 18:53:27 ................................Count: 227
+2022-05-26 18:53:27  InventoryFilter
+2022-05-26 18:53:27 ................................Count: 8622
+2022-05-26 18:53:27  InvoiceStatusFilter
+2022-05-26 18:53:27  InvoiceDetailFilter
+2022-05-26 18:53:27  InvoiceDetailSerialFilter
+2022-05-26 18:53:27  ServiceFilter
+2022-05-26 18:53:27  InvoiceReturnsFilter
+2022-05-26 18:53:27  InventoryHistory
+2022-05-26 18:53:27  PurchaseFilter
+2022-05-26 18:53:27  PurchaseDetail
+2022-05-26 18:53:27  Quotation
+2022-05-26 18:53:27  QuotationDetail
+2022-05-26 18:53:27  Payment
+2022-05-26 18:53:27  Payable
+2022-05-26 18:53:27  GoodsReceive
+2022-05-26 18:53:28  Adjustment
+2022-05-26 18:53:28  DeliveryDetail
+2022-05-26 18:53:28  CashTake
+2022-05-26 18:53:28  Department
+2022-05-26 18:53:28  Tax
+2022-05-26 18:53:28  DepartmentSearch
+2022-05-26 18:53:28  Bin
+2022-05-26 18:53:28  BinSearch
+2022-05-26 18:53:28  InventorySearch
+2022-05-26 18:53:28  InventoryBreak
+2022-05-26 18:53:28  InventoryBarcode
+2022-05-26 18:53:28  InventoryConversion
+2022-05-26 18:53:28  InventoryBreak
+2022-05-26 18:53:28  InventoryKit
+2022-05-26 18:53:28  InventoryConversion
+2022-05-26 18:53:28  CustomerSearch
+2022-05-26 18:53:29  CustomerFilter
+2022-05-26 18:53:29  Customer
+2022-05-26 18:53:29  CustomerGroup
+2022-05-26 18:53:29  CustomerHistory
+2022-05-26 18:53:29  Supplier
+2022-05-26 18:53:29  SupplierSearch
+2022-05-26 18:53:29  SupplierHistory
+2022-05-26 18:53:29  InvoiceDetailSerial
+2022-05-26 18:53:29  CustomerVoucher
+2022-05-26 18:53:29  InvoiceReturns Again
+2022-05-26 18:53:29  InvoiceStatus Again
+2022-05-26 18:53:29  InvoiceDetail Again
+2022-05-26 18:53:29  Invoice Again
+2022-05-26 18:53:29  Purchase
+2022-05-26 18:53:29  PurchaseDetail
+2022-05-26 18:53:29  ProgramOptions
+2022-05-26 18:53:30  ProgramSequence
+2022-05-26 18:53:30  GoodsReceive
+2022-05-26 18:53:30  GoodsReceiveDetail
+2022-05-26 18:53:30  Adjustment
+2022-05-26 18:53:30  AdjustmentDetail
+2022-05-26 18:53:30  Layaway
+2022-05-26 18:53:30  LayawayDetail
+2022-05-26 18:53:30  LayawayPayment
+2022-05-26 18:53:30  Transaction
+2022-05-26 18:53:30  TransactionDetail
+2022-05-26 18:53:30  Service
+2022-05-26 18:53:30  ServiceDetail
+2022-05-26 18:53:30  QuotationDetail
+2022-05-26 18:53:30  Quotation
+2022-05-26 18:53:30  Delivery
+2022-05-26 18:53:30  DeliveryDetail
+2022-05-26 18:53:31  Payment
+2022-05-26 18:53:31  Payable
+2022-05-26 18:53:31  PaidOut
+2022-05-26 18:53:31  ZeroOut
+2022-05-26 18:53:31  SalesOut
+2022-05-26 18:53:31  InventoryBarcode
+2022-05-26 18:53:31  Hold
+2022-05-26 18:53:31  HoldDetail
+2022-05-26 18:53:31  HoldDetailSerial
+2022-05-26 18:53:31  Order
+2022-05-26 18:53:31  OrderDetail
+2022-05-26 18:53:31  OrderDetailSerial
+2022-05-26 18:53:31  Inventory
+2022-05-26 18:53:31  GoodsDelivered and relating tables temp for now.
+2022-05-26 18:53:31  Registration
+2022-05-26 18:53:31  Sale
+2022-05-26 18:53:32  Promotion
+2022-05-26 18:53:32  PromotionLog
+2022-05-26 18:53:32  SnapInvoice
+2022-05-26 18:53:32  SnapInvoiceDetail
+2022-05-26 18:53:32  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1814315008, Load=53% ;
+[Disk monitor] : Available to user=290690076672, Total on disk=319546191872, Free total on disk=290690076672 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 192.168.251.123
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 53 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: OFFLINE
+
+==================================== DATA INFO ====================================
+
+2022-05-26 18:55:02  ....................Data Module Create.
+2022-05-26 18:55:02  ....................Open Database...
+2022-05-26 18:55:02  Data Path: C:\Program Files\AccuPoint\Data\Sample Wholesale
+2022-05-26 18:55:02  ....................Session Security...
+2022-05-26 18:55:02  ....................First Beep...
+2022-05-26 18:55:02  ............................... Data Access Restriction
+2022-05-26 18:55:02  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1828560896, Load=52% ;
+[Disk monitor] : Available to user=290674196480, Total on disk=319546191872, Free total on disk=290674196480 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 192.168.251.123
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 52 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: OFFLINE
+
+==================================== DATA INFO ====================================
+
+2022-05-26 18:55:44  ....................Data Module Create.
+2022-05-26 18:55:44  ....................Open Database...
+2022-05-26 18:55:45  Data Path: C:\Program Files\AccuPoint\Data\Sample Wholesale
+2022-05-26 18:55:45  ....................Session Security...
+2022-05-26 18:55:45  ....................First Beep...
+2022-05-26 18:55:45  ............................... Data Access Restriction
+2022-05-26 18:55:45  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1842323456, Load=52% ;
+[Disk monitor] : Available to user=290671636480, Total on disk=319546191872, Free total on disk=290671636480 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 192.168.251.123
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 52 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-05-26 18:56:17  ....................Data Module Create.
+2022-05-26 18:56:17  ....................Choose Company Profile...
+2022-05-26 18:56:28  ....................Open Database...
+2022-05-26 18:56:29  Data Path: C:\Program Files\AccuPoint\Data\Sample Hardware
+2022-05-26 18:56:29  ....................Session Security...
+2022-05-26 18:56:29  ....................First Beep...
+2022-05-26 18:56:29  ............................... Data Access Restriction
+2022-05-26 18:56:29  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1836732416, Load=52% ;
+[Disk monitor] : Available to user=290663710720, Total on disk=319546191872, Free total on disk=290663710720 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 192.168.251.123
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 52 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-05-26 18:57:06  ....................Data Module Create.
+2022-05-26 18:57:06  ....................Choose Company Profile...
+2022-05-26 18:57:48  ....................Open Database...
+2022-05-26 18:57:48  Data Path: C:\Program Files\AccuPoint\Data\Sample Wholesale
+2022-05-26 18:57:49  ....................Session Security...
+2022-05-26 18:57:49  ....................First Beep...
+2022-05-26 18:57:49  ............................... Data Access Restriction
+2022-05-26 18:57:49  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1894998016, Load=50% ;
+[Disk monitor] : Available to user=290664177664, Total on disk=319546191872, Free total on disk=290664177664 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 192.168.251.123
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 50 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-05-26 18:58:21  ....................Data Module Create.
+2022-05-26 18:58:21  ....................Choose Company Profile...
+2022-05-26 19:03:22  ....................Open Database...
+2022-05-26 19:03:22  Data Path: C:\Program Files\AccuPoint\Data\Sample Wholesale
+2022-05-26 19:03:22  ....................Session Security...
+2022-05-26 19:03:22  ....................First Beep...
+2022-05-26 19:03:22  ............................... Data Access Restriction
+2022-05-26 19:03:22  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1751638016, Load=54% ;
+[Disk monitor] : Available to user=290580500480, Total on disk=319546191872, Free total on disk=290580500480 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 192.168.251.123
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 54 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-05-26 19:05:42  ....................Data Module Create.
+2022-05-26 19:05:42  ....................Choose Company Profile...
+2022-05-26 19:07:46  ....................Open Database...
+2022-05-26 19:07:46  Data Path: C:\Program Files (x86)\AccuPoint\Data\03-ACCUPOINT-HARDWARE 4945
+2022-05-26 19:07:46  ....................Session Security...
+2022-05-26 19:07:46  ....................First Beep...
+2022-05-26 19:07:46  Station
+2022-05-26 19:07:47  InvoiceFilter
+2022-05-26 19:07:48  User
+2022-05-26 19:07:49  UserAccess
+2022-05-26 19:07:49  UserGroup
+2022-05-26 19:07:51  InventoryBreakFilter
+2022-05-26 19:07:51 ................................Count: 273
+2022-05-26 19:07:51  InventoryBarcodeFilter
+2022-05-26 19:07:51 ................................Count: 0
+2022-05-26 19:07:51  InventoryConversion
+2022-05-26 19:07:51 ................................Count: 227
+2022-05-26 19:07:51  InventoryFilter
+2022-05-26 19:07:51 ................................Count: 8622
+2022-05-26 19:07:51  InvoiceStatusFilter
+2022-05-26 19:07:51  InvoiceDetailFilter
+2022-05-26 19:07:52  InvoiceDetailSerialFilter
+2022-05-26 19:07:52  ServiceFilter
+2022-05-26 19:07:52  InvoiceReturnsFilter
+2022-05-26 19:07:52  InventoryHistory
+2022-05-26 19:07:52  PurchaseFilter
+2022-05-26 19:07:52  PurchaseDetail
+2022-05-26 19:07:52  Quotation
+2022-05-26 19:07:52  QuotationDetail
+2022-05-26 19:07:52  Payment
+2022-05-26 19:07:52  Payable
+2022-05-26 19:07:52  GoodsReceive
+2022-05-26 19:07:52  Adjustment
+2022-05-26 19:07:52  DeliveryDetail
+2022-05-26 19:07:52  CashTake
+2022-05-26 19:07:52  Department
+2022-05-26 19:07:52  Tax
+2022-05-26 19:07:53  DepartmentSearch
+2022-05-26 19:07:53  Bin
+2022-05-26 19:07:53  BinSearch
+2022-05-26 19:07:53  InventorySearch
+2022-05-26 19:07:53  InventoryBreak
+2022-05-26 19:07:53  InventoryBarcode
+2022-05-26 19:07:53  InventoryConversion
+2022-05-26 19:07:53  InventoryBreak
+2022-05-26 19:07:53  InventoryKit
+2022-05-26 19:07:53  InventoryConversion
+2022-05-26 19:07:53  CustomerSearch
+2022-05-26 19:07:53  CustomerFilter
+2022-05-26 19:07:53  Customer
+2022-05-26 19:07:53  CustomerGroup
+2022-05-26 19:07:53  CustomerHistory
+2022-05-26 19:07:53  Supplier
+2022-05-26 19:07:54  SupplierSearch
+2022-05-26 19:07:54  SupplierHistory
+2022-05-26 19:07:54  InvoiceDetailSerial
+2022-05-26 19:07:54  CustomerVoucher
+2022-05-26 19:07:54  InvoiceReturns Again
+2022-05-26 19:07:54  InvoiceStatus Again
+2022-05-26 19:07:54  InvoiceDetail Again
+2022-05-26 19:07:54  Invoice Again
+2022-05-26 19:07:54  Purchase
+2022-05-26 19:07:54  PurchaseDetail
+2022-05-26 19:07:54  ProgramOptions
+2022-05-26 19:07:54  ProgramSequence
+2022-05-26 19:07:54  GoodsReceive
+2022-05-26 19:07:54  GoodsReceiveDetail
+2022-05-26 19:07:54  Adjustment
+2022-05-26 19:07:54  AdjustmentDetail
+2022-05-26 19:07:55  Layaway
+2022-05-26 19:07:55  LayawayDetail
+2022-05-26 19:07:55  LayawayPayment
+2022-05-26 19:07:55  Transaction
+2022-05-26 19:07:55  TransactionDetail
+2022-05-26 19:07:55  Service
+2022-05-26 19:07:55  ServiceDetail
+2022-05-26 19:07:55  QuotationDetail
+2022-05-26 19:07:55  Quotation
+2022-05-26 19:07:55  Delivery
+2022-05-26 19:07:55  DeliveryDetail
+2022-05-26 19:07:55  Payment
+2022-05-26 19:07:55  Payable
+2022-05-26 19:07:55  PaidOut
+2022-05-26 19:07:55  ZeroOut
+2022-05-26 19:07:55  SalesOut
+2022-05-26 19:07:56  InventoryBarcode
+2022-05-26 19:07:56  Hold
+2022-05-26 19:07:56  HoldDetail
+2022-05-26 19:07:56  HoldDetailSerial
+2022-05-26 19:07:56  Order
+2022-05-26 19:07:56  OrderDetail
+2022-05-26 19:07:56  OrderDetailSerial
+2022-05-26 19:07:56  Inventory
+2022-05-26 19:07:56  GoodsDelivered and relating tables temp for now.
+2022-05-26 19:07:56  Registration
+2022-05-26 19:07:56  Sale
+2022-05-26 19:07:56  Promotion
+2022-05-26 19:07:56  PromotionLog
+2022-05-26 19:07:56  SnapInvoice
+2022-05-26 19:07:56  SnapInvoiceDetail
+2022-05-26 19:07:56  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2017046528, Load=47% ;
+[Disk monitor] : Available to user=290571554816, Total on disk=319546191872, Free total on disk=290571554816 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 192.168.251.123
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 47 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-05-26 19:17:09  ....................Data Module Create.
+2022-05-26 19:17:09  ....................Choose Company Profile...
+2022-05-26 19:19:35  ....................Open Database...
+2022-05-26 19:19:35  Data Path: C:\Program Files (x86)\AccuPoint\Data\SAMPLE HARDWARE
+2022-05-26 19:19:35  ....................Session Security...
+2022-05-26 19:19:35  ....................First Beep...
+2022-05-26 19:19:35  ............................... Data Access Restriction
+2022-05-26 19:19:35  ...............................TableRegister: Field 'NumberOfStations' not found
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2133889024, Load=44% ;
+[Disk monitor] : Available to user=290560827392, Total on disk=319546191872, Free total on disk=290560827392 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 192.168.251.123
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 44 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-05-26 19:20:17  ....................Data Module Create.
+2022-05-26 19:20:17  ....................Choose Company Profile...
+2022-05-26 19:21:52  ....................Open Database...
+2022-05-26 19:21:52  Data Path: C:\Program Files (x86)\AccuPoint\Data\00-ACCUPOINT-BLANK COMPANY 4945
+2022-05-26 19:21:52  ....................Session Security...
+2022-05-26 19:21:52  ....................First Beep...
+2022-05-26 19:21:52  Station
+2022-05-26 19:21:52  InvoiceFilter
+2022-05-26 19:21:52  User
+2022-05-26 19:21:52  UserAccess
+2022-05-26 19:21:52  UserGroup
+2022-05-26 19:21:52  InventoryBreakFilter
+2022-05-26 19:21:52 ................................Count: 0
+2022-05-26 19:21:52  InventoryBarcodeFilter
+2022-05-26 19:21:52 ................................Count: 0
+2022-05-26 19:21:52  InventoryConversion
+2022-05-26 19:21:52 ................................Count: 0
+2022-05-26 19:21:53  InventoryFilter
+2022-05-26 19:21:53 ................................Count: 2
+2022-05-26 19:21:53  InvoiceStatusFilter
+2022-05-26 19:21:53  InvoiceDetailFilter
+2022-05-26 19:21:53  InvoiceDetailSerialFilter
+2022-05-26 19:21:53  ServiceFilter
+2022-05-26 19:21:53  InvoiceReturnsFilter
+2022-05-26 19:21:53  InventoryHistory
+2022-05-26 19:21:53  PurchaseFilter
+2022-05-26 19:21:53  PurchaseDetail
+2022-05-26 19:21:53  Quotation
+2022-05-26 19:21:53  QuotationDetail
+2022-05-26 19:21:53  Payment
+2022-05-26 19:21:53  Payable
+2022-05-26 19:21:53  GoodsReceive
+2022-05-26 19:21:53  Adjustment
+2022-05-26 19:21:53  DeliveryDetail
+2022-05-26 19:21:53  CashTake
+2022-05-26 19:21:53  Department
+2022-05-26 19:21:54  Tax
+2022-05-26 19:21:54  DepartmentSearch
+2022-05-26 19:21:54  Bin
+2022-05-26 19:21:54  BinSearch
+2022-05-26 19:21:54  InventorySearch
+2022-05-26 19:21:54  InventoryBreak
+2022-05-26 19:21:54  InventoryBarcode
+2022-05-26 19:21:54  InventoryConversion
+2022-05-26 19:21:54  InventoryBreak
+2022-05-26 19:21:54  InventoryKit
+2022-05-26 19:21:54  InventoryConversion
+2022-05-26 19:21:54  CustomerSearch
+2022-05-26 19:21:54  CustomerFilter
+2022-05-26 19:21:54  Customer
+2022-05-26 19:21:54  CustomerGroup
+2022-05-26 19:21:54  CustomerHistory
+2022-05-26 19:21:54  Supplier
+2022-05-26 19:21:54  SupplierSearch
+2022-05-26 19:21:54  SupplierHistory
+2022-05-26 19:21:54  InvoiceDetailSerial
+2022-05-26 19:21:55  CustomerVoucher
+2022-05-26 19:21:55  InvoiceReturns Again
+2022-05-26 19:21:55  InvoiceStatus Again
+2022-05-26 19:21:55  InvoiceDetail Again
+2022-05-26 19:21:55  Invoice Again
+2022-05-26 19:21:55  Purchase
+2022-05-26 19:21:55  PurchaseDetail
+2022-05-26 19:21:55  ProgramOptions
+2022-05-26 19:21:55  ProgramSequence
+2022-05-26 19:21:55  GoodsReceive
+2022-05-26 19:21:55  GoodsReceiveDetail
+2022-05-26 19:21:55  Adjustment
+2022-05-26 19:21:55  AdjustmentDetail
+2022-05-26 19:21:55  Layaway
+2022-05-26 19:21:55  LayawayDetail
+2022-05-26 19:21:55  LayawayPayment
+2022-05-26 19:21:55  Transaction
+2022-05-26 19:21:56  TransactionDetail
+2022-05-26 19:21:56  Service
+2022-05-26 19:21:56  ServiceDetail
+2022-05-26 19:21:56  QuotationDetail
+2022-05-26 19:21:56  Quotation
+2022-05-26 19:21:56  Delivery
+2022-05-26 19:21:56  DeliveryDetail
+2022-05-26 19:21:56  Payment
+2022-05-26 19:21:56  Payable
+2022-05-26 19:21:56  PaidOut
+2022-05-26 19:21:56  ZeroOut
+2022-05-26 19:21:56  SalesOut
+2022-05-26 19:21:56  InventoryBarcode
+2022-05-26 19:21:56  Hold
+2022-05-26 19:21:56  HoldDetail
+2022-05-26 19:21:56  HoldDetailSerial
+2022-05-26 19:21:56  Order
+2022-05-26 19:21:56  OrderDetail
+2022-05-26 19:21:56  OrderDetailSerial
+2022-05-26 19:21:57  Inventory
+2022-05-26 19:21:57  GoodsDelivered and relating tables temp for now.
+2022-05-26 19:21:57  Registration
+2022-05-26 19:21:57  Sale
+2022-05-26 19:21:57  Promotion
+2022-05-26 19:21:57  PromotionLog
+2022-05-26 19:21:57  SnapInvoice
+2022-05-26 19:21:57  SnapInvoiceDetail
+2022-05-26 19:21:57  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=39% ;
+[Disk monitor] : Available to user=289244782592, Total on disk=319546191872, Free total on disk=289244782592 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 39 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: OFFLINE
+
+==================================== DATA INFO ====================================
+
+2022-05-26 19:47:30  ....................Data Module Create.
+2022-05-26 19:47:30  ....................Open Database...
+2022-05-26 19:47:30  Data Path: C:\Program Files\AccuPoint\Data\Sample Wholesale
+2022-05-26 19:47:30  ....................Session Security...
+2022-05-26 19:47:30  ....................First Beep...
+2022-05-26 19:47:30  ............................... Data Access Restriction
+2022-05-26 19:47:30  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=38% ;
+[Disk monitor] : Available to user=289116778496, Total on disk=319546191872, Free total on disk=289116778496 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 38 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: OFFLINE
+
+==================================== DATA INFO ====================================
+
+2022-05-26 19:48:10  ....................Data Module Create.
+2022-05-26 19:48:10  ....................Open Database...
+2022-05-26 19:48:10  Data Path: C:\Program Files\AccuPoint\Data\Sample Wholesale
+2022-05-26 19:48:10  ....................Session Security...
+2022-05-26 19:48:10  ....................First Beep...
+2022-05-26 19:48:10  ............................... Data Access Restriction
+2022-05-26 19:48:10  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=38% ;
+[Disk monitor] : Available to user=288913588224, Total on disk=319546191872, Free total on disk=288913588224 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 38 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-05-26 19:49:00  ....................Data Module Create.
+2022-05-26 19:49:01  ....................Choose Company Profile...
+2022-05-26 19:49:13  ....................Open Database...
+2022-05-26 19:49:13  Data Path: C:\DELPHI\Delphi Projects\AccuPoint\Database Files\SAMPLE HARDWARE 2
+2022-05-26 19:49:13  ....................Session Security...
+2022-05-26 19:49:13  ....................First Beep...
+2022-05-26 19:49:13  ............................... Data Access Restriction
+2022-05-26 19:49:13  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=38% ;
+[Disk monitor] : Available to user=288724983808, Total on disk=319546191872, Free total on disk=288724983808 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 38 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-05-26 19:49:43  ....................Data Module Create.
+2022-05-26 19:49:43  ....................Choose Company Profile...
+2022-05-26 19:51:11  ....................Open Database...
+2022-05-26 19:51:11  Data Path: C:\Program Files (x86)\AccuPoint\Data\06-ACCUPOINT-AUTO PARTS 4945
+2022-05-26 19:51:11  ....................Session Security...
+2022-05-26 19:51:11  ....................First Beep...
+2022-05-26 19:51:11  Station
+2022-05-26 19:51:11  InvoiceFilter
+2022-05-26 19:51:11  User
+2022-05-26 19:51:12  UserAccess
+2022-05-26 19:51:12  UserGroup
+2022-05-26 19:51:12  InventoryBreakFilter
+2022-05-26 19:51:12 ................................Count: 0
+2022-05-26 19:51:12  InventoryBarcodeFilter
+2022-05-26 19:51:12 ................................Count: 0
+2022-05-26 19:51:12  InventoryConversion
+2022-05-26 19:51:12 ................................Count: 0
+2022-05-26 19:51:12  InventoryFilter
+2022-05-26 19:51:12 ................................Count: 13
+2022-05-26 19:51:12  InvoiceStatusFilter
+2022-05-26 19:51:12  InvoiceDetailFilter
+2022-05-26 19:51:12  InvoiceDetailSerialFilter
+2022-05-26 19:51:12  ServiceFilter
+2022-05-26 19:51:13  InvoiceReturnsFilter
+2022-05-26 19:51:13  InventoryHistory
+2022-05-26 19:51:13  PurchaseFilter
+2022-05-26 19:51:13  PurchaseDetail
+2022-05-26 19:51:13  Quotation
+2022-05-26 19:51:13  QuotationDetail
+2022-05-26 19:51:13  Payment
+2022-05-26 19:51:13  Payable
+2022-05-26 19:51:13  GoodsReceive
+2022-05-26 19:51:13  Adjustment
+2022-05-26 19:51:13  DeliveryDetail
+2022-05-26 19:51:13  CashTake
+2022-05-26 19:51:13  Department
+2022-05-26 19:51:13  Tax
+2022-05-26 19:51:13  DepartmentSearch
+2022-05-26 19:51:13  Bin
+2022-05-26 19:51:14  BinSearch
+2022-05-26 19:51:14  InventorySearch
+2022-05-26 19:51:14  InventoryBreak
+2022-05-26 19:51:14  InventoryBarcode
+2022-05-26 19:51:14  InventoryConversion
+2022-05-26 19:51:14  InventoryBreak
+2022-05-26 19:51:14  InventoryKit
+2022-05-26 19:51:14  InventoryConversion
+2022-05-26 19:51:14  CustomerSearch
+2022-05-26 19:51:14  CustomerFilter
+2022-05-26 19:51:14  Customer
+2022-05-26 19:51:14  CustomerGroup
+2022-05-26 19:51:14  CustomerHistory
+2022-05-26 19:51:14  Supplier
+2022-05-26 19:51:14  SupplierSearch
+2022-05-26 19:51:14  SupplierHistory
+2022-05-26 19:51:15  InvoiceDetailSerial
+2022-05-26 19:51:15  CustomerVoucher
+2022-05-26 19:51:15  InvoiceReturns Again
+2022-05-26 19:51:15  InvoiceStatus Again
+2022-05-26 19:51:15  InvoiceDetail Again
+2022-05-26 19:51:15  Invoice Again
+2022-05-26 19:51:15  Purchase
+2022-05-26 19:51:15  PurchaseDetail
+2022-05-26 19:51:15  ProgramOptions
+2022-05-26 19:51:15  ProgramSequence
+2022-05-26 19:51:15  GoodsReceive
+2022-05-26 19:51:15  GoodsReceiveDetail
+2022-05-26 19:51:15  Adjustment
+2022-05-26 19:51:15  AdjustmentDetail
+2022-05-26 19:51:15  Layaway
+2022-05-26 19:51:15  LayawayDetail
+2022-05-26 19:51:16  LayawayPayment
+2022-05-26 19:51:16  Transaction
+2022-05-26 19:51:16  TransactionDetail
+2022-05-26 19:51:16  Service
+2022-05-26 19:51:16  ServiceDetail
+2022-05-26 19:51:16  QuotationDetail
+2022-05-26 19:51:16  Quotation
+2022-05-26 19:51:16  Delivery
+2022-05-26 19:51:16  DeliveryDetail
+2022-05-26 19:51:16  Payment
+2022-05-26 19:51:16  Payable
+2022-05-26 19:51:16  PaidOut
+2022-05-26 19:51:16  ZeroOut
+2022-05-26 19:51:16  SalesOut
+2022-05-26 19:51:16  InventoryBarcode
+2022-05-26 19:51:16  Hold
+2022-05-26 19:51:17  HoldDetail
+2022-05-26 19:51:17  HoldDetailSerial
+2022-05-26 19:51:17  Order
+2022-05-26 19:51:17  OrderDetail
+2022-05-26 19:51:17  OrderDetailSerial
+2022-05-26 19:51:17  Inventory
+2022-05-26 19:51:17  GoodsDelivered and relating tables temp for now.
+2022-05-26 19:51:17  Registration
+2022-05-26 19:51:17  Sale
+2022-05-26 19:51:17  Promotion
+2022-05-26 19:51:17  PromotionLog
+2022-05-26 19:51:17  SnapInvoice
+2022-05-26 19:51:17  SnapInvoiceDetail
+2022-05-26 19:51:17  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1986080768, Load=48% ;
+[Disk monitor] : Available to user=288033669120, Total on disk=319546191872, Free total on disk=288033669120 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 192.168.251.123
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 48 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-05-26 20:09:44  ....................Data Module Create.
+2022-05-26 20:09:44  ....................Choose Company Profile...
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1775493120, Load=54% ;
+[Disk monitor] : Available to user=287611023360, Total on disk=319546191872, Free total on disk=287611023360 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 192.168.251.123
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 54 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: C:\Program Files (x86)\AccuPoint\AccuPoint.exe
+Parameters: OFFLINE
+
+==================================== DATA INFO ====================================
+
+2022-05-26 20:12:48  ....................Data Module Create.
+2022-05-26 20:12:49  ....................Open Database...
+2022-05-26 20:12:49  Data Path: C:\Program Files\AccuPoint\Data\Sample Wholesale
+2022-05-26 20:12:49  ....................Session Security...
+2022-05-26 20:12:49  ....................First Beep...
+2022-05-26 20:12:49  ............................... Data Access Restriction
+2022-05-26 20:12:49  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=34% ;
+[Disk monitor] : Available to user=103164870656, Total on disk=1000200990720, Free total on disk=103164870656 ;
+Computer Name  : DESKTOP-SS5ODL8
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Timoya Burke
+Platform Info  : Windows NT
+Date Format    : d/M/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 34 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+Send To OneNote 2010
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: F:\All Folders\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-03-09 22:23:42  ....................Data Module Create.
+2022-03-09 22:23:42  ....................Choose Company Profile...
+2022-03-09 22:23:59  ....................Open Database...
+2022-03-09 22:23:59  Data Path: C:\Program Files (x86)\AccuPoint\Data\04-ACCUPOINT-SUPERMARKET 4945
+2022-03-09 22:23:59  ....................Session Security...
+2022-03-09 22:23:59  ....................First Beep...
+2022-03-09 22:24:00  ............................... Data Access Restriction
+2022-03-09 22:24:00  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=34% ;
+[Disk monitor] : Available to user=103164866560, Total on disk=1000200990720, Free total on disk=103164866560 ;
+Computer Name  : DESKTOP-SS5ODL8
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Timoya Burke
+Platform Info  : Windows NT
+Date Format    : d/M/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 34 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+Send To OneNote 2010
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: F:\All Folders\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-03-09 22:24:34  ....................Data Module Create.
+2022-03-09 22:24:34  ....................Choose Company Profile...
+2022-03-09 22:25:19  ....................Open Database...
+2022-03-09 22:25:19  Data Path: F:\All Folders\AccuPoint\Data\03-ACCUPOINT-HARDWARE 4945
+2022-03-09 22:25:20  ....................Session Security...
+2022-03-09 22:25:20  ....................First Beep...
+2022-03-09 22:25:20  Station
+2022-03-09 22:25:20  InvoiceFilter
+2022-03-09 22:25:20  User
+2022-03-09 22:25:20  UserAccess
+2022-03-09 22:25:20  UserGroup
+2022-03-09 22:25:20  InventoryBreakFilter
+2022-03-09 22:25:20 ................................Count: 273
+2022-03-09 22:25:20  InventoryBarcodeFilter
+2022-03-09 22:25:20 ................................Count: 0
+2022-03-09 22:25:20  InventoryConversion
+2022-03-09 22:25:20 ................................Count: 227
+2022-03-09 22:25:20  InventoryFilter
+2022-03-09 22:25:20 ................................Count: 8622
+2022-03-09 22:25:20  InvoiceStatusFilter
+2022-03-09 22:25:20  InvoiceDetailFilter
+2022-03-09 22:25:21  InvoiceDetailSerialFilter
+2022-03-09 22:25:21  ServiceFilter
+2022-03-09 22:25:21  InvoiceReturnsFilter
+2022-03-09 22:25:21  InventoryHistory
+2022-03-09 22:25:21  PurchaseFilter
+2022-03-09 22:25:21  PurchaseDetail
+2022-03-09 22:25:21  Quotation
+2022-03-09 22:25:21  QuotationDetail
+2022-03-09 22:25:21  Payment
+2022-03-09 22:25:21  Payable
+2022-03-09 22:25:21  GoodsReceive
+2022-03-09 22:25:21  Adjustment
+2022-03-09 22:25:21  DeliveryDetail
+2022-03-09 22:25:21  CashTake
+2022-03-09 22:25:21  Department
+2022-03-09 22:25:21  Tax
+2022-03-09 22:25:22  DepartmentSearch
+2022-03-09 22:25:22  Bin
+2022-03-09 22:25:22  BinSearch
+2022-03-09 22:25:22  InventorySearch
+2022-03-09 22:25:22  InventoryBreak
+2022-03-09 22:25:22  InventoryBarcode
+2022-03-09 22:25:22  InventoryConversion
+2022-03-09 22:25:22  InventoryBreak
+2022-03-09 22:25:22  InventoryKit
+2022-03-09 22:25:22  InventoryConversion
+2022-03-09 22:25:22  CustomerSearch
+2022-03-09 22:25:22  CustomerFilter
+2022-03-09 22:25:22  Customer
+2022-03-09 22:25:22  CustomerGroup
+2022-03-09 22:25:22  CustomerHistory
+2022-03-09 22:25:22  Supplier
+2022-03-09 22:25:23  SupplierSearch
+2022-03-09 22:25:23  SupplierHistory
+2022-03-09 22:25:23  InvoiceDetailSerial
+2022-03-09 22:25:23  CustomerVoucher
+2022-03-09 22:25:23  InvoiceReturns Again
+2022-03-09 22:25:23  InvoiceStatus Again
+2022-03-09 22:25:23  InvoiceDetail Again
+2022-03-09 22:25:23  Invoice Again
+2022-03-09 22:25:23  Purchase
+2022-03-09 22:25:23  PurchaseDetail
+2022-03-09 22:25:23  ProgramOptions
+2022-03-09 22:25:23  ProgramSequence
+2022-03-09 22:25:23  GoodsReceive
+2022-03-09 22:25:23  GoodsReceiveDetail
+2022-03-09 22:25:23  Adjustment
+2022-03-09 22:25:23  AdjustmentDetail
+2022-03-09 22:25:24  Layaway
+2022-03-09 22:25:24  LayawayDetail
+2022-03-09 22:25:24  LayawayPayment
+2022-03-09 22:25:24  Transaction
+2022-03-09 22:25:24  TransactionDetail
+2022-03-09 22:25:24  Service
+2022-03-09 22:25:24  ServiceDetail
+2022-03-09 22:25:24  QuotationDetail
+2022-03-09 22:25:24  Quotation
+2022-03-09 22:25:24  Delivery
+2022-03-09 22:25:24  DeliveryDetail
+2022-03-09 22:25:24  Payment
+2022-03-09 22:25:24  Payable
+2022-03-09 22:25:24  PaidOut
+2022-03-09 22:25:24  ZeroOut
+2022-03-09 22:25:24  SalesOut
+2022-03-09 22:25:25  InventoryBarcode
+2022-03-09 22:25:25  Hold
+2022-03-09 22:25:25  HoldDetail
+2022-03-09 22:25:25  HoldDetailSerial
+2022-03-09 22:25:25  Order
+2022-03-09 22:25:25  OrderDetail
+2022-03-09 22:25:25  OrderDetailSerial
+2022-03-09 22:25:25  Inventory
+2022-03-09 22:25:25  GoodsDelivered and relating tables temp for now.
+2022-03-09 22:25:25  Registration
+2022-03-09 22:25:25  Sale
+2022-03-09 22:25:25  Promotion
+2022-03-09 22:25:25  PromotionLog
+2022-03-09 22:25:25  SnapInvoice
+2022-03-09 22:25:25  SnapInvoiceDetail
+2022-03-09 22:25:25  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=34% ;
+[Disk monitor] : Available to user=103164850176, Total on disk=1000200990720, Free total on disk=103164850176 ;
+Computer Name  : DESKTOP-SS5ODL8
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Timoya Burke
+Platform Info  : Windows NT
+Date Format    : d/M/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 34 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+Send To OneNote 2010
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: F:\All Folders\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-03-09 22:26:39  ....................Data Module Create.
+2022-03-09 22:26:39  ....................Choose Company Profile...
+2022-03-09 22:26:51  ....................Open Database...
+2022-03-09 22:26:51  Data Path: F:\All Folders\AccuPoint\Data\03-ACCUPOINT-HARDWARE 4945
+2022-03-09 22:26:51  ....................Session Security...
+2022-03-09 22:26:51  ....................First Beep...
+2022-03-09 22:26:51  Station
+2022-03-09 22:26:51  InvoiceFilter
+2022-03-09 22:26:52  User
+2022-03-09 22:26:52  UserAccess
+2022-03-09 22:26:52  UserGroup
+2022-03-09 22:26:52  InventoryBreakFilter
+2022-03-09 22:26:52 ................................Count: 273
+2022-03-09 22:26:52  InventoryBarcodeFilter
+2022-03-09 22:26:52 ................................Count: 0
+2022-03-09 22:26:52  InventoryConversion
+2022-03-09 22:26:52 ................................Count: 227
+2022-03-09 22:26:52  InventoryFilter
+2022-03-09 22:26:52 ................................Count: 8622
+2022-03-09 22:26:52  InvoiceStatusFilter
+2022-03-09 22:26:52  InvoiceDetailFilter
+2022-03-09 22:26:52  InvoiceDetailSerialFilter
+2022-03-09 22:26:52  ServiceFilter
+2022-03-09 22:26:52  InvoiceReturnsFilter
+2022-03-09 22:26:53  InventoryHistory
+2022-03-09 22:26:53  PurchaseFilter
+2022-03-09 22:26:53  PurchaseDetail
+2022-03-09 22:26:53  Quotation
+2022-03-09 22:26:53  QuotationDetail
+2022-03-09 22:26:53  Payment
+2022-03-09 22:26:53  Payable
+2022-03-09 22:26:53  GoodsReceive
+2022-03-09 22:26:53  Adjustment
+2022-03-09 22:26:53  DeliveryDetail
+2022-03-09 22:26:53  CashTake
+2022-03-09 22:26:53  Department
+2022-03-09 22:26:53  Tax
+2022-03-09 22:26:53  DepartmentSearch
+2022-03-09 22:26:53  Bin
+2022-03-09 22:26:53  BinSearch
+2022-03-09 22:26:54  InventorySearch
+2022-03-09 22:26:54  InventoryBreak
+2022-03-09 22:26:54  InventoryBarcode
+2022-03-09 22:26:54  InventoryConversion
+2022-03-09 22:26:54  InventoryBreak
+2022-03-09 22:26:54  InventoryKit
+2022-03-09 22:26:54  InventoryConversion
+2022-03-09 22:26:54  CustomerSearch
+2022-03-09 22:26:54  CustomerFilter
+2022-03-09 22:26:54  Customer
+2022-03-09 22:26:54  CustomerGroup
+2022-03-09 22:26:54  CustomerHistory
+2022-03-09 22:26:54  Supplier
+2022-03-09 22:26:54  SupplierSearch
+2022-03-09 22:26:54  SupplierHistory
+2022-03-09 22:26:54  InvoiceDetailSerial
+2022-03-09 22:26:55  CustomerVoucher
+2022-03-09 22:26:55  InvoiceReturns Again
+2022-03-09 22:26:55  InvoiceStatus Again
+2022-03-09 22:26:55  InvoiceDetail Again
+2022-03-09 22:26:55  Invoice Again
+2022-03-09 22:26:55  Purchase
+2022-03-09 22:26:55  PurchaseDetail
+2022-03-09 22:26:55  ProgramOptions
+2022-03-09 22:26:55  ProgramSequence
+2022-03-09 22:26:55  GoodsReceive
+2022-03-09 22:26:55  GoodsReceiveDetail
+2022-03-09 22:26:55  Adjustment
+2022-03-09 22:26:55  AdjustmentDetail
+2022-03-09 22:26:55  Layaway
+2022-03-09 22:26:55  LayawayDetail
+2022-03-09 22:26:55  LayawayPayment
+2022-03-09 22:26:56  Transaction
+2022-03-09 22:26:56  TransactionDetail
+2022-03-09 22:26:56  Service
+2022-03-09 22:26:56  ServiceDetail
+2022-03-09 22:26:56  QuotationDetail
+2022-03-09 22:26:56  Quotation
+2022-03-09 22:26:56  Delivery
+2022-03-09 22:26:56  DeliveryDetail
+2022-03-09 22:26:56  Payment
+2022-03-09 22:26:56  Payable
+2022-03-09 22:26:56  PaidOut
+2022-03-09 22:26:56  ZeroOut
+2022-03-09 22:26:56  SalesOut
+2022-03-09 22:26:56  InventoryBarcode
+2022-03-09 22:26:56  Hold
+2022-03-09 22:26:56  HoldDetail
+2022-03-09 22:26:57  HoldDetailSerial
+2022-03-09 22:26:57  Order
+2022-03-09 22:26:57  OrderDetail
+2022-03-09 22:26:57  OrderDetailSerial
+2022-03-09 22:26:57  Inventory
+2022-03-09 22:26:57  GoodsDelivered and relating tables temp for now.
+2022-03-09 22:26:57  Registration
+2022-03-09 22:26:57  Sale
+2022-03-09 22:26:57  Promotion
+2022-03-09 22:26:57  PromotionLog
+2022-03-09 22:26:57  SnapInvoice
+2022-03-09 22:26:57  SnapInvoiceDetail
+2022-03-09 22:26:57  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=40% ;
+[Disk monitor] : Available to user=103164755968, Total on disk=1000200990720, Free total on disk=103164755968 ;
+Computer Name  : DESKTOP-SS5ODL8
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Timoya Burke
+Platform Info  : Windows NT
+Date Format    : d/M/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 40 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+Send To OneNote 2010
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: F:\All Folders\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-03-09 23:02:29  ....................Data Module Create.
+2022-03-09 23:02:29  ....................Choose Company Profile...
+2022-03-09 23:02:46  ....................Open Database...
+2022-03-09 23:02:46  Data Path: C:\Program Files (x86)\AccuPoint\Data\02-ACCUPOINT-WHOLESALE 4945
+2022-03-09 23:02:46  ....................Session Security...
+2022-03-09 23:02:46  ....................First Beep...
+2022-03-09 23:02:46  ............................... Data Access Restriction
+2022-03-09 23:02:46  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=35% ;
+[Disk monitor] : Available to user=103164755968, Total on disk=1000200990720, Free total on disk=103164755968 ;
+Computer Name  : DESKTOP-SS5ODL8
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Timoya Burke
+Platform Info  : Windows NT
+Date Format    : d/M/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 35 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+Send To OneNote 2010
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: F:\All Folders\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-03-09 23:03:10  ....................Data Module Create.
+2022-03-09 23:03:10  ....................Choose Company Profile...
+2022-03-09 23:04:03  ....................Open Database...
+2022-03-09 23:04:03  Data Path: F:\All Folders\AccuPoint\Data\05-ACCUPOINT-RESTAURANT 4945
+2022-03-09 23:04:03  ....................Session Security...
+2022-03-09 23:04:03  ....................First Beep...
+2022-03-09 23:04:04  Station
+2022-03-09 23:04:04  InvoiceFilter
+2022-03-09 23:04:04  User
+2022-03-09 23:04:04  UserAccess
+2022-03-09 23:04:04  UserGroup
+2022-03-09 23:04:04  InventoryBreakFilter
+2022-03-09 23:04:04 ................................Count: 0
+2022-03-09 23:04:04  InventoryBarcodeFilter
+2022-03-09 23:04:04 ................................Count: 0
+2022-03-09 23:04:04  InventoryConversion
+2022-03-09 23:04:04 ................................Count: 0
+2022-03-09 23:04:04  InventoryFilter
+2022-03-09 23:04:04 ................................Count: 217
+2022-03-09 23:04:04  InvoiceStatusFilter
+2022-03-09 23:04:04  InvoiceDetailFilter
+2022-03-09 23:04:04  InvoiceDetailSerialFilter
+2022-03-09 23:04:05  ServiceFilter
+2022-03-09 23:04:05  InvoiceReturnsFilter
+2022-03-09 23:04:05  InventoryHistory
+2022-03-09 23:04:05  PurchaseFilter
+2022-03-09 23:04:05  PurchaseDetail
+2022-03-09 23:04:05  Quotation
+2022-03-09 23:04:05  QuotationDetail
+2022-03-09 23:04:05  Payment
+2022-03-09 23:04:05  Payable
+2022-03-09 23:04:05  GoodsReceive
+2022-03-09 23:04:05  Adjustment
+2022-03-09 23:04:05  DeliveryDetail
+2022-03-09 23:04:05  CashTake
+2022-03-09 23:04:05  Department
+2022-03-09 23:04:05  Tax
+2022-03-09 23:04:05  DepartmentSearch
+2022-03-09 23:04:06  Bin
+2022-03-09 23:04:06  BinSearch
+2022-03-09 23:04:06  InventorySearch
+2022-03-09 23:04:06  InventoryBreak
+2022-03-09 23:04:06  InventoryBarcode
+2022-03-09 23:04:06  InventoryConversion
+2022-03-09 23:04:06  InventoryBreak
+2022-03-09 23:04:06  InventoryKit
+2022-03-09 23:04:06  InventoryConversion
+2022-03-09 23:04:06  CustomerSearch
+2022-03-09 23:04:06  CustomerFilter
+2022-03-09 23:04:06  Customer
+2022-03-09 23:04:06  CustomerGroup
+2022-03-09 23:04:06  CustomerHistory
+2022-03-09 23:04:06  Supplier
+2022-03-09 23:04:06  SupplierSearch
+2022-03-09 23:04:07  SupplierHistory
+2022-03-09 23:04:07  InvoiceDetailSerial
+2022-03-09 23:04:07  CustomerVoucher
+2022-03-09 23:04:07  InvoiceReturns Again
+2022-03-09 23:04:07  InvoiceStatus Again
+2022-03-09 23:04:07  InvoiceDetail Again
+2022-03-09 23:04:07  Invoice Again
+2022-03-09 23:04:07  Purchase
+2022-03-09 23:04:07  PurchaseDetail
+2022-03-09 23:04:07  ProgramOptions
+2022-03-09 23:04:07  ProgramSequence
+2022-03-09 23:04:07  GoodsReceive
+2022-03-09 23:04:07  GoodsReceiveDetail
+2022-03-09 23:04:07  Adjustment
+2022-03-09 23:04:07  AdjustmentDetail
+2022-03-09 23:04:07  Layaway
+2022-03-09 23:04:08  LayawayDetail
+2022-03-09 23:04:08  LayawayPayment
+2022-03-09 23:04:08  Transaction
+2022-03-09 23:04:08  TransactionDetail
+2022-03-09 23:04:08  Service
+2022-03-09 23:04:08  ServiceDetail
+2022-03-09 23:04:08  QuotationDetail
+2022-03-09 23:04:08  Quotation
+2022-03-09 23:04:08  Delivery
+2022-03-09 23:04:08  DeliveryDetail
+2022-03-09 23:04:08  Payment
+2022-03-09 23:04:08  Payable
+2022-03-09 23:04:08  PaidOut
+2022-03-09 23:04:08  ZeroOut
+2022-03-09 23:04:08  SalesOut
+2022-03-09 23:04:08  InventoryBarcode
+2022-03-09 23:04:09  Hold
+2022-03-09 23:04:09  HoldDetail
+2022-03-09 23:04:09  HoldDetailSerial
+2022-03-09 23:04:09  Order
+2022-03-09 23:04:09  OrderDetail
+2022-03-09 23:04:09  OrderDetailSerial
+2022-03-09 23:04:09  Inventory
+2022-03-09 23:04:09  GoodsDelivered and relating tables temp for now.
+2022-03-09 23:04:09  Registration
+2022-03-09 23:04:09  Sale
+2022-03-09 23:04:09  Promotion
+2022-03-09 23:04:09  PromotionLog
+2022-03-09 23:04:09  SnapInvoice
+2022-03-09 23:04:09  SnapInvoiceDetail
+2022-03-09 23:04:09  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=35% ;
+[Disk monitor] : Available to user=103164731392, Total on disk=1000200990720, Free total on disk=103164731392 ;
+Computer Name  : DESKTOP-SS5ODL8
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Timoya Burke
+Platform Info  : Windows NT
+Date Format    : d/M/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 35 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+Send To OneNote 2010
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: F:\All Folders\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-03-09 23:05:27  ....................Data Module Create.
+2022-03-09 23:05:27  ....................Choose Company Profile...
+2022-03-09 23:08:39  ....................Exit Company Profile Selection...
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=35% ;
+[Disk monitor] : Available to user=103164731392, Total on disk=1000200990720, Free total on disk=103164731392 ;
+Computer Name  : DESKTOP-SS5ODL8
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Timoya Burke
+Platform Info  : Windows NT
+Date Format    : d/M/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 35 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+Send To OneNote 2010
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: F:\All Folders\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-03-09 23:09:21  ....................Data Module Create.
+2022-03-09 23:09:21  ....................Choose Company Profile...
+2022-03-09 23:09:46  ....................Open Database...
+2022-03-09 23:09:46  Data Path: F:\All Folders\AccuPoint\Data\02-ACCUPOINT-WHOLESALE 4945
+2022-03-09 23:09:46  ....................Session Security...
+2022-03-09 23:09:46  ....................First Beep...
+2022-03-09 23:09:46  Station
+2022-03-09 23:09:46  InvoiceFilter
+2022-03-09 23:09:46  User
+2022-03-09 23:09:46  UserAccess
+2022-03-09 23:09:46  UserGroup
+2022-03-09 23:09:46  InventoryBreakFilter
+2022-03-09 23:09:47 ................................Count: 402
+2022-03-09 23:09:47  InventoryBarcodeFilter
+2022-03-09 23:09:47 ................................Count: 592
+2022-03-09 23:09:47  InventoryConversion
+2022-03-09 23:09:47 ................................Count: 214
+2022-03-09 23:09:47  InventoryFilter
+2022-03-09 23:09:47 ................................Count: 2301
+2022-03-09 23:09:47  InvoiceStatusFilter
+2022-03-09 23:09:47  InvoiceDetailFilter
+2022-03-09 23:09:47  InvoiceDetailSerialFilter
+2022-03-09 23:09:47  ServiceFilter
+2022-03-09 23:09:47  InvoiceReturnsFilter
+2022-03-09 23:09:47  InventoryHistory
+2022-03-09 23:09:47  PurchaseFilter
+2022-03-09 23:09:47  PurchaseDetail
+2022-03-09 23:09:47  Quotation
+2022-03-09 23:09:48  QuotationDetail
+2022-03-09 23:09:48  Payment
+2022-03-09 23:09:48  Payable
+2022-03-09 23:09:48  GoodsReceive
+2022-03-09 23:09:48  Adjustment
+2022-03-09 23:09:48  DeliveryDetail
+2022-03-09 23:09:48  CashTake
+2022-03-09 23:09:48  Department
+2022-03-09 23:09:48  Tax
+2022-03-09 23:09:48  DepartmentSearch
+2022-03-09 23:09:48  Bin
+2022-03-09 23:09:48  BinSearch
+2022-03-09 23:09:48  InventorySearch
+2022-03-09 23:09:48  InventoryBreak
+2022-03-09 23:09:48  InventoryBarcode
+2022-03-09 23:09:48  InventoryConversion
+2022-03-09 23:09:49  InventoryBreak
+2022-03-09 23:09:49  InventoryKit
+2022-03-09 23:09:49  InventoryConversion
+2022-03-09 23:09:49  CustomerSearch
+2022-03-09 23:09:49  CustomerFilter
+2022-03-09 23:09:49  Customer
+2022-03-09 23:09:49  CustomerGroup
+2022-03-09 23:09:49  CustomerHistory
+2022-03-09 23:09:49  Supplier
+2022-03-09 23:09:49  SupplierSearch
+2022-03-09 23:09:49  SupplierHistory
+2022-03-09 23:09:49  InvoiceDetailSerial
+2022-03-09 23:09:49  CustomerVoucher
+2022-03-09 23:09:49  InvoiceReturns Again
+2022-03-09 23:09:49  InvoiceStatus Again
+2022-03-09 23:09:49  InvoiceDetail Again
+2022-03-09 23:09:50  Invoice Again
+2022-03-09 23:09:50  Purchase
+2022-03-09 23:09:50  PurchaseDetail
+2022-03-09 23:09:50  ProgramOptions
+2022-03-09 23:09:50  ProgramSequence
+2022-03-09 23:09:50  GoodsReceive
+2022-03-09 23:09:50  GoodsReceiveDetail
+2022-03-09 23:09:50  Adjustment
+2022-03-09 23:09:50  AdjustmentDetail
+2022-03-09 23:09:50  Layaway
+2022-03-09 23:09:50  LayawayDetail
+2022-03-09 23:09:50  LayawayPayment
+2022-03-09 23:09:50  Transaction
+2022-03-09 23:09:50  TransactionDetail
+2022-03-09 23:09:50  Service
+2022-03-09 23:09:50  ServiceDetail
+2022-03-09 23:09:51  QuotationDetail
+2022-03-09 23:09:51  Quotation
+2022-03-09 23:09:51  Delivery
+2022-03-09 23:09:51  DeliveryDetail
+2022-03-09 23:09:51  Payment
+2022-03-09 23:09:51  Payable
+2022-03-09 23:09:51  PaidOut
+2022-03-09 23:09:51  ZeroOut
+2022-03-09 23:09:51  SalesOut
+2022-03-09 23:09:51  InventoryBarcode
+2022-03-09 23:09:51  Hold
+2022-03-09 23:09:51  HoldDetail
+2022-03-09 23:09:51  HoldDetailSerial
+2022-03-09 23:09:51  Order
+2022-03-09 23:09:51  OrderDetail
+2022-03-09 23:09:51  OrderDetailSerial
+2022-03-09 23:09:52  Inventory
+2022-03-09 23:09:52  GoodsDelivered and relating tables temp for now.
+2022-03-09 23:09:52  Registration
+2022-03-09 23:09:52  Sale
+2022-03-09 23:09:52  Promotion
+2022-03-09 23:09:52  PromotionLog
+2022-03-09 23:09:52  SnapInvoice
+2022-03-09 23:09:52  SnapInvoiceDetail
+2022-03-09 23:09:52  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1782759424, Load=53% ;
+[Disk monitor] : Available to user=90596085760, Total on disk=1000200990720, Free total on disk=90596085760 ;
+Computer Name  : DESKTOP-JBKME57
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : AuthenticAMD
+System User    : Ravaun Richards
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 53 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+OneNote
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: G:\All Folders\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2022-10-30 22:27:14  ....................Data Module Create.
+2022-10-30 22:27:14  ....................Choose Company Profile...
+2022-10-30 22:33:50  ....................Open Database...
+2022-10-30 22:33:50  Data Path: C:\Program Files (x86)\AccuPoint\Data\13-ACCUPOINT-PHONE STORE
+2022-10-30 22:33:50  ....................Session Security...
+2022-10-30 22:33:50  ....................First Beep...
+2022-10-30 22:33:50  ............................... Data Access Restriction
+2022-10-30 22:33:50  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=38% ;
+[Disk monitor] : Available to user=107552440320, Total on disk=1000200990720, Free total on disk=107552440320 ;
+Computer Name  : DESKTOP-11JA0M2
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 37 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2023-01-01 20:02:18  ....................Data Module Create.
+2023-01-01 20:02:18  ....................Choose Company Profile...
+2023-01-01 20:03:43  ....................Open Database...
+2023-01-01 20:03:43  Data Path: D:\All Folders\Software\Application Software\AccuPoint\Data\13-ACCUPOINT-PHONE STORE
+2023-01-01 20:03:43  ....................Session Security...
+2023-01-01 20:03:43  ....................First Beep...
+2023-01-01 20:03:43  Station
+2023-01-01 20:03:43  InvoiceFilter
+2023-01-01 20:03:44  User
+2023-01-01 20:03:44  UserAccess
+2023-01-01 20:03:44  UserGroup
+2023-01-01 20:03:44  InventoryBreakFilter
+2023-01-01 20:03:44 ................................Count: 0
+2023-01-01 20:03:44  InventoryBarcodeFilter
+2023-01-01 20:03:44 ................................Count: 0
+2023-01-01 20:03:44  InventoryConversion
+2023-01-01 20:03:44 ................................Count: 0
+2023-01-01 20:03:44  InventoryFilter
+2023-01-01 20:03:44 ................................Count: 2
+2023-01-01 20:03:44  InvoiceStatusFilter
+2023-01-01 20:03:44  InvoiceDetailFilter
+2023-01-01 20:03:44  InvoiceDetailSerialFilter
+2023-01-01 20:03:44  ServiceFilter
+2023-01-01 20:03:44  InvoiceReturnsFilter
+2023-01-01 20:03:44  InventoryHistory
+2023-01-01 20:03:44  PurchaseFilter
+2023-01-01 20:03:44  PurchaseDetail
+2023-01-01 20:03:45  Quotation
+2023-01-01 20:03:45  QuotationDetail
+2023-01-01 20:03:45  Payment
+2023-01-01 20:03:45  Payable
+2023-01-01 20:03:45  GoodsReceive
+2023-01-01 20:03:45  Adjustment
+2023-01-01 20:03:45  DeliveryDetail
+2023-01-01 20:03:45  CashTake
+2023-01-01 20:03:45  Department
+2023-01-01 20:03:45  Tax
+2023-01-01 20:03:45  DepartmentSearch
+2023-01-01 20:03:45  Bin
+2023-01-01 20:03:45  BinSearch
+2023-01-01 20:03:45  InventorySearch
+2023-01-01 20:03:45  InventoryBreak
+2023-01-01 20:03:45  InventoryBarcode
+2023-01-01 20:03:45  InventoryConversion
+2023-01-01 20:03:45  InventoryBreak
+2023-01-01 20:03:45  InventoryKit
+2023-01-01 20:03:45  InventoryConversion
+2023-01-01 20:03:46  CustomerSearch
+2023-01-01 20:03:46  CustomerFilter
+2023-01-01 20:03:46  Customer
+2023-01-01 20:03:46  CustomerGroup
+2023-01-01 20:03:46  CustomerHistory
+2023-01-01 20:03:46  Supplier
+2023-01-01 20:03:46  SupplierSearch
+2023-01-01 20:03:46  SupplierHistory
+2023-01-01 20:03:46  InvoiceDetailSerial
+2023-01-01 20:03:46  CustomerVoucher
+2023-01-01 20:03:46  InvoiceReturns Again
+2023-01-01 20:03:46  InvoiceStatus Again
+2023-01-01 20:03:46  InvoiceDetail Again
+2023-01-01 20:03:46  Invoice Again
+2023-01-01 20:03:46  Purchase
+2023-01-01 20:03:46  PurchaseDetail
+2023-01-01 20:03:46  ProgramOptions
+2023-01-01 20:03:46  ProgramSequence
+2023-01-01 20:03:46  GoodsReceive
+2023-01-01 20:03:47  GoodsReceiveDetail
+2023-01-01 20:03:47  Adjustment
+2023-01-01 20:03:47  AdjustmentDetail
+2023-01-01 20:03:47  Layaway
+2023-01-01 20:03:47  LayawayDetail
+2023-01-01 20:03:47  LayawayPayment
+2023-01-01 20:03:47  Transaction
+2023-01-01 20:03:47  TransactionDetail
+2023-01-01 20:03:47  Service
+2023-01-01 20:03:47  ServiceDetail
+2023-01-01 20:03:47  QuotationDetail
+2023-01-01 20:03:47  Quotation
+2023-01-01 20:03:47  Delivery
+2023-01-01 20:03:47  DeliveryDetail
+2023-01-01 20:03:47  Payment
+2023-01-01 20:03:47  Payable
+2023-01-01 20:03:47  PaidOut
+2023-01-01 20:03:47  ZeroOut
+2023-01-01 20:03:47  SalesOut
+2023-01-01 20:03:48  InventoryBarcode
+2023-01-01 20:03:48  Hold
+2023-01-01 20:03:48  HoldDetail
+2023-01-01 20:03:48  HoldDetailSerial
+2023-01-01 20:03:48  Order
+2023-01-01 20:03:48  OrderDetail
+2023-01-01 20:03:48  OrderDetailSerial
+2023-01-01 20:03:48  Inventory
+2023-01-01 20:03:48  GoodsDelivered and relating tables temp for now.
+2023-01-01 20:03:48  Registration
+2023-01-01 20:03:48  Sale
+2023-01-01 20:03:48  Promotion
+2023-01-01 20:03:48  PromotionLog
+2023-01-01 20:03:48  SnapInvoice
+2023-01-01 20:03:48  SnapInvoiceDetail
+2023-01-01 20:03:48  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=38% ;
+[Disk monitor] : Available to user=107552419840, Total on disk=1000200990720, Free total on disk=107552419840 ;
+Computer Name  : DESKTOP-11JA0M2
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 38 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2023-01-01 20:04:43  ....................Data Module Create.
+2023-01-01 20:04:43  ....................Choose Company Profile...
+2023-01-01 20:04:54  ....................Open Database...
+2023-01-01 20:04:54  Data Path: C:\Program Files (x86)\AccuPoint\Data\03-ACCUPOINT-HARDWARE 4945
+2023-01-01 20:04:54  ....................Session Security...
+2023-01-01 20:04:54  ....................First Beep...
+2023-01-01 20:04:55  ............................... Data Access Restriction
+2023-01-01 20:04:55  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=39% ;
+[Disk monitor] : Available to user=107552419840, Total on disk=1000200990720, Free total on disk=107552419840 ;
+Computer Name  : DESKTOP-11JA0M2
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : Pacific Standard Time
+Memory Used    : 39 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2023-01-01 20:05:19  ....................Data Module Create.
+2023-01-01 20:05:19  ....................Choose Company Profile...
+2023-01-01 20:06:03  ....................Open Database...
+2023-01-01 20:06:03  Data Path: D:\All Folders\Software\Application Software\AccuPoint\Data\03-ACCUPOINT-HARDWARE 4945
+2023-01-01 20:06:03  ....................Session Security...
+2023-01-01 20:06:03  ....................First Beep...
+2023-01-01 20:06:03  Station
+2023-01-01 20:06:03  InvoiceFilter
+2023-01-01 20:06:03  User
+2023-01-01 20:06:03  UserAccess
+2023-01-01 20:06:03  UserGroup
+2023-01-01 20:06:03  InventoryBreakFilter
+2023-01-01 20:06:03 ................................Count: 273
+2023-01-01 20:06:03  InventoryBarcodeFilter
+2023-01-01 20:06:04 ................................Count: 0
+2023-01-01 20:06:04  InventoryConversion
+2023-01-01 20:06:04 ................................Count: 227
+2023-01-01 20:06:04  InventoryFilter
+2023-01-01 20:06:04 ................................Count: 8622
+2023-01-01 20:06:04  InvoiceStatusFilter
+2023-01-01 20:06:04  InvoiceDetailFilter
+2023-01-01 20:06:04  InvoiceDetailSerialFilter
+2023-01-01 20:06:04  ServiceFilter
+2023-01-01 20:06:04  InvoiceReturnsFilter
+2023-01-01 20:06:04  InventoryHistory
+2023-01-01 20:06:04  PurchaseFilter
+2023-01-01 20:06:04  PurchaseDetail
+2023-01-01 20:06:04  Quotation
+2023-01-01 20:06:04  QuotationDetail
+2023-01-01 20:06:04  Payment
+2023-01-01 20:06:05  Payable
+2023-01-01 20:06:05  GoodsReceive
+2023-01-01 20:06:05  Adjustment
+2023-01-01 20:06:05  DeliveryDetail
+2023-01-01 20:06:05  CashTake
+2023-01-01 20:06:05  Department
+2023-01-01 20:06:05  Tax
+2023-01-01 20:06:05  DepartmentSearch
+2023-01-01 20:06:05  Bin
+2023-01-01 20:06:05  BinSearch
+2023-01-01 20:06:05  InventorySearch
+2023-01-01 20:06:05  InventoryBreak
+2023-01-01 20:06:05  InventoryBarcode
+2023-01-01 20:06:05  InventoryConversion
+2023-01-01 20:06:05  InventoryBreak
+2023-01-01 20:06:05  InventoryKit
+2023-01-01 20:06:05  InventoryConversion
+2023-01-01 20:06:06  CustomerSearch
+2023-01-01 20:06:06  CustomerFilter
+2023-01-01 20:06:06  Customer
+2023-01-01 20:06:06  CustomerGroup
+2023-01-01 20:06:06  CustomerHistory
+2023-01-01 20:06:06  Supplier
+2023-01-01 20:06:06  SupplierSearch
+2023-01-01 20:06:06  SupplierHistory
+2023-01-01 20:06:06  InvoiceDetailSerial
+2023-01-01 20:06:06  CustomerVoucher
+2023-01-01 20:06:06  InvoiceReturns Again
+2023-01-01 20:06:06  InvoiceStatus Again
+2023-01-01 20:06:06  InvoiceDetail Again
+2023-01-01 20:06:06  Invoice Again
+2023-01-01 20:06:06  Purchase
+2023-01-01 20:06:06  PurchaseDetail
+2023-01-01 20:06:06  ProgramOptions
+2023-01-01 20:06:06  ProgramSequence
+2023-01-01 20:06:06  GoodsReceive
+2023-01-01 20:06:07  GoodsReceiveDetail
+2023-01-01 20:06:07  Adjustment
+2023-01-01 20:06:07  AdjustmentDetail
+2023-01-01 20:06:07  Layaway
+2023-01-01 20:06:07  LayawayDetail
+2023-01-01 20:06:07  LayawayPayment
+2023-01-01 20:06:07  Transaction
+2023-01-01 20:06:07  TransactionDetail
+2023-01-01 20:06:07  Service
+2023-01-01 20:06:07  ServiceDetail
+2023-01-01 20:06:07  QuotationDetail
+2023-01-01 20:06:07  Quotation
+2023-01-01 20:06:07  Delivery
+2023-01-01 20:06:07  DeliveryDetail
+2023-01-01 20:06:07  Payment
+2023-01-01 20:06:07  Payable
+2023-01-01 20:06:07  PaidOut
+2023-01-01 20:06:07  ZeroOut
+2023-01-01 20:06:07  SalesOut
+2023-01-01 20:06:07  InventoryBarcode
+2023-01-01 20:06:08  Hold
+2023-01-01 20:06:08  HoldDetail
+2023-01-01 20:06:08  HoldDetailSerial
+2023-01-01 20:06:08  Order
+2023-01-01 20:06:08  OrderDetail
+2023-01-01 20:06:08  OrderDetailSerial
+2023-01-01 20:06:08  Inventory
+2023-01-01 20:06:08  GoodsDelivered and relating tables temp for now.
+2023-01-01 20:06:08  Registration
+2023-01-01 20:06:08  Sale
+2023-01-01 20:06:08  Promotion
+2023-01-01 20:06:08  PromotionLog
+2023-01-01 20:06:08  SnapInvoice
+2023-01-01 20:06:08  SnapInvoiceDetail
+2023-01-01 20:06:08  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=38% ;
+[Disk monitor] : Available to user=108849659904, Total on disk=1000200990720, Free total on disk=108849659904 ;
+Computer Name  : DESKTOP-11JA0M2
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 38 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2023-01-17 01:43:07  ....................Data Module Create.
+2023-01-17 01:43:07  ....................Choose Company Profile...
+2023-01-17 01:43:22  ....................Exit Company Profile Selection...
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=39% ;
+[Disk monitor] : Available to user=108850503680, Total on disk=1000200990720, Free total on disk=108850503680 ;
+Computer Name  : DESKTOP-11JA0M2
+IP Address     : 
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 39 %
+
+=================================== PRINTERS INFO==================================
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2023-01-17 01:44:37  ....................Data Module Create.
+2023-01-17 01:44:37  ....................Choose Company Profile...
+2023-01-17 01:45:21  ....................Open Database...
+2023-01-17 01:45:21  Data Path: D:\All Folders\Software\Application Software\AccuPoint\Data\03-ACCUPOINT-HARDWARE 4945
+2023-01-17 01:45:21  ....................Session Security...
+2023-01-17 01:45:21  ....................First Beep...
+2023-01-17 01:45:21  Station
+2023-01-17 01:45:21  InvoiceFilter
+2023-01-17 01:45:21  User
+2023-01-17 01:45:21  UserAccess
+2023-01-17 01:45:21  UserGroup
+2023-01-17 01:45:22  InventoryBreakFilter
+2023-01-17 01:45:22 ................................Count: 273
+2023-01-17 01:45:22  InventoryBarcodeFilter
+2023-01-17 01:45:22 ................................Count: 0
+2023-01-17 01:45:22  InventoryConversion
+2023-01-17 01:45:22 ................................Count: 227
+2023-01-17 01:45:22  InventoryFilter
+2023-01-17 01:45:22 ................................Count: 8622
+2023-01-17 01:45:22  InvoiceStatusFilter
+2023-01-17 01:45:22  InvoiceDetailFilter
+2023-01-17 01:45:22  InvoiceDetailSerialFilter
+2023-01-17 01:45:22  ServiceFilter
+2023-01-17 01:45:22  InvoiceReturnsFilter
+2023-01-17 01:45:22  InventoryHistory
+2023-01-17 01:45:22  PurchaseFilter
+2023-01-17 01:45:23  PurchaseDetail
+2023-01-17 01:45:23  Quotation
+2023-01-17 01:45:23  QuotationDetail
+2023-01-17 01:45:23  Payment
+2023-01-17 01:45:23  Payable
+2023-01-17 01:45:23  GoodsReceive
+2023-01-17 01:45:23  Adjustment
+2023-01-17 01:45:23  DeliveryDetail
+2023-01-17 01:45:23  CashTake
+2023-01-17 01:45:23  Department
+2023-01-17 01:45:23  Tax
+2023-01-17 01:45:23  DepartmentSearch
+2023-01-17 01:45:24  Bin
+2023-01-17 01:45:24  BinSearch
+2023-01-17 01:45:24  InventorySearch
+2023-01-17 01:45:24  InventoryBreak
+2023-01-17 01:45:24  InventoryBarcode
+2023-01-17 01:45:24  InventoryConversion
+2023-01-17 01:45:24  InventoryBreak
+2023-01-17 01:45:24  InventoryKit
+2023-01-17 01:45:24  InventoryConversion
+2023-01-17 01:45:24  CustomerSearch
+2023-01-17 01:45:24  CustomerFilter
+2023-01-17 01:45:24  Customer
+2023-01-17 01:45:24  CustomerGroup
+2023-01-17 01:45:24  CustomerHistory
+2023-01-17 01:45:24  Supplier
+2023-01-17 01:45:25  SupplierSearch
+2023-01-17 01:45:25  SupplierHistory
+2023-01-17 01:45:25  InvoiceDetailSerial
+2023-01-17 01:45:25  CustomerVoucher
+2023-01-17 01:45:25  InvoiceReturns Again
+2023-01-17 01:45:25  InvoiceStatus Again
+2023-01-17 01:45:25  InvoiceDetail Again
+2023-01-17 01:45:25  Invoice Again
+2023-01-17 01:45:25  Purchase
+2023-01-17 01:45:25  PurchaseDetail
+2023-01-17 01:45:25  ProgramOptions
+2023-01-17 01:45:25  ProgramSequence
+2023-01-17 01:45:25  GoodsReceive
+2023-01-17 01:45:25  GoodsReceiveDetail
+2023-01-17 01:45:25  Adjustment
+2023-01-17 01:45:25  AdjustmentDetail
+2023-01-17 01:45:26  Layaway
+2023-01-17 01:45:26  LayawayDetail
+2023-01-17 01:45:26  LayawayPayment
+2023-01-17 01:45:26  Transaction
+2023-01-17 01:45:26  TransactionDetail
+2023-01-17 01:45:26  Service
+2023-01-17 01:45:26  ServiceDetail
+2023-01-17 01:45:26  QuotationDetail
+2023-01-17 01:45:26  Quotation
+2023-01-17 01:45:26  Delivery
+2023-01-17 01:45:26  DeliveryDetail
+2023-01-17 01:45:26  Payment
+2023-01-17 01:45:26  Payable
+2023-01-17 01:45:26  PaidOut
+2023-01-17 01:45:26  ZeroOut
+2023-01-17 01:45:26  SalesOut
+2023-01-17 01:45:27  InventoryBarcode
+2023-01-17 01:45:27  Hold
+2023-01-17 01:45:27  HoldDetail
+2023-01-17 01:45:27  HoldDetailSerial
+2023-01-17 01:45:27  Order
+2023-01-17 01:45:27  OrderDetail
+2023-01-17 01:45:27  OrderDetailSerial
+2023-01-17 01:45:27  Inventory
+2023-01-17 01:45:27  GoodsDelivered and relating tables temp for now.
+2023-01-17 01:45:27  Registration
+2023-01-17 01:45:27  Sale
+2023-01-17 01:45:27  Promotion
+2023-01-17 01:45:27  PromotionLog
+2023-01-17 01:45:27  SnapInvoice
+2023-01-17 01:45:27  SnapInvoiceDetail
+2023-01-17 01:45:27  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=46% ;
+[Disk monitor] : Available to user=176159649792, Total on disk=1000200990720, Free total on disk=176159649792 ;
+Computer Name  : DESKTOP-11JA0M2
+IP Address     : 192.168.1.112
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 46 %
+
+=================================== PRINTERS INFO==================================
+Fax
+HP LaserJet Pro M428f-M429f
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2023-01-30 21:28:55  ....................Data Module Create.
+2023-01-30 21:28:55  ....................Choose Company Profile...
+2023-01-30 21:31:36  ....................Open Database...
+2023-01-30 21:31:36  Data Path: D:\All Folders\Software\Application Software\AccuPoint\Data\03-ACCUPOINT-HARDWARE 4945
+2023-01-30 21:31:36  ....................Session Security...
+2023-01-30 21:31:36  ....................First Beep...
+2023-01-30 21:31:36  Station
+2023-01-30 21:31:36  InvoiceFilter
+2023-01-30 21:31:37  User
+2023-01-30 21:31:37  UserAccess
+2023-01-30 21:31:37  UserGroup
+2023-01-30 21:31:37  InventoryBreakFilter
+2023-01-30 21:31:37 ................................Count: 273
+2023-01-30 21:31:37  InventoryBarcodeFilter
+2023-01-30 21:31:37 ................................Count: 0
+2023-01-30 21:31:37  InventoryConversion
+2023-01-30 21:31:37 ................................Count: 227
+2023-01-30 21:31:37  InventoryFilter
+2023-01-30 21:31:37 ................................Count: 8622
+2023-01-30 21:31:37  InvoiceStatusFilter
+2023-01-30 21:31:37  InvoiceDetailFilter
+2023-01-30 21:31:37  InvoiceDetailSerialFilter
+2023-01-30 21:31:38  ServiceFilter
+2023-01-30 21:31:38  InvoiceReturnsFilter
+2023-01-30 21:31:38  InventoryHistory
+2023-01-30 21:31:38  PurchaseFilter
+2023-01-30 21:31:38  PurchaseDetail
+2023-01-30 21:31:38  Quotation
+2023-01-30 21:31:38  QuotationDetail
+2023-01-30 21:31:38  Payment
+2023-01-30 21:31:38  Payable
+2023-01-30 21:31:38  GoodsReceive
+2023-01-30 21:31:38  Adjustment
+2023-01-30 21:31:38  DeliveryDetail
+2023-01-30 21:31:38  CashTake
+2023-01-30 21:31:39  Department
+2023-01-30 21:31:39  Tax
+2023-01-30 21:31:39  DepartmentSearch
+2023-01-30 21:31:39  Bin
+2023-01-30 21:31:39  BinSearch
+2023-01-30 21:31:39  InventorySearch
+2023-01-30 21:31:39  InventoryBreak
+2023-01-30 21:31:39  InventoryBarcode
+2023-01-30 21:31:39  InventoryConversion
+2023-01-30 21:31:39  InventoryBreak
+2023-01-30 21:31:39  InventoryKit
+2023-01-30 21:31:39  InventoryConversion
+2023-01-30 21:31:39  CustomerSearch
+2023-01-30 21:31:39  CustomerFilter
+2023-01-30 21:31:39  Customer
+2023-01-30 21:31:40  CustomerGroup
+2023-01-30 21:31:40  CustomerHistory
+2023-01-30 21:31:40  Supplier
+2023-01-30 21:31:40  SupplierSearch
+2023-01-30 21:31:40  SupplierHistory
+2023-01-30 21:31:40  InvoiceDetailSerial
+2023-01-30 21:31:40  CustomerVoucher
+2023-01-30 21:31:40  InvoiceReturns Again
+2023-01-30 21:31:40  InvoiceStatus Again
+2023-01-30 21:31:40  InvoiceDetail Again
+2023-01-30 21:31:40  Invoice Again
+2023-01-30 21:31:40  Purchase
+2023-01-30 21:31:40  PurchaseDetail
+2023-01-30 21:31:40  ProgramOptions
+2023-01-30 21:31:40  ProgramSequence
+2023-01-30 21:31:40  GoodsReceive
+2023-01-30 21:31:41  GoodsReceiveDetail
+2023-01-30 21:31:41  Adjustment
+2023-01-30 21:31:41  AdjustmentDetail
+2023-01-30 21:31:41  Layaway
+2023-01-30 21:31:41  LayawayDetail
+2023-01-30 21:31:41  LayawayPayment
+2023-01-30 21:31:41  Transaction
+2023-01-30 21:31:41  TransactionDetail
+2023-01-30 21:31:41  Service
+2023-01-30 21:31:41  ServiceDetail
+2023-01-30 21:31:41  QuotationDetail
+2023-01-30 21:31:41  Quotation
+2023-01-30 21:31:41  Delivery
+2023-01-30 21:31:41  DeliveryDetail
+2023-01-30 21:31:41  Payment
+2023-01-30 21:31:41  Payable
+2023-01-30 21:31:42  PaidOut
+2023-01-30 21:31:42  ZeroOut
+2023-01-30 21:31:42  SalesOut
+2023-01-30 21:31:42  InventoryBarcode
+2023-01-30 21:31:42  Hold
+2023-01-30 21:31:42  HoldDetail
+2023-01-30 21:31:42  HoldDetailSerial
+2023-01-30 21:31:42  Order
+2023-01-30 21:31:42  OrderDetail
+2023-01-30 21:31:42  OrderDetailSerial
+2023-01-30 21:31:42  Inventory
+2023-01-30 21:31:42  GoodsDelivered and relating tables temp for now.
+2023-01-30 21:31:42  Registration
+2023-01-30 21:31:42  Sale
+2023-01-30 21:31:42  Promotion
+2023-01-30 21:31:42  PromotionLog
+2023-01-30 21:31:43  SnapInvoice
+2023-01-30 21:31:43  SnapInvoiceDetail
+2023-01-30 21:31:43  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2082316288, Load=50% ;
+[Disk monitor] : Available to user=176152104960, Total on disk=1000200990720, Free total on disk=176152104960 ;
+Computer Name  : DESKTOP-11JA0M2
+IP Address     : 192.168.1.112
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 50 %
+
+=================================== PRINTERS INFO==================================
+Fax
+HP LaserJet Pro M428f-M429f
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2023-01-30 21:32:26  ....................Data Module Create.
+2023-01-30 21:32:26  ....................Choose Company Profile...
+2023-01-30 21:34:40  ....................Open Database...
+2023-01-30 21:34:40  Data Path: D:\All Folders\Software\Application Software\AccuPoint\Data\13-ACCUPOINT-PHONE STORE
+2023-01-30 21:34:41  ....................Session Security...
+2023-01-30 21:34:41  ....................First Beep...
+2023-01-30 21:34:41  Station
+2023-01-30 21:34:41  InvoiceFilter
+2023-01-30 21:34:41  User
+2023-01-30 21:34:41  UserAccess
+2023-01-30 21:34:41  UserGroup
+2023-01-30 21:34:41  InventoryBreakFilter
+2023-01-30 21:34:41 ................................Count: 0
+2023-01-30 21:34:41  InventoryBarcodeFilter
+2023-01-30 21:34:41 ................................Count: 0
+2023-01-30 21:34:41  InventoryConversion
+2023-01-30 21:34:41 ................................Count: 0
+2023-01-30 21:34:41  InventoryFilter
+2023-01-30 21:34:42 ................................Count: 2
+2023-01-30 21:34:42  InvoiceStatusFilter
+2023-01-30 21:34:42  InvoiceDetailFilter
+2023-01-30 21:34:42  InvoiceDetailSerialFilter
+2023-01-30 21:34:42  ServiceFilter
+2023-01-30 21:34:42  InvoiceReturnsFilter
+2023-01-30 21:34:42  InventoryHistory
+2023-01-30 21:34:42  PurchaseFilter
+2023-01-30 21:34:42  PurchaseDetail
+2023-01-30 21:34:42  Quotation
+2023-01-30 21:34:42  QuotationDetail
+2023-01-30 21:34:42  Payment
+2023-01-30 21:34:42  Payable
+2023-01-30 21:34:42  GoodsReceive
+2023-01-30 21:34:42  Adjustment
+2023-01-30 21:34:42  DeliveryDetail
+2023-01-30 21:34:43  CashTake
+2023-01-30 21:34:43  Department
+2023-01-30 21:34:43  Tax
+2023-01-30 21:34:43  DepartmentSearch
+2023-01-30 21:34:43  Bin
+2023-01-30 21:34:43  BinSearch
+2023-01-30 21:34:43  InventorySearch
+2023-01-30 21:34:43  InventoryBreak
+2023-01-30 21:34:43  InventoryBarcode
+2023-01-30 21:34:43  InventoryConversion
+2023-01-30 21:34:43  InventoryBreak
+2023-01-30 21:34:43  InventoryKit
+2023-01-30 21:34:43  InventoryConversion
+2023-01-30 21:34:43  CustomerSearch
+2023-01-30 21:34:43  CustomerFilter
+2023-01-30 21:34:43  Customer
+2023-01-30 21:34:44  CustomerGroup
+2023-01-30 21:34:44  CustomerHistory
+2023-01-30 21:34:44  Supplier
+2023-01-30 21:34:44  SupplierSearch
+2023-01-30 21:34:44  SupplierHistory
+2023-01-30 21:34:44  InvoiceDetailSerial
+2023-01-30 21:34:44  CustomerVoucher
+2023-01-30 21:34:44  InvoiceReturns Again
+2023-01-30 21:34:44  InvoiceStatus Again
+2023-01-30 21:34:44  InvoiceDetail Again
+2023-01-30 21:34:44  Invoice Again
+2023-01-30 21:34:44  Purchase
+2023-01-30 21:34:44  PurchaseDetail
+2023-01-30 21:34:44  ProgramOptions
+2023-01-30 21:34:44  ProgramSequence
+2023-01-30 21:34:44  GoodsReceive
+2023-01-30 21:34:45  GoodsReceiveDetail
+2023-01-30 21:34:45  Adjustment
+2023-01-30 21:34:45  AdjustmentDetail
+2023-01-30 21:34:45  Layaway
+2023-01-30 21:34:45  LayawayDetail
+2023-01-30 21:34:45  LayawayPayment
+2023-01-30 21:34:45  Transaction
+2023-01-30 21:34:45  TransactionDetail
+2023-01-30 21:34:45  Service
+2023-01-30 21:34:45  ServiceDetail
+2023-01-30 21:34:45  QuotationDetail
+2023-01-30 21:34:45  Quotation
+2023-01-30 21:34:45  Delivery
+2023-01-30 21:34:45  DeliveryDetail
+2023-01-30 21:34:45  Payment
+2023-01-30 21:34:45  Payable
+2023-01-30 21:34:46  PaidOut
+2023-01-30 21:34:46  ZeroOut
+2023-01-30 21:34:46  SalesOut
+2023-01-30 21:34:46  InventoryBarcode
+2023-01-30 21:34:46  Hold
+2023-01-30 21:34:46  HoldDetail
+2023-01-30 21:34:46  HoldDetailSerial
+2023-01-30 21:34:46  Order
+2023-01-30 21:34:46  OrderDetail
+2023-01-30 21:34:46  OrderDetailSerial
+2023-01-30 21:34:46  Inventory
+2023-01-30 21:34:46  GoodsDelivered and relating tables temp for now.
+2023-01-30 21:34:46  Registration
+2023-01-30 21:34:46  Sale
+2023-01-30 21:34:46  Promotion
+2023-01-30 21:34:46  PromotionLog
+2023-01-30 21:34:47  SnapInvoice
+2023-01-30 21:34:47  SnapInvoiceDetail
+2023-01-30 21:34:47  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=48% ;
+[Disk monitor] : Available to user=176117035008, Total on disk=1000200990720, Free total on disk=176117035008 ;
+Computer Name  : DESKTOP-11JA0M2
+IP Address     : 192.168.1.112
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 47 %
+
+=================================== PRINTERS INFO==================================
+Fax
+HP LaserJet Pro M428f-M429f
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2023-01-30 21:39:03  ....................Data Module Create.
+2023-01-30 21:39:03  ....................Choose Company Profile...
+2023-01-30 21:39:09  ....................Open Database...
+2023-01-30 21:39:09  Data Path: C:\Program Files (x86)\AccuPoint\Data\08-ACCUPOINT-CHEMICAL STORE 4945
+2023-01-30 21:39:09  ....................Session Security...
+2023-01-30 21:39:09  ....................First Beep...
+2023-01-30 21:39:09  ............................... Data Access Restriction
+2023-01-30 21:39:10  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2027528192, Load=51% ;
+[Disk monitor] : Available to user=93867126784, Total on disk=1000200990720, Free total on disk=93867126784 ;
+Computer Name  : DESKTOP-11JA0M2
+IP Address     : 192.168.1.111
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 51 %
+
+=================================== PRINTERS INFO==================================
+AnyDesk Printer
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2023-04-30 00:06:16  ....................Data Module Create.
+2023-04-30 00:06:16  ....................Choose Company Profile...
+2023-04-30 00:06:44  ....................Open Database...
+2023-04-30 00:06:44  Data Path: D:\All Folders\Software\Application Software\AccuPoint\Data\13-ACCUPOINT-PHONE STORE
+2023-04-30 00:06:44  ....................Session Security...
+2023-04-30 00:06:44  ....................First Beep...
+2023-04-30 00:06:44  Station
+2023-04-30 00:06:44  InvoiceFilter
+2023-04-30 00:06:44  User
+2023-04-30 00:06:44  UserAccess
+2023-04-30 00:06:44  UserGroup
+2023-04-30 00:06:45  InventoryBreakFilter
+2023-04-30 00:06:45 ................................Count: 0
+2023-04-30 00:06:45  InventoryBarcodeFilter
+2023-04-30 00:06:45 ................................Count: 0
+2023-04-30 00:06:45  InventoryConversion
+2023-04-30 00:06:45 ................................Count: 0
+2023-04-30 00:06:45  InventoryFilter
+2023-04-30 00:06:45 ................................Count: 2
+2023-04-30 00:06:45  InvoiceStatusFilter
+2023-04-30 00:06:45  InvoiceDetailFilter
+2023-04-30 00:06:45  InvoiceDetailSerialFilter
+2023-04-30 00:06:45  ServiceFilter
+2023-04-30 00:06:45  InvoiceReturnsFilter
+2023-04-30 00:06:45  InventoryHistory
+2023-04-30 00:06:45  PurchaseFilter
+2023-04-30 00:06:45  PurchaseDetail
+2023-04-30 00:06:46  Quotation
+2023-04-30 00:06:46  QuotationDetail
+2023-04-30 00:06:46  Payment
+2023-04-30 00:06:46  Payable
+2023-04-30 00:06:46  GoodsReceive
+2023-04-30 00:06:46  Adjustment
+2023-04-30 00:06:46  DeliveryDetail
+2023-04-30 00:06:46  CashTake
+2023-04-30 00:06:46  Department
+2023-04-30 00:06:46  Tax
+2023-04-30 00:06:46  DepartmentSearch
+2023-04-30 00:06:46  Bin
+2023-04-30 00:06:46  BinSearch
+2023-04-30 00:06:47  InventorySearch
+2023-04-30 00:06:47  InventoryBreak
+2023-04-30 00:06:47  InventoryBarcode
+2023-04-30 00:06:47  InventoryConversion
+2023-04-30 00:06:47  InventoryBreak
+2023-04-30 00:06:47  InventoryKit
+2023-04-30 00:06:47  InventoryConversion
+2023-04-30 00:06:47  CustomerSearch
+2023-04-30 00:06:47  CustomerFilter
+2023-04-30 00:06:47  Customer
+2023-04-30 00:06:47  CustomerGroup
+2023-04-30 00:06:47  CustomerHistory
+2023-04-30 00:06:47  Supplier
+2023-04-30 00:06:47  SupplierSearch
+2023-04-30 00:06:47  SupplierHistory
+2023-04-30 00:06:47  InvoiceDetailSerial
+2023-04-30 00:06:48  CustomerVoucher
+2023-04-30 00:06:48  InvoiceReturns Again
+2023-04-30 00:06:48  InvoiceStatus Again
+2023-04-30 00:06:48  InvoiceDetail Again
+2023-04-30 00:06:48  Invoice Again
+2023-04-30 00:06:48  Purchase
+2023-04-30 00:06:48  PurchaseDetail
+2023-04-30 00:06:48  ProgramOptions
+2023-04-30 00:06:48  ProgramSequence
+2023-04-30 00:06:48  GoodsReceive
+2023-04-30 00:06:48  GoodsReceiveDetail
+2023-04-30 00:06:48  Adjustment
+2023-04-30 00:06:48  AdjustmentDetail
+2023-04-30 00:06:48  Layaway
+2023-04-30 00:06:48  LayawayDetail
+2023-04-30 00:06:48  LayawayPayment
+2023-04-30 00:06:49  Transaction
+2023-04-30 00:06:49  TransactionDetail
+2023-04-30 00:06:49  Service
+2023-04-30 00:06:49  ServiceDetail
+2023-04-30 00:06:49  QuotationDetail
+2023-04-30 00:06:49  Quotation
+2023-04-30 00:06:49  Delivery
+2023-04-30 00:06:49  DeliveryDetail
+2023-04-30 00:06:49  Payment
+2023-04-30 00:06:49  Payable
+2023-04-30 00:06:49  PaidOut
+2023-04-30 00:06:49  ZeroOut
+2023-04-30 00:06:49  SalesOut
+2023-04-30 00:06:49  InventoryBarcode
+2023-04-30 00:06:49  Hold
+2023-04-30 00:06:49  HoldDetail
+2023-04-30 00:06:50  HoldDetailSerial
+2023-04-30 00:06:50  Order
+2023-04-30 00:06:50  OrderDetail
+2023-04-30 00:06:50  OrderDetailSerial
+2023-04-30 00:06:50  Inventory
+2023-04-30 00:06:50  GoodsDelivered and relating tables temp for now.
+2023-04-30 00:06:50  Registration
+2023-04-30 00:06:50  Sale
+2023-04-30 00:06:50  Promotion
+2023-04-30 00:06:50  PromotionLog
+2023-04-30 00:06:50  SnapInvoice
+2023-04-30 00:06:50  SnapInvoiceDetail
+2023-04-30 00:06:50  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=45% ;
+[Disk monitor] : Available to user=93867122688, Total on disk=1000200990720, Free total on disk=93867122688 ;
+Computer Name  : DESKTOP-11JA0M2
+IP Address     : 192.168.1.111
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 45 %
+
+=================================== PRINTERS INFO==================================
+AnyDesk Printer
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2023-04-30 00:07:50  ....................Data Module Create.
+2023-04-30 00:07:50  ....................Choose Company Profile...
+2023-04-30 00:07:54  ....................Open Database...
+2023-04-30 00:07:54  Data Path: D:\All Folders\Software\Application Software\AccuPoint\Data\03-ACCUPOINT-HARDWARE 4945
+2023-04-30 00:07:54  ....................Session Security...
+2023-04-30 00:07:54  ....................First Beep...
+2023-04-30 00:07:54  Station
+2023-04-30 00:07:54  InvoiceFilter
+2023-04-30 00:07:54  User
+2023-04-30 00:07:54  UserAccess
+2023-04-30 00:07:55  UserGroup
+2023-04-30 00:07:55  InventoryBreakFilter
+2023-04-30 00:07:55 ................................Count: 273
+2023-04-30 00:07:55  InventoryBarcodeFilter
+2023-04-30 00:07:55 ................................Count: 0
+2023-04-30 00:07:55  InventoryConversion
+2023-04-30 00:07:55 ................................Count: 227
+2023-04-30 00:07:55  InventoryFilter
+2023-04-30 00:07:55 ................................Count: 8622
+2023-04-30 00:07:55  InvoiceStatusFilter
+2023-04-30 00:07:55  InvoiceDetailFilter
+2023-04-30 00:07:55  InvoiceDetailSerialFilter
+2023-04-30 00:07:55  ServiceFilter
+2023-04-30 00:07:55  InvoiceReturnsFilter
+2023-04-30 00:07:55  InventoryHistory
+2023-04-30 00:07:55  PurchaseFilter
+2023-04-30 00:07:56  PurchaseDetail
+2023-04-30 00:07:56  Quotation
+2023-04-30 00:07:56  QuotationDetail
+2023-04-30 00:07:56  Payment
+2023-04-30 00:07:56  Payable
+2023-04-30 00:07:56  GoodsReceive
+2023-04-30 00:07:56  Adjustment
+2023-04-30 00:07:56  DeliveryDetail
+2023-04-30 00:07:56  CashTake
+2023-04-30 00:07:56  Department
+2023-04-30 00:07:56  Tax
+2023-04-30 00:07:57  DepartmentSearch
+2023-04-30 00:07:57  Bin
+2023-04-30 00:07:57  BinSearch
+2023-04-30 00:07:57  InventorySearch
+2023-04-30 00:07:57  InventoryBreak
+2023-04-30 00:07:57  InventoryBarcode
+2023-04-30 00:07:57  InventoryConversion
+2023-04-30 00:07:57  InventoryBreak
+2023-04-30 00:07:57  InventoryKit
+2023-04-30 00:07:57  InventoryConversion
+2023-04-30 00:07:57  CustomerSearch
+2023-04-30 00:07:57  CustomerFilter
+2023-04-30 00:07:57  Customer
+2023-04-30 00:07:57  CustomerGroup
+2023-04-30 00:07:57  CustomerHistory
+2023-04-30 00:07:57  Supplier
+2023-04-30 00:07:58  SupplierSearch
+2023-04-30 00:07:58  SupplierHistory
+2023-04-30 00:07:58  InvoiceDetailSerial
+2023-04-30 00:07:58  CustomerVoucher
+2023-04-30 00:07:58  InvoiceReturns Again
+2023-04-30 00:07:58  InvoiceStatus Again
+2023-04-30 00:07:58  InvoiceDetail Again
+2023-04-30 00:07:58  Invoice Again
+2023-04-30 00:07:58  Purchase
+2023-04-30 00:07:58  PurchaseDetail
+2023-04-30 00:07:58  ProgramOptions
+2023-04-30 00:07:58  ProgramSequence
+2023-04-30 00:07:58  GoodsReceive
+2023-04-30 00:07:58  GoodsReceiveDetail
+2023-04-30 00:07:58  Adjustment
+2023-04-30 00:07:58  AdjustmentDetail
+2023-04-30 00:07:59  Layaway
+2023-04-30 00:07:59  LayawayDetail
+2023-04-30 00:07:59  LayawayPayment
+2023-04-30 00:07:59  Transaction
+2023-04-30 00:07:59  TransactionDetail
+2023-04-30 00:07:59  Service
+2023-04-30 00:07:59  ServiceDetail
+2023-04-30 00:07:59  QuotationDetail
+2023-04-30 00:07:59  Quotation
+2023-04-30 00:07:59  Delivery
+2023-04-30 00:07:59  DeliveryDetail
+2023-04-30 00:07:59  Payment
+2023-04-30 00:07:59  Payable
+2023-04-30 00:07:59  PaidOut
+2023-04-30 00:07:59  ZeroOut
+2023-04-30 00:07:59  SalesOut
+2023-04-30 00:08:00  InventoryBarcode
+2023-04-30 00:08:00  Hold
+2023-04-30 00:08:00  HoldDetail
+2023-04-30 00:08:00  HoldDetailSerial
+2023-04-30 00:08:00  Order
+2023-04-30 00:08:00  OrderDetail
+2023-04-30 00:08:00  OrderDetailSerial
+2023-04-30 00:08:00  Inventory
+2023-04-30 00:08:00  GoodsDelivered and relating tables temp for now.
+2023-04-30 00:08:00  Registration
+2023-04-30 00:08:00  Sale
+2023-04-30 00:08:00  Promotion
+2023-04-30 00:08:00  PromotionLog
+2023-04-30 00:08:00  SnapInvoice
+2023-04-30 00:08:00  SnapInvoiceDetail
+2023-04-30 00:08:00  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=43% ;
+[Disk monitor] : Available to user=93867118592, Total on disk=1000200990720, Free total on disk=93867118592 ;
+Computer Name  : DESKTOP-11JA0M2
+IP Address     : 192.168.1.111
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 42 %
+
+=================================== PRINTERS INFO==================================
+AnyDesk Printer
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2023-04-30 00:09:26  ....................Data Module Create.
+2023-04-30 00:09:26  ....................Choose Company Profile...
+2023-04-30 00:12:21  ....................Open Database...
+2023-04-30 00:12:21  Data Path: D:\All Folders\Software\Application Software\AccuPoint\Data\03-ACCUPOINT-HARDWARE 4945
+2023-04-30 00:12:21  ....................Session Security...
+2023-04-30 00:12:21  ....................First Beep...
+2023-04-30 00:12:21  Station
+2023-04-30 00:12:21  InvoiceFilter
+2023-04-30 00:12:21  User
+2023-04-30 00:12:21  UserAccess
+2023-04-30 00:12:21  UserGroup
+2023-04-30 00:12:21  InventoryBreakFilter
+2023-04-30 00:12:21 ................................Count: 273
+2023-04-30 00:12:21  InventoryBarcodeFilter
+2023-04-30 00:12:21 ................................Count: 0
+2023-04-30 00:12:22  InventoryConversion
+2023-04-30 00:12:22 ................................Count: 227
+2023-04-30 00:12:22  InventoryFilter
+2023-04-30 00:12:22 ................................Count: 8622
+2023-04-30 00:12:22  InvoiceStatusFilter
+2023-04-30 00:12:22  InvoiceDetailFilter
+2023-04-30 00:12:22  InvoiceDetailSerialFilter
+2023-04-30 00:12:22  ServiceFilter
+2023-04-30 00:12:22  InvoiceReturnsFilter
+2023-04-30 00:12:22  InventoryHistory
+2023-04-30 00:12:22  PurchaseFilter
+2023-04-30 00:12:22  PurchaseDetail
+2023-04-30 00:12:22  Quotation
+2023-04-30 00:12:22  QuotationDetail
+2023-04-30 00:12:22  Payment
+2023-04-30 00:12:22  Payable
+2023-04-30 00:12:23  GoodsReceive
+2023-04-30 00:12:23  Adjustment
+2023-04-30 00:12:23  DeliveryDetail
+2023-04-30 00:12:23  CashTake
+2023-04-30 00:12:23  Department
+2023-04-30 00:12:23  Tax
+2023-04-30 00:12:23  DepartmentSearch
+2023-04-30 00:12:23  Bin
+2023-04-30 00:12:23  BinSearch
+2023-04-30 00:12:23  InventorySearch
+2023-04-30 00:12:23  InventoryBreak
+2023-04-30 00:12:23  InventoryBarcode
+2023-04-30 00:12:23  InventoryConversion
+2023-04-30 00:12:24  InventoryBreak
+2023-04-30 00:12:24  InventoryKit
+2023-04-30 00:12:24  InventoryConversion
+2023-04-30 00:12:24  CustomerSearch
+2023-04-30 00:12:24  CustomerFilter
+2023-04-30 00:12:24  Customer
+2023-04-30 00:12:24  CustomerGroup
+2023-04-30 00:12:24  CustomerHistory
+2023-04-30 00:12:24  Supplier
+2023-04-30 00:12:24  SupplierSearch
+2023-04-30 00:12:24  SupplierHistory
+2023-04-30 00:12:24  InvoiceDetailSerial
+2023-04-30 00:12:24  CustomerVoucher
+2023-04-30 00:12:24  InvoiceReturns Again
+2023-04-30 00:12:24  InvoiceStatus Again
+2023-04-30 00:12:25  InvoiceDetail Again
+2023-04-30 00:12:25  Invoice Again
+2023-04-30 00:12:25  Purchase
+2023-04-30 00:12:25  PurchaseDetail
+2023-04-30 00:12:25  ProgramOptions
+2023-04-30 00:12:25  ProgramSequence
+2023-04-30 00:12:25  GoodsReceive
+2023-04-30 00:12:25  GoodsReceiveDetail
+2023-04-30 00:12:25  Adjustment
+2023-04-30 00:12:25  AdjustmentDetail
+2023-04-30 00:12:25  Layaway
+2023-04-30 00:12:25  LayawayDetail
+2023-04-30 00:12:26  LayawayPayment
+2023-04-30 00:12:26  Transaction
+2023-04-30 00:12:26  TransactionDetail
+2023-04-30 00:12:26  Service
+2023-04-30 00:12:26  ServiceDetail
+2023-04-30 00:12:26  QuotationDetail
+2023-04-30 00:12:26  Quotation
+2023-04-30 00:12:26  Delivery
+2023-04-30 00:12:26  DeliveryDetail
+2023-04-30 00:12:26  Payment
+2023-04-30 00:12:26  Payable
+2023-04-30 00:12:26  PaidOut
+2023-04-30 00:12:26  ZeroOut
+2023-04-30 00:12:27  SalesOut
+2023-04-30 00:12:27  InventoryBarcode
+2023-04-30 00:12:27  Hold
+2023-04-30 00:12:27  HoldDetail
+2023-04-30 00:12:27  HoldDetailSerial
+2023-04-30 00:12:27  Order
+2023-04-30 00:12:27  OrderDetail
+2023-04-30 00:12:27  OrderDetailSerial
+2023-04-30 00:12:27  Inventory
+2023-04-30 00:12:27  GoodsDelivered and relating tables temp for now.
+2023-04-30 00:12:27  Registration
+2023-04-30 00:12:27  Sale
+2023-04-30 00:12:27  Promotion
+2023-04-30 00:12:27  PromotionLog
+2023-04-30 00:12:27  SnapInvoice
+2023-04-30 00:12:28  SnapInvoiceDetail
+2023-04-30 00:12:28  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=2147483647, Load=35% ;
+[Disk monitor] : Available to user=96679215104, Total on disk=1000200990720, Free total on disk=96679215104 ;
+Computer Name  : DESKTOP-11JA0M2
+IP Address     : 169.254.143.22
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 35 %
+
+=================================== PRINTERS INFO==================================
+AnyDesk Printer
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2023-04-30 01:23:56  ....................Data Module Create.
+2023-04-30 01:23:56  ....................Choose Company Profile...
+2023-04-30 01:24:00  ....................Open Database...
+2023-04-30 01:24:00  Data Path: D:\All Folders\Software\Application Software\AccuPoint\Data\13-ACCUPOINT-PHONE STORE
+2023-04-30 01:24:00  ....................Session Security...
+2023-04-30 01:24:00  ....................First Beep...
+2023-04-30 01:24:00  Station
+2023-04-30 01:24:00  InvoiceFilter
+2023-04-30 01:24:00  User
+2023-04-30 01:24:00  UserAccess
+2023-04-30 01:24:00  UserGroup
+2023-04-30 01:24:00  InventoryBreakFilter
+2023-04-30 01:24:00 ................................Count: 0
+2023-04-30 01:24:01  InventoryBarcodeFilter
+2023-04-30 01:24:01 ................................Count: 0
+2023-04-30 01:24:01  InventoryConversion
+2023-04-30 01:24:01 ................................Count: 0
+2023-04-30 01:24:01  InventoryFilter
+2023-04-30 01:24:01 ................................Count: 2
+2023-04-30 01:24:01  InvoiceStatusFilter
+2023-04-30 01:24:01  InvoiceDetailFilter
+2023-04-30 01:24:01  InvoiceDetailSerialFilter
+2023-04-30 01:24:01  ServiceFilter
+2023-04-30 01:24:01  InvoiceReturnsFilter
+2023-04-30 01:24:01  InventoryHistory
+2023-04-30 01:24:01  PurchaseFilter
+2023-04-30 01:24:01  PurchaseDetail
+2023-04-30 01:24:01  Quotation
+2023-04-30 01:24:01  QuotationDetail
+2023-04-30 01:24:02  Payment
+2023-04-30 01:24:02  Payable
+2023-04-30 01:24:02  GoodsReceive
+2023-04-30 01:24:02  Adjustment
+2023-04-30 01:24:02  DeliveryDetail
+2023-04-30 01:24:02  CashTake
+2023-04-30 01:24:02  Department
+2023-04-30 01:24:02  Tax
+2023-04-30 01:24:02  DepartmentSearch
+2023-04-30 01:24:02  Bin
+2023-04-30 01:24:02  BinSearch
+2023-04-30 01:24:02  InventorySearch
+2023-04-30 01:24:02  InventoryBreak
+2023-04-30 01:24:02  InventoryBarcode
+2023-04-30 01:24:02  InventoryConversion
+2023-04-30 01:24:03  InventoryBreak
+2023-04-30 01:24:03  InventoryKit
+2023-04-30 01:24:03  InventoryConversion
+2023-04-30 01:24:03  CustomerSearch
+2023-04-30 01:24:03  CustomerFilter
+2023-04-30 01:24:03  Customer
+2023-04-30 01:24:03  CustomerGroup
+2023-04-30 01:24:03  CustomerHistory
+2023-04-30 01:24:03  Supplier
+2023-04-30 01:24:03  SupplierSearch
+2023-04-30 01:24:03  SupplierHistory
+2023-04-30 01:24:03  InvoiceDetailSerial
+2023-04-30 01:24:03  CustomerVoucher
+2023-04-30 01:24:03  InvoiceReturns Again
+2023-04-30 01:24:03  InvoiceStatus Again
+2023-04-30 01:24:03  InvoiceDetail Again
+2023-04-30 01:24:04  Invoice Again
+2023-04-30 01:24:04  Purchase
+2023-04-30 01:24:04  PurchaseDetail
+2023-04-30 01:24:04  ProgramOptions
+2023-04-30 01:24:04  ProgramSequence
+2023-04-30 01:24:04  GoodsReceive
+2023-04-30 01:24:04  GoodsReceiveDetail
+2023-04-30 01:24:04  Adjustment
+2023-04-30 01:24:04  AdjustmentDetail
+2023-04-30 01:24:04  Layaway
+2023-04-30 01:24:04  LayawayDetail
+2023-04-30 01:24:04  LayawayPayment
+2023-04-30 01:24:04  Transaction
+2023-04-30 01:24:04  TransactionDetail
+2023-04-30 01:24:04  Service
+2023-04-30 01:24:04  ServiceDetail
+2023-04-30 01:24:05  QuotationDetail
+2023-04-30 01:24:05  Quotation
+2023-04-30 01:24:05  Delivery
+2023-04-30 01:24:05  DeliveryDetail
+2023-04-30 01:24:05  Payment
+2023-04-30 01:24:05  Payable
+2023-04-30 01:24:05  PaidOut
+2023-04-30 01:24:05  ZeroOut
+2023-04-30 01:24:05  SalesOut
+2023-04-30 01:24:05  InventoryBarcode
+2023-04-30 01:24:05  Hold
+2023-04-30 01:24:05  HoldDetail
+2023-04-30 01:24:05  HoldDetailSerial
+2023-04-30 01:24:05  Order
+2023-04-30 01:24:05  OrderDetail
+2023-04-30 01:24:05  OrderDetailSerial
+2023-04-30 01:24:06  Inventory
+2023-04-30 01:24:06  GoodsDelivered and relating tables temp for now.
+2023-04-30 01:24:06  Registration
+2023-04-30 01:24:06  Sale
+2023-04-30 01:24:06  Promotion
+2023-04-30 01:24:06  PromotionLog
+2023-04-30 01:24:06  SnapInvoice
+2023-04-30 01:24:06  SnapInvoiceDetail
+2023-04-30 01:24:06  ............................... Data Load Completed
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1537191936, Load=63% ;
+[Disk monitor] : Available to user=104360411136, Total on disk=1000200990720, Free total on disk=104360411136 ;
+Computer Name  : DESKTOP-6DC7HK3
+IP Address     : 192.168.1.111
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 63 %
+
+=================================== PRINTERS INFO==================================
+AnyDesk Printer
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+Send To OneNote 2010
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2023-06-11 22:32:28  ....................Data Module Create.
+2023-06-11 22:32:28  ....................Choose Company Profile...
+2023-06-11 22:32:31  ....................Exit Company Profile Selection...
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1403723776, Load=66% ;
+[Disk monitor] : Available to user=104124887040, Total on disk=1000200990720, Free total on disk=104124887040 ;
+Computer Name  : DESKTOP-6DC7HK3
+IP Address     : 192.168.1.111
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 66 %
+
+=================================== PRINTERS INFO==================================
+AnyDesk Printer
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+Send To OneNote 2010
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2023-06-11 22:50:35  ....................Data Module Create.
+2023-06-11 22:50:35  ....................Choose Company Profile...
+2023-06-11 22:50:57  ....................Exit Company Profile Selection...
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1744547840, Load=58% ;
+[Disk monitor] : Available to user=173983338496, Total on disk=1000200990720, Free total on disk=173983338496 ;
+Computer Name  : DESKTOP-6DC7HK3
+IP Address     : 192.168.50.146
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Management
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 58 %
+
+=================================== PRINTERS INFO==================================
+AnyDesk Printer
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+Send To OneNote 2010
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: E:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2025-06-15 13:07:57  ....................Data Module Create.
+2025-06-15 13:07:57  ....................Choose Company Profile...
+2025-06-15 13:08:42  ....................Open Database...
+2025-06-15 13:08:42  Data Path: C:\Program Files (x86)\AccuPoint\Data\13-ACCUPOINT-PHONE STORE
+2025-06-15 13:08:42  ....................Session Security...
+2025-06-15 13:08:42  ....................First Beep...
+2025-06-15 13:08:42  Station
+2025-06-15 13:08:42  InvoiceFilter
+2025-06-15 13:08:42  ............................... Data Access Restriction
+2025-06-15 13:08:42  ...............................DBISAM Engine Error # 11010 Table or backup file 'Invoice' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1455280128, Load=65% ;
+[Disk monitor] : Available to user=147768549376, Total on disk=1000200990720, Free total on disk=147768549376 ;
+Computer Name  : DESKTOP-RD59GL4
+IP Address     : 192.168.50.111
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Creator Hub
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 65 %
+
+=================================== PRINTERS INFO==================================
+AnyDesk Printer
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2026-10-10 06:02:51  ....................Data Module Create.
+2026-10-10 06:02:51  ....................Choose Company Profile...
+2026-10-10 06:03:03  ....................Open Database...
+2026-10-10 06:03:03  Data Path: C:\Program Files (x86)\AccuPoint\Data\13-ACCUPOINT-PHONE STORE
+2026-10-10 06:03:03  ....................Session Security...
+2026-10-10 06:03:04  ....................First Beep...
+2026-10-10 06:03:04  ............................... Data Access Restriction
+2026-10-10 06:03:04  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1652359168, Load=60% ;
+[Disk monitor] : Available to user=147768545280, Total on disk=1000200990720, Free total on disk=147768545280 ;
+Computer Name  : DESKTOP-RD59GL4
+IP Address     : 192.168.50.111
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Creator Hub
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 60 %
+
+=================================== PRINTERS INFO==================================
+AnyDesk Printer
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2026-10-10 06:03:34  ....................Data Module Create.
+2026-10-10 06:03:34  ....................Choose Company Profile...
+2026-10-10 06:03:40  ....................Open Database...
+2026-10-10 06:03:40  Data Path: F:\All Folders\AccuPoint\Data\02-ACCUPOINT-WHOLESALE 4945
+2026-10-10 06:03:41  ....................Session Security...
+2026-10-10 06:03:41  ....................First Beep...
+2026-10-10 06:03:41  ............................... Data Access Restriction
+2026-10-10 06:03:41  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist
+
+ _______                 _______       __       __      _______ _______ _______ 
+|   _   |----.----.--.--|   _   |-----|__|-----|  |_   |   _   |   _   |   _   |
+|.  |   |  __|  __|  |  |.  |   |  _  |  |     |   _|  |.  |   |.  |   |   |___|
+|.  _   |____|____|_____|.  ____|_____|__|__|__|____|  |.  ____|.  |   |____   |
+|:. |:. |               |:. |                          |:. |   |:.     |:.     |
+`--- ---'               `---'                          `---'   `-------`-------
+
+
+           AccuPoint POS Copyright © Kimo Waugh. All Rights Reserved.           
+
+
+
+===============================  OS version info  =================================
+  Platform  : Windows NT, Windows 2000, Windows XP, or Windows Server 2003 family.
+  OS Name   :  ()( (Terminal Server  Personal))
+  (Major Version[ 6 ]  Minor Version[ 2 ] Build Number[ 9200 ]  Platform ID[ 2 ])
+===================================================================================
+
+=================================== HARDWARE INFO =================================
+[RAM  monitor] : Total=2147483647, Avail=1684869120, Load=59% ;
+[Disk monitor] : Available to user=147768545280, Total on disk=1000200990720, Free total on disk=147768545280 ;
+Computer Name  : DESKTOP-RD59GL4
+IP Address     : 192.168.50.111
+Processor Type : Intel Pentium
+Processor Info : GenuineIntel
+System User    : Creator Hub
+Platform Info  : Windows NT
+Date Format    : M/d/yyyy
+Windows Version: 6.2
+Time Zone      : SA Pacific Standard Time
+Memory Used    : 59 %
+
+=================================== PRINTERS INFO==================================
+AnyDesk Printer
+Fax
+Microsoft Print to PDF
+Microsoft XPS Document Writer
+
+=================================== PROGRAM INFO ==================================
+Application: AccuPoint POS v9.4.431.4945
+Filename: D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+Parameters: (No params)
+
+==================================== DATA INFO ====================================
+
+2026-10-10 06:04:03  ....................Data Module Create.
+2026-10-10 06:04:03  ....................Choose Company Profile...
+2026-10-10 06:04:22  ....................Open Database...
+2026-10-10 06:04:22  Data Path: C:\Program Files (x86)\AccuPoint\Data\02-ACCUPOINT-WHOLESALE 4945
+2026-10-10 06:04:22  ....................Session Security...
+2026-10-10 06:04:22  ....................First Beep...
+2026-10-10 06:04:22  ............................... Data Access Restriction
+2026-10-10 06:04:22  ...............................DBISAM Engine Error # 11010 Table or backup file 'Register' does not exist

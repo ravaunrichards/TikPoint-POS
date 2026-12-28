@@ -1,0 +1,37 @@
+
+LogFile started: 9/3/2022 10:31:54 PM
+Application    : New Branch ~ AccuPoint POS
+Path/ExeName   : F:\All Folders\AccuPoint\AccuPoint.exe
+********************************************************************************
+
+Entries:
+ [10:31:54 PM] [9/3/2022]TLMDGroupBox (Name: LMDGroupBox23): Cannot open file "C:\Program Files (x86)\AccuPoint\Report\ShelfEdge_SKU_60x30_UC.fr3". The system cannot find the path specified, Address: 00086F86
+ [10:31:56 PM] [9/3/2022]TLMDGroupBox (Name: LMDGroupBox23): Cannot open file "C:\Program Files (x86)\AccuPoint\Report\PoleTag_Letter_2.fr3". The system cannot find the path specified, Address: 00086F86
+ [10:36:40 PM] [9/3/2022]TLMDGroupBox (Name: LMDGroupBox23): Cannot open file "C:\Program Files (x86)\AccuPoint\Report\PoleTag_Letter_2.fr3". The system cannot find the path specified, Address: 00086F86
+ [11:02:10 PM] [9/3/2022]TPanel (Name: Panel3): Access violation at address 0092915F in module 'AccuPoint.exe'. Read of address 00000000, Address: 0092915F
+
+LogFile started: 9/3/2022 11:19:02 PM
+Application    : New Branch ~ AccuPoint POS
+Path/ExeName   : F:\All Folders\AccuPoint\AccuPoint.exe
+********************************************************************************
+
+Entries:
+ [11:19:02 PM] [9/3/2022]TPanel (Name: Panel4): TableInvoiceDetail: Dataset not in edit or insert mode, Address: 0020AF24
+ [11:23:53 PM] [9/3/2022]TMainForm (Name: MainForm): Access violation at address 0011237E in module 'AccuPoint.exe'. Read of address 000002F4, Address: 0011237E
+
+LogFile started: 10/30/2022 10:34:03 PM
+Application    : AccuPoint POS
+Path/ExeName   : G:\All Folders\AccuPoint\AccuPoint.exe
+********************************************************************************
+
+Entries:
+ [10:34:03 PM] [10/30/2022]TRegistrationForm (Name: RegistrationForm): TableStation: Cannot perform this operation on a closed dataset, Address: 0020AF24
+
+LogFile started: 1/17/2023 1:57:56 AM
+Application    : AccuPoint POS
+Path/ExeName   : D:\All Folders\Software\Application Software\AccuPoint\AccuPoint.exe
+********************************************************************************
+
+Entries:
+ [1:57:56 AM] [1/17/2023]TLMDGroupBox (Name: LMDGroupBox23): Cannot open file "C:\Program Files (x86)\AccuPoint\Report\ShelfEdge_SKU_60x30_UC.fr3". The system cannot find the path specified, Address: 00086F86
+ [1:57:58 AM] [1/17/2023]TLMDGroupBox (Name: LMDGroupBox23): Cannot open file "C:\Program Files (x86)\AccuPoint\Report\PoleTag_Letter_2.fr3". The system cannot find the path specified, Address: 00086F86

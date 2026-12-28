@@ -1,5 +1,0 @@
-Alter TABLE InventoryBin
-
-
---2019-07-16 v.4270
-Add if not exists Sequence Integer,

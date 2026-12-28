@@ -1,2 +1,0 @@
-
-Drop INDEX  Station.StationNameIndex

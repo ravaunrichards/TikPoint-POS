@@ -1,0 +1,1 @@
+CREATE NOCASE INDEX IF NOT EXISTS "NameIndex" ON "Quotation" ("Name") COMPRESS FULL;

@@ -1,0 +1,1 @@
+CREATE NOCASE INDEX IF NOT EXISTS "DepartmentIndex" ON "PhysicalInventory" ("Department","Description") COMPRESS NONE;

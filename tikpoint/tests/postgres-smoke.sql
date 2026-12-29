@@ -160,10 +160,61 @@ begin
   if not v_denied then raise exception 'Sale unexpectedly committed without an open register shift'; end if;
 end $test$;
 
+do $test$
+declare v_sale uuid; v_sale_item uuid; v_result jsonb; v_qty numeric;
+begin
+  select id into v_sale from public.pos_sales where idempotency_key='99999999-9999-4999-8999-999999999991';
+  select id into v_sale_item from public.pos_sale_items where sale_id=v_sale;
+  v_result:=public.pos_process_return(
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',v_sale,'Customer return','cash',
+    jsonb_build_array(jsonb_build_object('sale_item_id',v_sale_item,'quantity',1,'restock',true))
+  );
+  if (v_result->>'refund_total_minor')::bigint<>1000 or v_result->>'refund_status'<>'processed' then
+    raise exception 'Cash return did not process correctly: %',v_result;
+  end if;
+  select quantity_on_hand into v_qty from public.pos_inventory where product_id='dddddddd-dddd-4ddd-8ddd-dddddddddddd';
+  if v_qty<>9 then raise exception 'Returned stock was not restocked'; end if;
+  begin
+    perform public.pos_process_return(
+      'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',v_sale,'Excess return','cash',
+      jsonb_build_array(jsonb_build_object('sale_item_id',v_sale_item,'quantity',2,'restock',true))
+    );
+    raise exception 'Over-return unexpectedly succeeded';
+  exception when raise_exception then
+    if sqlerrm='Over-return unexpectedly succeeded' then raise; end if;
+  end;
+
+  select id into v_sale from public.pos_sales where idempotency_key='99999999-9999-4999-8999-999999999992';
+  select id into v_sale_item from public.pos_sale_items where sale_id=v_sale;
+  v_result:=public.pos_process_return(
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',v_sale,'Card purchase return','card',
+    jsonb_build_array(jsonb_build_object('sale_item_id',v_sale_item,'quantity',1,'restock',true))
+  );
+  if v_result->>'refund_status'<>'pending' then raise exception 'Card refund should remain pending for provider confirmation'; end if;
+  select quantity_on_hand into v_qty from public.pos_inventory where product_id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+  if v_qty<>5 then raise exception 'Card return did not restock inventory'; end if;
+end $test$;
+
+reset role;
+set role service_role;
+do $test$
+declare v_refund uuid; v_sale uuid; v_result jsonb;
+begin
+  select rf.id,r.sale_id into v_refund,v_sale
+    from public.pos_refunds rf join public.pos_returns r on r.id=rf.return_id
+    where r.sale_id=(select id from public.pos_sales where idempotency_key='99999999-9999-4999-8999-999999999992');
+  v_result:=public.pos_finalize_refund(v_refund,'refund-event-success','refund-provider-ref',true);
+  if v_result->>'status'<>'processed' then raise exception 'Verified refund webhook did not finalize'; end if;
+  v_result:=public.pos_finalize_refund(v_refund,'refund-event-success','refund-provider-ref',true);
+  if v_result->>'replayed'<>'true' then raise exception 'Refund webhook replay was not idempotent'; end if;
+  if (select status from public.pos_sales where id=v_sale)<>'refunded' then raise exception 'Fully refunded sale status was not updated'; end if;
+end $test$;
+reset role;
+
 set role authenticated;
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
 do $test$
-declare v_result jsonb; v_product uuid; v_qty numeric;
+declare v_result jsonb; v_product uuid; v_qty numeric; v_supplier uuid; v_po uuid; v_po_line uuid;
 begin
   v_result:=public.pos_create_product(
     'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
@@ -183,6 +234,24 @@ begin
   end;
   select quantity_on_hand into v_qty from public.pos_inventory where product_id=v_product;
   if v_qty<>6 then raise exception 'Rejected adjustment changed stock'; end if;
+  v_result:=public.pos_create_supplier('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','CI Supplier','Buyer','supplier@example.test','8765550100','TAX-001');
+  v_supplier:=(v_result->>'supplier_id')::uuid;
+  v_result:=public.pos_create_purchase_order('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',v_supplier,'JMD',
+    jsonb_build_array(jsonb_build_object('product_id',v_product,'quantity',10,'unit_cost_minor',500)));
+  v_po:=(v_result->>'purchase_order_id')::uuid;
+  select id into v_po_line from public.pos_purchase_order_items where purchase_order_id=v_po;
+  v_result:=public.pos_receive_purchase_order('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',v_po,jsonb_build_array(jsonb_build_object('purchase_order_item_id',v_po_line,'quantity',4)));
+  if v_result->>'status'<>'partially_received' then raise exception 'Partial purchase receipt status incorrect'; end if;
+  v_result:=public.pos_receive_purchase_order('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',v_po,jsonb_build_array(jsonb_build_object('purchase_order_item_id',v_po_line,'quantity',6)));
+  if v_result->>'status'<>'received' then raise exception 'Purchase order did not complete after final receipt'; end if;
+  select quantity_on_hand into v_qty from public.pos_inventory where product_id=v_product;
+  if v_qty<>16 then raise exception 'Purchase receiving did not update stock correctly: %',v_qty; end if;
+  begin
+    perform public.pos_receive_purchase_order('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',v_po,jsonb_build_array(jsonb_build_object('purchase_order_item_id',v_po_line,'quantity',1)));
+    raise exception 'Receiving a completed purchase order unexpectedly succeeded';
+  exception when raise_exception then
+    if sqlerrm='Receiving a completed purchase order unexpectedly succeeded' then raise; end if;
+  end;
 end $test$;
 
 select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);

@@ -154,32 +154,33 @@ export default function App() {
   },[session?.user.id,workspaceReload]);
 
   useEffect(()=>{
-    if(!supabase || !organization || !session?.user) return;
+    const client=supabase;
+    if(!client || !organization || !session?.user) return;
     let alive=true;
     const load=async()=>{
       try {
         if(active==="Orders" || active==="Reports"){
-          const r=await supabase.from("pos_sales").select("id,receipt_number,status,currency,total_minor,created_at").eq("organization_id",organization.id).order("created_at",{ascending:false}).limit(100);
+          const r=await client.from("pos_sales").select("id,receipt_number,status,currency,total_minor,created_at").eq("organization_id",organization.id).order("created_at",{ascending:false}).limit(100);
           if(r.error) throw r.error;
           if(alive) setSales((r.data ?? []) as SaleRow[]);
         }
         if(active==="Customers" || active==="Checkout"){
-          const r=await supabase.from("pos_customers").select("id,display_name,email,phone").eq("organization_id",organization.id).order("display_name").limit(200);
+          const r=await client.from("pos_customers").select("id,display_name,email,phone").eq("organization_id",organization.id).order("display_name").limit(200);
           if(r.error) throw r.error;
           if(alive) setCustomers((r.data ?? []) as CustomerRow[]);
         }
         if(active==="Suppliers" || active==="Purchasing"){
-          const r=await supabase.from("pos_suppliers").select("id,name,contact_name,email,phone").eq("organization_id",organization.id).order("name").limit(200);
+          const r=await client.from("pos_suppliers").select("id,name,contact_name,email,phone").eq("organization_id",organization.id).order("name").limit(200);
           if(r.error) throw r.error;
           if(alive) setSuppliers((r.data ?? []) as SupplierRow[]);
         }
         if(active==="Purchasing"){
-          const r=await supabase.from("pos_purchase_orders").select("id,order_number,status,currency,total_minor,created_at,supplier_id").eq("organization_id",organization.id).order("created_at",{ascending:false}).limit(100);
+          const r=await client.from("pos_purchase_orders").select("id,order_number,status,currency,total_minor,created_at,supplier_id").eq("organization_id",organization.id).order("created_at",{ascending:false}).limit(100);
           if(r.error) throw r.error;
           if(alive) setPurchaseOrders((r.data ?? []) as PurchaseRow[]);
         }
         if(active==="Returns"){
-          const r=await supabase.from("pos_returns").select("id,receipt_number,status,refund_total_minor,reason,created_at").eq("organization_id",organization.id).order("created_at",{ascending:false}).limit(100);
+          const r=await client.from("pos_returns").select("id,receipt_number,status,refund_total_minor,reason,created_at").eq("organization_id",organization.id).order("created_at",{ascending:false}).limit(100);
           if(r.error) throw r.error;
           if(alive) setReturns((r.data ?? []) as ReturnRow[]);
         }

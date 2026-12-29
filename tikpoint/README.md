@@ -15,7 +15,7 @@ npm run build
 
 Without Supabase environment variables, the interface runs in clearly labelled demo mode. Demo cart actions are local previews only; they do not create sales, collect payments, decrement inventory, or represent completed transactions.
 
-With Supabase configured, the application supports email/password authentication, first-business setup, live organization catalogue and inventory reads, and cash sale commits through the trusted database RPC, and idempotent invoice issuance for paid sales.
+With Supabase configured, the application supports email/password authentication, first-business setup, live organization catalogue and inventory reads, active location/register selection, cash sale commits through the trusted database RPC, and idempotent invoice issuance for paid sales.
 
 ## Architecture
 

@@ -141,7 +141,7 @@ reset role;
 set role authenticated;
 select set_config('request.jwt.claim.sub','33333333-3333-4333-8333-333333333333',false);
 do $$
-declare v_denied boolean := false; v_visible integer;
+declare v_denied boolean := false; v_visible integer; v_created jsonb; v_org_count integer;
 begin
   select count(*) into v_visible from public.pos_products
    where organization_id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
@@ -158,5 +158,9 @@ begin
   exception when raise_exception then v_denied := true;
   end;
   if not v_denied then raise exception 'Non-member unexpectedly committed a sale'; end if;
-end $$;
+  v_created := public.pos_create_organization('New CI Business','JMD','First location','Front register');
+  if coalesce(v_created->>'organization_id','')='' then raise exception 'Organization bootstrap returned no organization id'; end if;
+  select count(*) into v_org_count from public.pos_organizations;
+  if v_org_count <> 1 then raise exception 'New owner cannot see exactly their own organization'; end if;
+end $;
 reset role;

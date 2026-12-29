@@ -43,7 +43,7 @@ async function fetchWorkspaceData() {
   const palette:Record<string,string> = {Apparel:"#e8e4ff",Footwear:"#e0f0e9",Accessories:"#f7eadc",Electronics:"#e3edf8",Home:"#f6e4eb"};
   const mapped:Product[] = (productsResult.data ?? []).map((p:any)=>({
     id:p.id,name:p.name,sku:p.sku,barcode:p.barcode ?? "",category:p.category ?? "Other",
-    price:fromMinor(Number(p.unit_price_minor),p.currency),currency:p.currency,stock:stock.get(p.id) ?? 0,onHand:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_on_hand ?? 0),reserved:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_reserved ?? 0),
+    price:fromMinor(Number(p.unit_price_minor),p.currency),currency:p.currency,stock:stock.get(p.id) ?? 0,onHand:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_on_hand ?? 0),reserved:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_reserved ?? 0),onHand:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_on_hand ?? 0),reserved:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_reserved ?? 0),
     trackInventory:p.track_inventory,color:palette[p.category ?? ""] ?? "#e8edf0",mark:(p.name ?? "P").slice(0,1).toUpperCase()
   }));
   return {organization:{id:orgResult.data.id,name:orgResult.data.name,currency:orgResult.data.base_currency},locationId:locationResult.data.id,locationName:locationResult.data.name,registerId:registerResult.data.id,registerName:registerResult.data.name,products:mapped};

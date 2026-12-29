@@ -4,6 +4,11 @@ import { backendMode, supabase } from "./lib/supabase";
 
 type Product = { id: string; name: string; sku: string; category: string; price: number; stock: number; color: string; mark: string; currency?: string; barcode?: string; trackInventory?: boolean; onHand?: number; reserved?: number };
 type CartLine = { product: Product; quantity: number };
+type SaleRow = { id:string; receipt_number:string; status:string; currency:string; total_minor:number; created_at:string };
+type CustomerRow = { id:string; display_name:string; email:string|null; phone:string|null };
+type SupplierRow = { id:string; name:string; contact_name:string|null; email:string|null; phone:string|null };
+type PurchaseRow = { id:string; order_number:string; status:string; currency:string; total_minor:number; created_at:string; supplier_id:string };
+type ReturnRow = { id:string; receipt_number:string; status:string; refund_total_minor:number; reason:string; created_at:string };
 
 const products: Product[] = [
   { id:"p1",name:"Classic T-Shirt",sku:"APP-001",category:"Apparel",price:2400,stock:42,color:"#e8e4ff",mark:"T" },
@@ -81,6 +86,15 @@ export default function App() {
   const [adjustProductId,setAdjustProductId] = useState("");
   const [adjustForm,setAdjustForm] = useState({delta:"",reason:""});
   const [operationBusy,setOperationBusy] = useState(false);
+  const [sales,setSales] = useState<SaleRow[]>([]);
+  const [customers,setCustomers] = useState<CustomerRow[]>([]);
+  const [suppliers,setSuppliers] = useState<SupplierRow[]>([]);
+  const [purchaseOrders,setPurchaseOrders] = useState<PurchaseRow[]>([]);
+  const [returns,setReturns] = useState<ReturnRow[]>([]);
+  const [showCustomerForm,setShowCustomerForm] = useState(false);
+  const [customerForm,setCustomerForm] = useState({name:"",email:"",phone:""});
+  const [showSupplierForm,setShowSupplierForm] = useState(false);
+  const [supplierForm,setSupplierForm] = useState({name:"",contact:"",email:"",phone:"",tax:""});
 
   const [query,setQuery] = useState("");
   const [cart,setCart] = useState<CartLine[]>([]);

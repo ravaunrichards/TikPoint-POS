@@ -137,7 +137,7 @@ begin
     v_tax_total:=v_tax_total+v_line_tax;
   end loop;
 
-  if v_tax_total>0 then
+  if v_tax_total>0 and v_sale.tax_mode='exclusive' then
     update public.pos_returns set refund_total_minor=refund_total_minor+v_tax_total where id=v_return_id;
     update public.pos_refunds set amount_minor=amount_minor+v_tax_total where return_id=v_return_id;
     if p_method='cash' then
@@ -157,7 +157,7 @@ begin
   if v_processed_total>=v_sale.total_minor then
     update public.pos_sales set status='refunded' where id=p_sale_id;
   end if;
-  v_return_total:=coalesce((v_result->>'refund_total_minor')::bigint,0)+v_tax_total;
+  v_return_total:=coalesce((v_result->>'refund_total_minor')::bigint,0)+case when v_sale.tax_mode='exclusive' then v_tax_total else 0 end;
   return v_result||jsonb_build_object('refund_total_minor',v_return_total,'tax_refund_minor',v_tax_total);
 end
 $function$;

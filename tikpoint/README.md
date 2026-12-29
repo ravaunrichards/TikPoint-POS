@@ -33,13 +33,13 @@ With Supabase configured, the application supports email/password authentication
 ## Payment and deployment safety
 
 - Cash checkout can be recorded by an authenticated cashier after cash is received.
-- An organization-wide tax rate can be configured by an owner/admin/manager with inclusive or exclusive pricing. Products can inherit the organization rate, use a product-specific override, or be tax-exempt. Tax defaults to disabled at 0%; confirm local legal rates, exemptions, and tax classes before enabling. Each new sale, invoice, and refund uses the original transaction's tax snapshot.
+- An organization-wide tax rate can be configured by an owner/admin/manager with inclusive or exclusive pricing. Products can inherit the organization rate, use a product-specific override, or be tax-exempt. Only owners, admins and managers can set or change product tax treatment; inventory users can still create ordinary products. Tax defaults to disabled at 0%; confirm local legal rates, exemptions, and tax classes before enabling. Each new sale, invoice, and refund uses the original transaction's tax snapshot.
 - Card/wallet checkout is not exposed in the current UI. Provider-specific checkout and signed webhook adapters must be configured before enabling it.
 - `pos_finalize_tender` is service-role-only. A provider adapter must verify the provider's signature and event authenticity before calling it.
 - Cash refunds can be recorded by an authorized cashier. Electronic refunds remain pending until a provider-specific signed webhook adapter is configured; service-role finalization RPCs are not exposed to browser clients.
 - Configure environment variables in the deployment provider, not in source control.
 - Never expose service-role or payment-provider secrets through `VITE_*`.
-- TikPoint POS must use the exact same Supabase project AND the exact same `main` database branch as TIKORA. Do not create a separate Supabase project, staging branch, preview branch, or separate Auth environment. All twelve POS migrations are applied additively to the shared `main` branch; see [shared TIKORA Supabase deployment](./docs/SHARED_TIKORA_SUPABASE.md) for recorded versions and live verification.
+- TikPoint POS must use the exact same Supabase project AND the exact same `main` database branch as TIKORA. Do not create a separate Supabase project, staging branch, preview branch, or separate Auth environment. All thirteen POS migrations are applied additively to the shared `main` branch; see [shared TIKORA Supabase deployment](./docs/SHARED_TIKORA_SUPABASE.md) for recorded versions and live verification.
 - Do not deploy as a live transaction system until provider adapters, shift reconciliation, jurisdiction-specific product tax classes and exemptions, staff administration, multi-location operational validation, durable offline synchronization, advanced reporting, backup/restore, and end-to-end tests are completed.
 
 ## CI

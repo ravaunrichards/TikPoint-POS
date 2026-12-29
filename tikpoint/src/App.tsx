@@ -203,6 +203,7 @@ export default function App() {
   const signOut = async () => {if(supabase)await supabase.auth.signOut();setCart([]);};
   const createOrganization = async () => {
     if(!supabase)return;
+    if(!isOnline){setWorkspaceError("Reconnect before creating your business workspace.");return;}
     setWorkspaceLoading(true);setWorkspaceError("");
     const {error}=await supabase.rpc("pos_create_organization",{p_name:organizationName,p_currency:organizationCurrency,p_location_name:"Main location",p_register_name:"Register 01"});
     if(error)setWorkspaceError(error.message);
@@ -211,6 +212,7 @@ export default function App() {
   };
   const createProduct = async () => {
     if(!supabase||!organization||!locationId){setNotice("Demo mode — product changes are not saved.");return;}
+    if(!isOnline){setNotice("Reconnect before creating products.");return;}
     setOperationBusy(true);
     const {error}=await supabase.rpc("pos_create_product",{
       p_organization_id:organization.id,p_location_id:locationId,p_sku:productForm.sku,p_barcode:productForm.barcode||null,
@@ -224,6 +226,7 @@ export default function App() {
   };
   const adjustInventory = async () => {
     if(!supabase||!organization||!locationId){setNotice("Demo mode — inventory changes are not saved.");return;}
+    if(!isOnline){setNotice("Reconnect before changing inventory.");return;}
     setOperationBusy(true);
     const {error}=await supabase.rpc("pos_adjust_inventory",{
       p_organization_id:organization.id,p_location_id:locationId,p_product_id:adjustProductId,
@@ -285,6 +288,7 @@ export default function App() {
   };
   const createCustomer = async () => {
     if(!supabase || !organization) return;
+    if(!isOnline){setNotice("Reconnect before saving customer changes.");return;}
     setOperationBusy(true);
     const {error}=await supabase.from("pos_customers").insert({organization_id:organization.id,display_name:customerForm.name,email:customerForm.email||null,phone:customerForm.phone||null});
     setOperationBusy(false);
@@ -293,6 +297,7 @@ export default function App() {
   };
   const createSupplier = async () => {
     if(!supabase || !organization) return;
+    if(!isOnline){setNotice("Reconnect before saving supplier changes.");return;}
     setOperationBusy(true);
     const {error}=await supabase.rpc("pos_create_supplier",{p_organization_id:organization.id,p_name:supplierForm.name,p_contact_name:supplierForm.contact||null,p_email:supplierForm.email||null,p_phone:supplierForm.phone||null,p_tax_reference:supplierForm.tax||null});
     setOperationBusy(false);
@@ -301,6 +306,7 @@ export default function App() {
   };
   const openShift = async () => {
     if(!supabase||!organization||!locationId||!registerId)return;
+    if(!isOnline){setNotice("Reconnect before opening the register.");return;}
     setOperationBusy(true);
     const {error}=await supabase.rpc("pos_open_register_shift",{
       p_organization_id:organization.id,p_location_id:locationId,p_register_id:registerId,
@@ -312,6 +318,7 @@ export default function App() {
   };
   const closeShift = async () => {
     if(!supabase||!shiftId)return;
+    if(!isOnline){setNotice("Reconnect before closing the register.");return;}
     setOperationBusy(true);
     const {data,error}=await supabase.rpc("pos_close_register_shift",{
       p_shift_id:shiftId,p_counted_cash_minor:Math.round(Number(countedCash)*Math.pow(10,currencyDigits(currency)))

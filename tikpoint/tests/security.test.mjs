@@ -52,3 +52,15 @@ test("organization onboarding is server-side and grants ownership atomically", a
   assert.match(sql, /insert into public\.pos_registers/i);
   assert.match(sql, /grant execute on function public\.pos_create_organization[^;]*authenticated/i);
 });
+
+test("catalog and stock mutations require trusted organization roles", async () => {
+  const sql = await read("../supabase/migrations/004_pos_operations.sql");
+  assert.match(sql, /pos_create_product/i);
+  assert.match(sql, /pos_adjust_inventory/i);
+  assert.match(sql, /pos_has_role\(p_organization_id/i);
+  assert.match(sql, /quantity_on_hand\+p_quantity_delta/i);
+  assert.match(sql, /quantity_reserved/i);
+  assert.match(sql, /pos_purchase_orders/i);
+  assert.match(sql, /pos_register_shifts/i);
+  assert.match(sql, /pos_returns/i);
+});

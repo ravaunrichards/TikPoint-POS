@@ -25,14 +25,15 @@ The following migrations have been applied to the shared TIKORA `main` branch:
 | `tikpoint_pos_cash_refund_drawer_reconciliation` | `20261229095836` |
 | `tikpoint_pos_invoices` | `20261229101147` |
 | `tikpoint_pos_policy_performance` | `20261229110145` |
+| `tikpoint_pos_customer_access_hardening` | `20261229115246` |
 
-All POS tables use the `pos_*` namespace. The live schema check found no previous POS tables before installation. The original 20 POS tables have RLS enabled and policies; the three invoice tables also have RLS enabled. Migration 008 separates management INSERT/UPDATE/DELETE policies from SELECT policies on `pos_locations`, `pos_products`, `pos_registers`, and `pos_suppliers`. A live post-migration query verified exactly one SELECT policy per table. Anonymous table SELECT is not granted on invoice tables. The invoice issuance RPC denies anonymous execution, uses a fixed search path, and is executable by authenticated users only after organization-role validation. Provider-finalization RPCs remain restricted to `service_role`.
+All POS tables use the `pos_*` namespace. The live schema check found no previous POS tables before installation. The original 20 POS tables have RLS enabled and policies; the three invoice tables also have RLS enabled. Migration 008 separates management INSERT/UPDATE/DELETE policies from SELECT policies on `pos_locations`, `pos_products`, `pos_registers`, and `pos_suppliers`. A live post-migration query verified exactly one SELECT policy per table. Anonymous table SELECT is not granted on invoice tables. The invoice issuance RPC denies anonymous execution, uses a fixed search path, and is executable by authenticated users only after organization-role validation. Provider-finalization RPCs remain restricted to `service_role`. Migration 009 replaces the broad customer `ALL` policy with separate member-read, owner/admin/manager/cashier insert-and-update, and owner/admin/manager delete policies. Inventory-only members retain customer read access but cannot change or delete customer records.
 
 ## Verification performed
 
 A transaction-scoped live smoke test ran as an authenticated role against the shared `main` database. It exercised organization bootstrap, product creation, register opening, cash checkout, idempotent replay, supplier creation, purchase-order creation, partial receiving, a cash return/restock, and register cash reconciliation. The transaction was rolled back and a follow-up query confirmed no smoke-test organization remained. After invoice migration 007, a second transaction-scoped live smoke test created a cash sale, issued an invoice, verified its immutable line snapshot and idempotent retry, then rolled back. A follow-up query confirmed zero smoke-test organizations or invoices remained.
 
-GitHub Actions run #155 passed the same ordered migrations 001–008 against PostgreSQL 16, application safety tests, RLS/checkout/idempotency/tender smoke tests, and production frontend build/output verification.
+GitHub Actions run #155 passed the original ordered migrations 001–008 against PostgreSQL 16, application safety tests, RLS/checkout/idempotency/tender smoke tests, and production frontend build/output verification. Migration 009 was subsequently applied to the shared `main` database and is now included in the CI migration sequence with a dedicated source-level permission regression test; its new CI run must pass before the updated branch can be considered CI-verified.
 
 ## Operational constraints
 

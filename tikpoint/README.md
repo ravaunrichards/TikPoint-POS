@@ -33,7 +33,7 @@ With Supabase configured, the application supports email/password authentication
 - Cash checkout can be recorded by an authenticated cashier after cash is received.
 - Card/wallet checkout is not exposed in the current UI. Provider-specific checkout and signed webhook adapters must be configured before enabling it.
 - `pos_finalize_tender` is service-role-only. A provider adapter must verify the provider's signature and event authenticity before calling it.
-- Refund data structures exist, but refund processing and provider reconciliation are not yet enabled.
+- Cash refunds can be recorded by an authorized cashier. Electronic refunds remain pending until a provider-specific signed webhook adapter is configured; service-role finalization RPCs are not exposed to browser clients.
 - Configure environment variables in the deployment provider, not in source control.
 - Never expose service-role or payment-provider secrets through `VITE_*`.
 - Apply migrations to a staging Supabase project first and run the PostgreSQL CI suite before production.
@@ -41,7 +41,7 @@ With Supabase configured, the application supports email/password authentication
 
 ## CI
 
-The GitHub Actions workflow installs dependencies, runs application safety tests, applies migrations to PostgreSQL 16 with Supabase auth-role stubs, tests tenant isolation, organization bootstrap, checkout idempotency, stock reservations, provider finalization and inventory adjustment, then builds and verifies the production bundle.
+The GitHub Actions workflow installs dependencies, runs application safety tests, applies migrations to PostgreSQL 16 with Supabase auth-role stubs, tests tenant isolation, organization bootstrap, checkout idempotency, stock reservations, provider finalization, register cash reconciliation, purchasing/receiving, return/refund workflows and inventory adjustment, then builds and verifies the production bundle.
 
 ## Legacy repository notice
 

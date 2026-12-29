@@ -318,7 +318,7 @@ set role authenticated;
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
 do $tax_test$
 declare
-  v_shift uuid; v_sale jsonb; v_sale_id uuid; v_line uuid; v_return jsonb;
+  v_shift uuid; v_sale jsonb; v_sale_id uuid; v_line uuid; v_return jsonb; v_result jsonb; v_product uuid;
   v_invoice jsonb; v_tax bigint; v_total bigint; v_refund bigint; v_cash bigint;
 begin
   v_shift:=(public.pos_open_register_shift('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','cccccccc-cccc-4ccc-8ccc-cccccccccccc',10000)->>'shift_id')::uuid;

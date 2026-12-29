@@ -23,7 +23,7 @@ insert into public.pos_inventory(organization_id,location_id,product_id,quantity
 
 set role authenticated;
 select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
-do $$
+do $test$
 declare
   v_result jsonb;
   v_replay jsonb;
@@ -104,12 +104,12 @@ begin
   exception when insufficient_privilege then
     null;
   end;
-end $$;
+end $test$;
 
 
 reset role;
 set role service_role;
-do $$
+do $test$
 declare v_result jsonb; v_replay jsonb; v_qty numeric; v_sale uuid;
 begin
   select id into v_sale from public.pos_sales
@@ -139,12 +139,12 @@ begin
   select quantity_on_hand into v_qty from public.pos_inventory
    where product_id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
   if v_qty <> 4 then raise exception 'Failed payment incorrectly deducted on-hand stock'; end if;
-end $$;
+end $test$;
 
 reset role;
 set role authenticated;
 select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
-do $$
+do $test$
 declare v_shift uuid; v_result jsonb; v_denied boolean:=false;
 begin
   select id into v_shift from public.pos_register_shifts
@@ -158,11 +158,11 @@ begin
   exception when raise_exception then v_denied:=true;
   end;
   if not v_denied then raise exception 'Sale unexpectedly committed without an open register shift'; end if;
-end $$;
+end $test$;
 
 set role authenticated;
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
-do $$
+do $test$
 declare v_result jsonb; v_product uuid; v_qty numeric;
 begin
   v_result:=public.pos_create_product(
@@ -183,10 +183,10 @@ begin
   end;
   select quantity_on_hand into v_qty from public.pos_inventory where product_id=v_product;
   if v_qty<>6 then raise exception 'Rejected adjustment changed stock'; end if;
-end $$;
+end $test$;
 
 select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
-do $$
+do $test$
 declare v_denied boolean:=false;
 begin
   begin
@@ -194,12 +194,12 @@ begin
   exception when raise_exception then v_denied:=true;
   end;
   if not v_denied then raise exception 'Cashier unexpectedly created a product'; end if;
-end $$;
+end $test$;
 reset role;
 
 set role authenticated;
 select set_config('request.jwt.claim.sub','33333333-3333-4333-8333-333333333333',false);
-do $$
+do $test$
 declare v_denied boolean := false; v_visible integer; v_created jsonb; v_org_count integer;
 begin
   select count(*) into v_visible from public.pos_products
@@ -221,5 +221,5 @@ begin
   if coalesce(v_created->>'organization_id','')='' then raise exception 'Organization bootstrap returned no organization id'; end if;
   select count(*) into v_org_count from public.pos_organizations;
   if v_org_count <> 1 then raise exception 'New owner cannot see exactly their own organization'; end if;
-end $$;
+end $test$;
 reset role;

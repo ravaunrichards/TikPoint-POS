@@ -1,6 +1,6 @@
 # TikPoint POS
 
-TikPoint POS is a clean-room, standalone point-of-sale application. This implementation is original code and does not copy, embed, or depend on AccuPoint binaries, source, documentation, or assets in the legacy repository root.
+TikPoint POS is a clean-room, standalone point-of-sale application. The new application is isolated under `tikpoint/` and does not copy, embed, or depend on AccuPoint binaries, source, documentation, or assets in the legacy repository root.
 
 ## Development
 
@@ -15,22 +15,34 @@ npm run build
 
 Without Supabase environment variables, the interface runs in clearly labelled demo mode. Demo cart actions are local previews only; they do not create sales, collect payments, decrement inventory, or represent completed transactions.
 
+With Supabase configured, the application supports email/password authentication, first-business setup, live organization catalogue and inventory reads, and cash sale commits through the trusted database RPC.
+
 ## Architecture
 
 - React + TypeScript + Vite frontend.
-- Optional Supabase client using only the public anon key.
-- Additive SQL foundation with organization membership, locations, registers, catalog, inventory, sales, tender records, stock movements and audit events.
-- RLS is enabled on tenant-owned tables.
-- Payment capture, fiscal receipts, and final sale commit require trusted server-side integrations and provider configuration. Never accept a browser claim as proof of payment.
+- Supabase Auth and optional public-key client.
+- Tenant-scoped organizations, memberships, locations, registers, products, inventory, customers, sales, tenders, stock movements and audit events.
+- Atomic checkout with database-derived prices, stock row locks, idempotency keys and audit records.
+- Electronic tenders reserve stock and remain pending; only the backend payment-finalization function can mark them captured or release reservations after a verified provider event.
+- Supplier, purchase-order, register-shift, cash-movement, return and refund data structures.
+- Trusted product creation and inventory adjustment RPCs with organization-role checks.
+- Row-level security on tenant-owned tables.
 
-## Security and deployment
+## Payment and deployment safety
 
+- Cash checkout can be recorded by an authenticated cashier after cash is received.
+- Card/wallet checkout is not exposed in the current UI. Provider-specific checkout and signed webhook adapters must be configured before enabling it.
+- `pos_finalize_tender` is service-role-only. A provider adapter must verify the provider's signature and event authenticity before calling it.
+- Refund data structures exist, but refund processing and provider reconciliation are not yet enabled.
 - Configure environment variables in the deployment provider, not in source control.
 - Never expose service-role or payment-provider secrets through `VITE_*`.
-- Apply migrations to a staging Supabase project first and run the database test suite before production.
-- Configure payment provider webhooks with signature verification and idempotency before enabling card payments.
-- Do not deploy as a live transaction system until authenticated checkout, stock locking, receipt issuance, payment reconciliation, backup/restore and end-to-end tests are completed.
+- Apply migrations to a staging Supabase project first and run the PostgreSQL CI suite before production.
+- Do not deploy as a live transaction system until provider adapters, shift reconciliation, purchase receiving, returns/refunds, backup/restore, and end-to-end tests are completed.
+
+## CI
+
+The GitHub Actions workflow installs dependencies, runs application safety tests, applies migrations to PostgreSQL 16 with Supabase auth-role stubs, tests tenant isolation, organization bootstrap, checkout idempotency, stock reservations, provider finalization and inventory adjustment, then builds and verifies the production bundle.
 
 ## Legacy repository notice
 
-The repository root contains third-party legacy AccuPoint and unrelated archived assets. They are intentionally left untouched. The new application is isolated under `tikpoint/`; do not copy or redistribute legacy binaries, documents, skins, logs, or code without the relevant rights and written permission.
+The repository root contains third-party legacy AccuPoint and unrelated archived assets. They are intentionally left untouched. Do not copy or redistribute legacy binaries, documents, skins, logs, or code without the relevant rights and written permission.

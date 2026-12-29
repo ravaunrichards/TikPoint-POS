@@ -73,3 +73,12 @@ test("register shifts gate sales and reconcile cash", async () => {
   assert.match(sql, /expected_cash_minor/i);
   assert.match(sql, /pos_record_cash_movement/i);
 });
+
+test("purchasing and returns operations use trusted role-gated functions", async () => {
+  const sql = await read("../supabase/migrations/005_pos_purchasing_returns.sql");
+  for (const fn of ["pos_create_supplier","pos_create_purchase_order","pos_receive_purchase_order","pos_process_return","pos_finalize_refund"]) assert.ok(sql.includes(fn), fn);
+  assert.match(sql, /pos_has_role\(p_organization_id/i);
+  assert.match(sql, /quantity_received\+v_qty/i);
+  assert.match(sql, /provider_event_id/i);
+  assert.match(sql, /grant execute on function public\.pos_finalize_refund[^;]*service_role/i);
+});

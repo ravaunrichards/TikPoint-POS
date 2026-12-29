@@ -65,7 +65,6 @@ declare
   v_invoice_id uuid;
   v_number bigint;
   v_invoice_number text;
-  v_org_name text;
 begin
   if v_user is null then raise exception 'Authentication required'; end if;
   if not public.pos_has_role(p_organization_id,array['owner','admin','manager','cashier']) then
@@ -83,7 +82,7 @@ begin
   if not found then raise exception 'Sale not found'; end if;
   if v_sale.status <> 'paid' then raise exception 'Only fully paid sales can be invoiced'; end if;
 
-  select coalesce(c.display_name,o.name),c.email,c.phone
+  select coalesce(c.display_name,o.name) as customer_name,c.email,c.phone
     into v_customer
     from public.pos_organizations o
     left join public.pos_customers c on c.organization_id=o.id and c.id=v_sale.customer_id
@@ -102,7 +101,7 @@ begin
     subtotal_minor,tax_minor,discount_minor,total_minor,issued_by
   ) values (
     p_organization_id,p_sale_id,v_invoice_number,v_sale.currency,
-    coalesce(v_customer.display_name,v_customer.coalesce),v_customer.email,v_customer.phone,
+    v_customer.customer_name,v_customer.email,v_customer.phone,
     v_sale.subtotal_minor,v_sale.tax_minor,v_sale.discount_minor,v_sale.total_minor,v_user
   ) returning id into v_invoice_id;
 

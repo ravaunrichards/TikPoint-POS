@@ -14,3 +14,5 @@
 .report-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}.report-cards>div{background:#fff;border:1px solid #e8eaed;border-radius:10px;padding:17px}.report-cards small{display:block;color:#8a949d;font-size:9px}.report-cards strong{display:block;font:800 21px Manrope;color:#26313b;margin-top:10px}@media(max-width:900px){.report-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .restock-choice{display:flex;align-items:center;gap:8px;margin-top:14px;color:#5e6973;font-size:10px}.restock-choice input{accent-color:#8ba94b}
+
+.customer-picker{display:flex;align-items:center;gap:8px;border:1px solid #e4e8eb;border-radius:7px;padding:0 9px;height:39px;color:#87919a}.customer-picker select{flex:1;min-width:0;border:0;background:transparent;outline:0;color:#68727c;font:10px 'DM Sans'}.customer-picker button{border:0;background:none;color:#718b48;font-size:17px;cursor:pointer}

@@ -64,3 +64,12 @@ test("catalog and stock mutations require trusted organization roles", async () 
   assert.match(sql, /pos_register_shifts/i);
   assert.match(sql, /pos_returns/i);
 });
+
+test("register shifts gate sales and reconcile cash", async () => {
+  const sql = await read("../supabase/migrations/004_pos_operations.sql");
+  assert.match(sql, /pos_sales_require_open_shift/i);
+  assert.match(sql, /pos_open_register_shift/i);
+  assert.match(sql, /pos_close_register_shift/i);
+  assert.match(sql, /expected_cash_minor/i);
+  assert.match(sql, /pos_record_cash_movement/i);
+});

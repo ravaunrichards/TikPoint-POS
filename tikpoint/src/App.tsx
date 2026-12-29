@@ -24,7 +24,7 @@ const currencyDigits = (currency:string):number => Number(new Intl.NumberFormat(
 const money = (value:number,currency="JMD") => new Intl.NumberFormat("en-JM",{style:"currency",currency}).format(value);
 const fromMinor = (value:number,currency:string) => value / Math.pow(10,currencyDigits(currency));
 
-async function fetchWorkspaceData() {
+async function fetchWorkspaceData(preferredLocationId="",preferredRegisterId="") {
   if (!supabase) throw new Error("Supabase is not configured.");
   const memberships = await supabase.from("pos_memberships").select("organization_id,role").order("created_at",{ascending:true}).limit(1);
   if (memberships.error) throw memberships.error;
@@ -32,17 +32,21 @@ async function fetchWorkspaceData() {
   const orgId = memberships.data[0].organization_id as string;
   const orgResult = await supabase.from("pos_organizations").select("id,name,base_currency").eq("id",orgId).single();
   if (orgResult.error) throw orgResult.error;
-  const locationResult = await supabase.from("pos_locations").select("id,name").eq("organization_id",orgId).eq("active",true).order("created_at",{ascending:true}).limit(1).maybeSingle();
-  if (locationResult.error) throw locationResult.error;
-  if (!locationResult.data) throw new Error("No active location is configured for this organization.");
-  const registerResult = await supabase.from("pos_registers").select("id,name").eq("organization_id",orgId).eq("location_id",locationResult.data.id).eq("active",true).order("created_at",{ascending:true}).limit(1).maybeSingle();
-  if (registerResult.error) throw registerResult.error;
-  if (!registerResult.data) throw new Error("No active register is configured for this location.");
-  const shiftResult = await supabase.from("pos_register_shifts").select("id,opening_float_minor,opened_at").eq("organization_id",orgId).eq("register_id",registerResult.data.id).eq("status","open").order("opened_at",{ascending:false}).limit(1).maybeSingle();
+  const locationsResult = await supabase.from("pos_locations").select("id,name").eq("organization_id",orgId).eq("active",true).order("created_at",{ascending:true});
+  if (locationsResult.error) throw locationsResult.error;
+  const locations = (locationsResult.data ?? []) as {id:string;name:string}[];
+  if (!locations.length) throw new Error("No active location is configured for this organization.");
+  const selectedLocation = locations.find(x=>x.id===preferredLocationId) ?? locations[0];
+  const registersResult = await supabase.from("pos_registers").select("id,name").eq("organization_id",orgId).eq("location_id",selectedLocation.id).eq("active",true).order("created_at",{ascending:true});
+  if (registersResult.error) throw registersResult.error;
+  const registers = (registersResult.data ?? []) as {id:string;name:string}[];
+  if (!registers.length) throw new Error("No active register is configured for this location.");
+  const selectedRegister = registers.find(x=>x.id===preferredRegisterId) ?? registers[0];
+  const shiftResult = await supabase.from("pos_register_shifts").select("id,opening_float_minor,opened_at").eq("organization_id",orgId).eq("register_id",selectedRegister.id).eq("status","open").order("opened_at",{ascending:false}).limit(1).maybeSingle();
   if (shiftResult.error) throw shiftResult.error;
   const [productsResult,inventoryResult] = await Promise.all([
     supabase.from("pos_products").select("id,sku,barcode,name,category,unit_price_minor,currency,track_inventory").eq("organization_id",orgId).eq("active",true).order("name"),
-    supabase.from("pos_inventory").select("product_id,quantity_on_hand,quantity_reserved").eq("organization_id",orgId).eq("location_id",locationResult.data.id)
+    supabase.from("pos_inventory").select("product_id,quantity_on_hand,quantity_reserved").eq("organization_id",orgId).eq("location_id",selectedLocation.id)
   ]);
   if (productsResult.error) throw productsResult.error;
   if (inventoryResult.error) throw inventoryResult.error;
@@ -53,7 +57,7 @@ async function fetchWorkspaceData() {
     price:fromMinor(Number(p.unit_price_minor),p.currency),currency:p.currency,stock:stock.get(p.id) ?? 0,onHand:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_on_hand ?? 0),reserved:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_reserved ?? 0),
     trackInventory:p.track_inventory,color:palette[p.category ?? ""] ?? "#e8edf0",mark:(p.name ?? "P").slice(0,1).toUpperCase()
   }));
-  return {organization:{id:orgResult.data.id,name:orgResult.data.name,currency:orgResult.data.base_currency},locationId:locationResult.data.id,locationName:locationResult.data.name,registerId:registerResult.data.id,registerName:registerResult.data.name,shiftId:shiftResult.data?.id ?? "",openingFloatMinor:Number(shiftResult.data?.opening_float_minor ?? 0),products:mapped};
+  return {organization:{id:orgResult.data.id,name:orgResult.data.name,currency:orgResult.data.base_currency},locations,registers,locationId:selectedLocation.id,locationName:selectedLocation.name,registerId:selectedRegister.id,registerName:selectedRegister.name,shiftId:shiftResult.data?.id ?? "",openingFloatMinor:Number(shiftResult.data?.opening_float_minor ?? 0),products:mapped};
 }
 
 export default function App() {
@@ -75,6 +79,8 @@ export default function App() {
   const [showCloseShift,setShowCloseShift] = useState(false);
   const [locationName,setLocationName] = useState("");
   const [registerName,setRegisterName] = useState("");
+  const [locationOptions,setLocationOptions] = useState<{id:string;name:string}[]>([]);
+  const [registerOptions,setRegisterOptions] = useState<{id:string;name:string}[]>([]);
   const [liveProducts,setLiveProducts] = useState<Product[]|null>(null);
   const [workspaceLoading,setWorkspaceLoading] = useState(false);
   const [workspaceReload,setWorkspaceReload] = useState(0);
@@ -143,15 +149,16 @@ export default function App() {
     if(!supabase || !session?.user)return;
     let alive=true;
     setWorkspaceLoading(true);setWorkspaceError("");
-    fetchWorkspaceData().then(data=>{
+    fetchWorkspaceData(locationId,registerId).then(data=>{
       if(!alive)return;
       if(!data){setOrganization(null);setLiveProducts([]);setLocationId("");setRegisterId("");setShiftId("");return;}
       setOrganization(data.organization);setLocationId(data.locationId);setRegisterId(data.registerId);
+      setLocationOptions(data.locations);setRegisterOptions(data.registers);
       setLocationName(data.locationName);setRegisterName(data.registerName);setShiftId(data.shiftId);setOpeningFloat(String(fromMinor(data.openingFloatMinor,data.organization.currency)));setLiveProducts(data.products);
     }).catch(error=>{if(alive)setWorkspaceError(error?.message ?? "Could not load POS workspace.");})
       .finally(()=>{if(alive)setWorkspaceLoading(false);});
     return ()=>{alive=false;};
-  },[session?.user.id,workspaceReload]);
+  },[session?.user.id,workspaceReload,locationId,registerId]);
 
   useEffect(()=>{
     const client=supabase;
@@ -382,7 +389,7 @@ export default function App() {
   return <div className="shell">
     <aside className="sidebar">
       <div className="brand"><span className="brand-mark">tp</span><span><b>tikpoint</b><small>POINT OF SALE</small></span></div>
-      <div className="store-switch"><span className="store-icon">N</span><span><b>{organization?.name ?? "Northstar Store"}</b><small>{locationName || "Kingston · Main branch"}</small></span><span className="chevron">⌄</span></div>
+      <div className="store-switch"><span className="store-icon">N</span><span className="store-context"><b>{organization?.name ?? "Northstar Store"}</b><select aria-label="Active location" value={locationId} onChange={e=>{setLocationId(e.target.value);setRegisterId("");}} disabled={!locationOptions.length}><option value="">Select location</option>{locationOptions.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select><select aria-label="Active register" value={registerId} onChange={e=>setRegisterId(e.target.value)} disabled={!registerOptions.length}><option value="">Select register</option>{registerOptions.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></span></div>
       <div className="nav-label">WORKSPACE</div>
       {["Checkout","Orders","Products","Inventory","Customers","Suppliers","Purchasing","Returns","Reports"].map((item,i)=><button key={item} className={active===item?"nav-item selected":"nav-item"} onClick={()=>{setActive(item);setNotice("");}}><span className="nav-icon">{["▦","↗","◇","▤","♙","♧","▣","↩","▥"][i]}</span>{item}</button>)}
       <div className="nav-label management-label">MANAGEMENT</div>

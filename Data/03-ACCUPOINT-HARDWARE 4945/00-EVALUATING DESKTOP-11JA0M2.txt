@@ -1,0 +1,44 @@
+This email was sent automatically from AccuPoint POS v9.3
+ 
+EVALUATING - NEW HARDWARE
+FIRST RUN: Saturday Sep 03, 2022 10:25 PM
+RUN COUNT : 5
+DAYS REMAINING: 4
+ 
+----------------------------------------------------------------------
+OWNER   : Owner Name
+COMPANY : NEW HARDWARE
+ADDRESS : New Company Address
+ADDRESS : New Company City
+ADDRESS : New Company Parish
+BRANCH  : New Branch
+TEL     : 876-555-5555
+EMAIL   : you@yourcompany.com
+
+
+----------------------------------------------------------------------
+USER : Admin
+GROUP : ADMINISTRATOR
+STATION NAME : DESKTOP-11JA0M2
+DATE : Jan Tue 17, 2023
+TIME : 01:48 AM
+
+
+----------------------------------------------------------------------
+APPLICATION VERSION : 9.4.431.4945
+WINDOWS VERSION : 6.2
+STATION SERIAL # : 3219-C18C-3E6B-6CC6
+STATION IP : 
+INTERNET IP : IPINVALID
+FIRST RUN: Sat Sep 03, 2022 10:25 PM
+RUN COUNT : 5
+
+
+======================================================================
+This email was sent from AccuPoint POS v9.4.431.4945.
+Fast, Efficient, Affordable, Jamaican Point-Of-Sale Solution
+Sales/Support: 876-455-2985, 876-883-9642, 876-487-5344, Office: 876-649-5918
+WhatsApp: 876-455-2985, 876-883-9642, Instagram: @accupointpos
+Email: accupointpos@gmail.com, Website: www.accupointpos.com
+AccuPoint POS v9.3 Copyright © Kimo Waugh. All Rights Reserved.
+

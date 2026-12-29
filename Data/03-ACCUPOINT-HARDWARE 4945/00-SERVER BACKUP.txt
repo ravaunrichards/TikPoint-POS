@@ -1,0 +1,10 @@
+This email was sent automatically from AccuPoint POS.
+ 
+VERSION: 9.4.431.4945
+STATION: DESKTOP-SS5ODL8
+USER   : Admin
+TIME   : 9/3/2022 11:02:09 PM
+ 
+STATUS : Progress:
+ 
+AccuPoint Copyright © Kimo Waugh. All Rights Reserved.

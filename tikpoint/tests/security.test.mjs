@@ -82,5 +82,8 @@ test("purchasing and returns operations use trusted role-gated functions", async
   assert.match(sql, /pos_has_role\(p_organization_id/i);
   assert.match(sql, /quantity_received\+v_qty/i);
   assert.match(sql, /provider_event_id/i);
+  assert.match(sql, /cash_out/i);
+  assert.match(sql, /Open register shift required to issue a cash refund/i);
+  assert.match(sql, /v_cash_shift_id/i);
   assert.match(sql, /grant execute on function public\.pos_finalize_refund[^;]*service_role/i);
 });

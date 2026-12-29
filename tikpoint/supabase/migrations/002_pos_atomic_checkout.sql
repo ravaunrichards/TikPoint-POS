@@ -44,8 +44,8 @@ begin
     raise exception 'Unsupported payment method';
   end if;
   if exists (
-    select 1 from jsonb_array_elements(p_items) item
-    group by item->>'product_id' having count(*) > 1
+    select 1 from jsonb_array_elements(p_items) as lines(value)
+    group by value->>'product_id' having count(*) > 1
   ) then raise exception 'Duplicate product lines are not allowed'; end if;
 
   perform pg_advisory_xact_lock(hashtextextended(p_organization_id::text||':'||p_idempotency_key::text,0));

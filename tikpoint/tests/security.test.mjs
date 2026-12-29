@@ -197,3 +197,11 @@ test("product-level tax overrides and exemptions are snapshotted and applied by 
   assert.match(sql, /coalesce\(v_item\.tax_rate_bps_override,v_rate\)/i);
   assert.match(sql, /pos_commit_sale_with_tax/i);
 });
+
+test("inventory roles cannot set tax exemptions or rate overrides on products", async () => {
+  const sql = await read("../supabase/migrations/013_pos_product_tax_permission_hardening.sql");
+  assert.match(sql, /p_tax_exempt or p_tax_rate_bps_override is not null/i);
+  assert.match(sql, /pos_has_role\(p_organization_id,array\['owner','admin','manager'\]/i);
+  assert.match(sql, /Not authorized to configure product tax settings/i);
+  assert.match(sql, /grant execute on function public\.pos_create_product_with_tax[^;]*authenticated/i);
+});

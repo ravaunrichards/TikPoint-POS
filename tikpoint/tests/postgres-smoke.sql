@@ -1,0 +1,104 @@
+-- Executed by CI against a fresh PostgreSQL 16 instance with Supabase auth stubs.
+insert into auth.users(id) values
+ ('11111111-1111-4111-8111-111111111111'),
+ ('22222222-2222-4222-8222-222222222222'),
+ ('33333333-3333-4333-8333-333333333333');
+insert into public.pos_organizations(id,name,base_currency)
+ values('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','TikPoint CI','JMD');
+insert into public.pos_memberships(organization_id,user_id,role) values
+ ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','11111111-1111-4111-8111-111111111111','owner'),
+ ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','22222222-2222-4222-8222-222222222222','cashier');
+insert into public.pos_locations(id,organization_id,name)
+ values('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','Main');
+insert into public.pos_registers(id,organization_id,location_id,name)
+ values('cccccccc-cccc-4ccc-8ccc-cccccccccccc','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','Register 01');
+insert into public.pos_products(id,organization_id,sku,name,unit_price_minor,currency)
+ values
+ ('dddddddd-dddd-4ddd-8ddd-dddddddddddd','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','SKU-1','Sample item',1000,'JMD'),
+ ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','SKU-2','Card item',2500,'JMD');
+insert into public.pos_inventory(organization_id,location_id,product_id,quantity_on_hand)
+ values
+ ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','dddddddd-dddd-4ddd-8ddd-dddddddddddd',10),
+ ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',5);
+
+set role authenticated;
+select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
+do $$
+declare
+  v_result jsonb;
+  v_replay jsonb;
+  v_qty numeric;
+  v_count integer;
+begin
+  v_result := public.pos_commit_sale(
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+    'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+    '[{"product_id":"dddddddd-dddd-4ddd-8ddd-dddddddddddd","quantity":2}]'::jsonb,
+    'cash',
+    '99999999-9999-4999-8999-999999999991'
+  );
+  if v_result->>'status' <> 'paid' or v_result->>'payment_status' <> 'captured' then
+    raise exception 'Cash sale did not commit as paid: %',v_result;
+  end if;
+  v_replay := public.pos_commit_sale(
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+    'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+    '[{"product_id":"dddddddd-dddd-4ddd-8ddd-dddddddddddd","quantity":2}]'::jsonb,
+    'cash',
+    '99999999-9999-4999-8999-999999999991'
+  );
+  if v_replay->>'replayed' <> 'true' then raise exception 'Idempotent retry was not replayed'; end if;
+  select quantity_on_hand into v_qty from public.pos_inventory
+   where product_id='dddddddd-dddd-4ddd-8ddd-dddddddddddd';
+  if v_qty <> 8 then raise exception 'Stock was not decremented exactly once: %',v_qty; end if;
+  select count(*) into v_count from public.pos_sales
+   where idempotency_key='99999999-9999-4999-8999-999999999991';
+  if v_count <> 1 then raise exception 'Duplicate sale created for idempotency key'; end if;
+
+  v_result := public.pos_commit_sale(
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+    'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+    '[{"product_id":"eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee","quantity":1}]'::jsonb,
+    'card',
+    '99999999-9999-4999-8999-999999999992'
+  );
+  if v_result->>'status' <> 'pending_payment' or v_result->>'payment_status' <> 'pending' then
+    raise exception 'Card payment was incorrectly treated as captured: %',v_result;
+  end if;
+  select quantity_on_hand into v_qty from public.pos_inventory
+   where product_id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+  if v_qty <> 4 then raise exception 'Card sale inventory reservation did not update'; end if;
+
+  begin
+    insert into public.pos_sales(organization_id,location_id,register_id,cashier_user_id,receipt_number,currency,idempotency_key)
+    values('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','cccccccc-cccc-4ccc-8ccc-cccccccccccc','22222222-2222-4222-8222-222222222222','FORBIDDEN','JMD','99999999-9999-4999-8999-999999999993');
+    raise exception 'Browser role unexpectedly inserted a sale directly';
+  exception when insufficient_privilege then
+    null;
+  end;
+end $$;
+
+select set_config('request.jwt.claim.sub','33333333-3333-4333-8333-333333333333',false);
+do $$
+declare v_denied boolean := false; v_visible integer;
+begin
+  select count(*) into v_visible from public.pos_products
+   where organization_id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  if v_visible <> 0 then raise exception 'RLS exposed another tenant product rows'; end if;
+  begin
+    perform public.pos_commit_sale(
+      'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+      'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+      'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+      '[{"product_id":"dddddddd-dddd-4ddd-8ddd-dddddddddddd","quantity":1}]'::jsonb,
+      'cash',
+      '99999999-9999-4999-8999-999999999994'
+    );
+  exception when raise_exception then v_denied := true;
+  end;
+  if not v_denied then raise exception 'Non-member unexpectedly committed a sale'; end if;
+end $$;
+reset role;

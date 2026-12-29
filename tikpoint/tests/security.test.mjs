@@ -134,3 +134,15 @@ test("issued invoices can be retrieved from tenant-scoped snapshots and printed"
   assert.match(app, /discount_minor/);
   assert.match(app, /total_minor/);
 });
+
+test("POS management policies avoid overlapping permissive SELECT rules", async () => {
+  const sql = await read("../supabase/migrations/008_pos_policy_performance.sql");
+  for (const table of ["pos_locations","pos_products","pos_registers","pos_suppliers"]) {
+    assert.match(sql, new RegExp("drop policy if exists " + table + "_manage", "i"));
+    assert.match(sql, new RegExp("create policy " + table + "_insert", "i"));
+    assert.match(sql, new RegExp("create policy " + table + "_update", "i"));
+    assert.match(sql, new RegExp("create policy " + table + "_delete", "i"));
+  }
+  assert.doesNotMatch(sql, /for select/i);
+  assert.match(sql, /with check\s*\(public\.pos_has_role/i);
+});

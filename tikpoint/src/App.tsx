@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
-import { backendMode } from "./lib/supabase";
+import { useEffect, useMemo, useState } from "react";
+import type { Session } from "@supabase/supabase-js";
+import { backendMode, supabase } from "./lib/supabase";
 
-type Product = { id: string; name: string; sku: string; category: string; price: number; stock: number; color: string; mark: string };
+type Product = { id: string; name: string; sku: string; category: string; price: number; stock: number; color: string; mark: string; currency?: string; barcode?: string; trackInventory?: boolean };
 type CartLine = { product: Product; quantity: number };
 
 const products: Product[] = [
@@ -14,33 +15,168 @@ const products: Product[] = [
   { id:"p7",name:"Leather Wallet",sku:"ACC-012",category:"Accessories",price:3950,stock:12,color:"#f3e8d7",mark:"W" },
   { id:"p8",name:"Smart Watch",sku:"ELC-033",category:"Electronics",price:12400,stock:6,color:"#e3e7f3",mark:"W" },
 ];
-const money = (value:number) => new Intl.NumberFormat("en-JM",{style:"currency",currency:"JMD",maximumFractionDigits:0}).format(value);
+const currencyDigits = (currency:string) => new Intl.NumberFormat("en", { style:"currency", currency }).resolvedOptions().maximumFractionDigits;
+const money = (value:number,currency="JMD") => new Intl.NumberFormat("en-JM",{style:"currency",currency}).format(value);
+const fromMinor = (value:number,currency:string) => value / Math.pow(10,currencyDigits(currency));
+
+async function fetchWorkspaceData() {
+  if (!supabase) throw new Error("Supabase is not configured.");
+  const memberships = await supabase.from("pos_memberships").select("organization_id,role").order("created_at",{ascending:true}).limit(1);
+  if (memberships.error) throw memberships.error;
+  if (!memberships.data?.length) return null;
+  const orgId = memberships.data[0].organization_id as string;
+  const orgResult = await supabase.from("pos_organizations").select("id,name,base_currency").eq("id",orgId).single();
+  if (orgResult.error) throw orgResult.error;
+  const locationResult = await supabase.from("pos_locations").select("id,name").eq("organization_id",orgId).eq("active",true).order("created_at",{ascending:true}).limit(1).maybeSingle();
+  if (locationResult.error) throw locationResult.error;
+  if (!locationResult.data) throw new Error("No active location is configured for this organization.");
+  const registerResult = await supabase.from("pos_registers").select("id,name").eq("organization_id",orgId).eq("location_id",locationResult.data.id).eq("active",true).order("created_at",{ascending:true}).limit(1).maybeSingle();
+  if (registerResult.error) throw registerResult.error;
+  if (!registerResult.data) throw new Error("No active register is configured for this location.");
+  const [productsResult,inventoryResult] = await Promise.all([
+    supabase.from("pos_products").select("id,sku,barcode,name,category,unit_price_minor,currency,track_inventory").eq("organization_id",orgId).eq("active",true).order("name"),
+    supabase.from("pos_inventory").select("product_id,quantity_on_hand,quantity_reserved").eq("organization_id",orgId).eq("location_id",locationResult.data.id)
+  ]);
+  if (productsResult.error) throw productsResult.error;
+  if (inventoryResult.error) throw inventoryResult.error;
+  const stock = new Map((inventoryResult.data ?? []).map((row:any)=>[row.product_id,Number(row.quantity_on_hand)-Number(row.quantity_reserved)]));
+  const palette:Record<string,string> = {Apparel:"#e8e4ff",Footwear:"#e0f0e9",Accessories:"#f7eadc",Electronics:"#e3edf8",Home:"#f6e4eb"};
+  const mapped:Product[] = (productsResult.data ?? []).map((p:any)=>({
+    id:p.id,name:p.name,sku:p.sku,barcode:p.barcode ?? "",category:p.category ?? "Other",
+    price:fromMinor(Number(p.unit_price_minor),p.currency),currency:p.currency,stock:stock.get(p.id) ?? 0,
+    trackInventory:p.track_inventory,color:palette[p.category ?? ""] ?? "#e8edf0",mark:(p.name ?? "P").slice(0,1).toUpperCase()
+  }));
+  return {organization:{id:orgResult.data.id,name:orgResult.data.name,currency:orgResult.data.base_currency},locationId:locationResult.data.id,locationName:locationResult.data.name,registerId:registerResult.data.id,registerName:registerResult.data.name,products:mapped};
+}
 
 export default function App() {
   const [category,setCategory] = useState("All items");
+  const [session,setSession] = useState<Session|null>(null);
+  const [authReady,setAuthReady] = useState(backendMode!=="connected");
+  const [authMode,setAuthMode] = useState<"signin"|"signup">("signin");
+  const [authEmail,setAuthEmail] = useState("");
+  const [authPassword,setAuthPassword] = useState("");
+  const [authBusy,setAuthBusy] = useState(false);
+  const [authError,setAuthError] = useState("");
+  const [organization,setOrganization] = useState<{id:string;name:string;currency:string}|null>(null);
+  const [locationId,setLocationId] = useState("");
+  const [registerId,setRegisterId] = useState("");
+  const [locationName,setLocationName] = useState("");
+  const [registerName,setRegisterName] = useState("");
+  const [liveProducts,setLiveProducts] = useState<Product[]|null>(null);
+  const [workspaceLoading,setWorkspaceLoading] = useState(false);
+  const [workspaceReload,setWorkspaceReload] = useState(0);
+  const [organizationName,setOrganizationName] = useState("");
+  const [organizationCurrency,setOrganizationCurrency] = useState("JMD");
+  const [workspaceError,setWorkspaceError] = useState("");
+  const [saleReceipt,setSaleReceipt] = useState("");
+
   const [query,setQuery] = useState("");
   const [cart,setCart] = useState<CartLine[]>([]);
   const [notice,setNotice] = useState("");
   const [active,setActive] = useState("Checkout");
   const categories = ["All items","Apparel","Footwear","Accessories","Electronics","Home"];
-  const visible = useMemo(()=>products.filter(p=>(category==="All items"||p.category===category)&&`${p.name} ${p.sku}`.toLowerCase().includes(query.toLowerCase())),[category,query]);
+
+  useEffect(()=>{
+    if(!supabase){setAuthReady(true);return;}
+    let alive=true;
+    supabase.auth.getSession().then(({data,error})=>{
+      if(!alive)return;
+      if(error)setAuthError(error.message);
+      setSession(data.session);
+      setAuthReady(true);
+    });
+    const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,nextSession)=>{
+      if(!alive)return;
+      setSession(nextSession);
+      setAuthReady(true);
+      if(!nextSession){setOrganization(null);setLiveProducts(null);setLocationId("");setRegisterId("");}
+    });
+    return ()=>{alive=false;subscription.unsubscribe();};
+  },[]);
+
+  useEffect(()=>{
+    if(!supabase || !session?.user)return;
+    let alive=true;
+    setWorkspaceLoading(true);setWorkspaceError("");
+    fetchWorkspaceData().then(data=>{
+      if(!alive)return;
+      if(!data){setOrganization(null);setLiveProducts([]);setLocationId("");setRegisterId("");return;}
+      setOrganization(data.organization);setLocationId(data.locationId);setRegisterId(data.registerId);
+      setLocationName(data.locationName);setRegisterName(data.registerName);setLiveProducts(data.products);
+    }).catch(error=>{if(alive)setWorkspaceError(error?.message ?? "Could not load POS workspace.");})
+      .finally(()=>{if(alive)setWorkspaceLoading(false);});
+    return ()=>{alive=false;};
+  },[session?.user.id,workspaceReload]);
+
+  const signIn = async () => {
+    if(!supabase)return;
+    setAuthBusy(true);setAuthError("");
+    const result=authMode==="signin"
+      ? await supabase.auth.signInWithPassword({email:authEmail,password:authPassword})
+      : await supabase.auth.signUp({email:authEmail,password:authPassword});
+    if(result.error)setAuthError(result.error.message);
+    else if(authMode==="signup"&&!result.data.session)setAuthError("Check your email to confirm your account, then sign in.");
+    setAuthBusy(false);
+  };
+  const signOut = async () => {if(supabase)await supabase.auth.signOut();setCart([]);};
+  const createOrganization = async () => {
+    if(!supabase)return;
+    setWorkspaceLoading(true);setWorkspaceError("");
+    const {error}=await supabase.rpc("pos_create_organization",{p_name:organizationName,p_currency:organizationCurrency,p_location_name:"Main location",p_register_name:"Register 01"});
+    if(error)setWorkspaceError(error.message);
+    else setWorkspaceReload(value=>value+1);
+    setWorkspaceLoading(false);
+  };
+
+  const catalogProducts = backendMode==="connected" ? (liveProducts ?? []) : products;
+  const currency = organization?.currency ?? "JMD";
+  const visible = useMemo(()=>catalogProducts.filter(p=>(category==="All items"||p.category===category)&&`${p.name} ${p.sku} ${p.barcode ?? ""}`.toLowerCase().includes(query.toLowerCase())),[catalogProducts,category,query]);
   const count = cart.reduce((sum,line)=>sum+line.quantity,0);
   const subtotal = cart.reduce((sum,line)=>sum+line.product.price*line.quantity,0);
-  const add = (product:Product) => { setNotice(""); setCart(current=>{const found=current.find(x=>x.product.id===product.id);return found?current.map(x=>x.product.id===product.id?{...x,quantity:x.quantity+1}:x):[...current,{product,quantity:1}];}); };
-  const adjust = (id:string,delta:number) => setCart(current=>current.map(x=>x.product.id===id?{...x,quantity:x.quantity+delta}:x).filter(x=>x.quantity>0));
-  const completePreview = () => setNotice("Demo mode — this basket was not recorded as a sale. Connect the trusted checkout service before accepting payments.");
+  const add = (product:Product) => {
+    const current=cart.find(x=>x.product.id===product.id);
+    if((product.trackInventory??true) && (current?.quantity??0)>=product.stock){setNotice("Not enough available stock for that quantity.");return;}
+    setNotice("");setCart(list=>current?list.map(x=>x.product.id===product.id?{...x,quantity:x.quantity+1}:x):[...list,{product,quantity:1}]);
+  };
+  const adjust = (id:string,delta:number) => {
+    const line=cart.find(x=>x.product.id===id);
+    const product=line?.product;
+    if(delta>0&&product&&(product.trackInventory??true)&&(line?.quantity??0)>=product.stock){setNotice("Not enough available stock for that quantity.");return;}
+    setCart(current=>current.map(x=>x.product.id===id?{...x,quantity:x.quantity+delta}:x).filter(x=>x.quantity>0));
+  };
+  const completePreview = async () => {
+    if(backendMode!=="connected"||!supabase||!organization||!locationId||!registerId){
+      setNotice("Demo mode — this basket was not recorded as a sale. No payment was collected.");return;
+    }
+    setNotice("");setAuthError("");
+    const {data,error}=await supabase.rpc("pos_commit_sale",{
+      p_organization_id:organization.id,p_location_id:locationId,p_register_id:registerId,
+      p_items:cart.map(line=>({product_id:line.product.id,quantity:line.quantity})),
+      p_payment_method:"cash",p_idempotency_key:crypto.randomUUID()
+    });
+    if(error){setNotice(error.message);return;}
+    setSaleReceipt(data?.receipt_number ?? "");setCart([]);
+    setNotice(`Cash sale ${data?.receipt_number ?? ""} recorded successfully.`);
+    setWorkspaceReload(value=>value+1);
+  };
+  if(backendMode==="connected"&&!authReady)return <div className="auth-screen"><div className="auth-card"><span className="brand-mark">tp</span><h1>Loading TikPoint…</h1><p>Checking your secure session.</p></div></div>;
+  if(backendMode==="connected"&&!session)return <div className="auth-screen"><div className="auth-card"><span className="brand-mark">tp</span><h1>{authMode==="signin"?"Welcome back":"Create your POS account"}</h1><p>Sign in to access your organization and register.</p><label>Email address<input type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} autoComplete="email" /></label><label>Password<input type="password" value={authPassword} onChange={e=>setAuthPassword(e.target.value)} autoComplete={authMode==="signin"?"current-password":"new-password"} /></label>{authError&&<div className="auth-error">{authError}</div>}<button className="primary-button auth-submit" disabled={authBusy||!authEmail||!authPassword} onClick={signIn}>{authBusy?"Please wait…":authMode==="signin"?"Sign in":"Create account"}</button><button className="auth-switch" onClick={()=>{setAuthMode(authMode==="signin"?"signup":"signin");setAuthError("");}}>{authMode==="signin"?"New to TikPoint? Create an account":"Already registered? Sign in"}</button></div></div>;
+  if(backendMode==="connected"&&session&&workspaceLoading)return <div className="auth-screen"><div className="auth-card"><span className="brand-mark">tp</span><h1>Preparing your workspace…</h1><p>Loading your organization, register and catalogue.</p></div></div>;
+  if(backendMode==="connected"&&session&&!organization)return <div className="auth-screen"><div className="auth-card"><span className="brand-mark">tp</span><h1>Set up your business</h1><p>Create your first organization, location and register.</p><label>Business name<input value={organizationName} onChange={e=>setOrganizationName(e.target.value)} placeholder="Your business name" /></label><label>Base currency<select value={organizationCurrency} onChange={e=>setOrganizationCurrency(e.target.value)}><option value="JMD">JMD — Jamaican Dollar</option><option value="USD">USD — US Dollar</option><option value="CAD">CAD — Canadian Dollar</option><option value="GBP">GBP — Pound Sterling</option></select></label>{workspaceError&&<div className="auth-error">{workspaceError}</div>}<button className="primary-button auth-submit" disabled={workspaceLoading||organizationName.trim().length<2} onClick={createOrganization}>{workspaceLoading?"Creating…":"Create business workspace"}</button><button className="auth-switch" onClick={signOut}>Sign out</button></div></div>;
+  if(backendMode==="connected"&&workspaceError&&!organization)return <div className="auth-screen"><div className="auth-card"><h1>Workspace setup needed</h1><p>{workspaceError}</p><button className="auth-switch" onClick={signOut}>Sign out</button></div></div>;
   return <div className="shell">
     <aside className="sidebar">
       <div className="brand"><span className="brand-mark">tp</span><span><b>tikpoint</b><small>POINT OF SALE</small></span></div>
-      <div className="store-switch"><span className="store-icon">N</span><span><b>Northstar Store</b><small>Kingston · Main branch</small></span><span className="chevron">⌄</span></div>
+      <div className="store-switch"><span className="store-icon">N</span><span><b>{organization?.name ?? "Northstar Store"}</b><small>{locationName || "Kingston · Main branch"}</small></span><span className="chevron">⌄</span></div>
       <div className="nav-label">WORKSPACE</div>
-      {["Checkout","Orders","Products","Inventory","Customers","Reports"].map((item,i)=><button key={item} className={active===item?"nav-item selected":"nav-item"} onClick={()=>{setActive(item);setNotice(item==="Checkout"?"":`${item} workspace preview — connect your organization backend to load live records.`);}}><span className="nav-icon">{["▦","↗","◇","▤","♙","▥"][i]}</span>{item}{item==="Orders"&&<i>4</i>}</button>)}
+      {["Checkout","Orders","Products","Inventory","Customers","Reports"].map((item,i)=><button key={item} className={active===item?"nav-item selected":"nav-item"} onClick={()=>{setActive(item);setNotice(item==="Checkout"?"":`${item} module is being completed after checkout and inventory foundations.`);}}><span className="nav-icon">{["▦","↗","◇","▤","♙","▥"][i]}</span>{item}{item==="Orders"&&<i>4</i>}</button>)}
       <div className="nav-label management-label">MANAGEMENT</div>
       {["Team & access","Settings","Help centre"].map((item,i)=><button key={item} className="nav-item" onClick={()=>setNotice(`${item} is available after organization setup.`)}><span className="nav-icon">{["♧","⚙","?"][i]}</span>{item}</button>)}
       <div className="sidebar-bottom"><div className="avatar">JD</div><span><b>Jordan Davis</b><small>Store manager</small></span><button aria-label="Account menu" className="more">···</button></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div><div className="eyebrow">TUESDAY, 29 DECEMBER 2026</div><h1>{active}</h1></div><div className="top-actions"><span className={backendMode==="connected"?"connection":"demo-pill"}><span className="dot"/> {backendMode==="connected"?"Backend configured · demo data":"Demo workspace"}</span><button className="icon-button" aria-label="Notifications">♧<i/></button><div className="top-avatar">JD</div></div></header>
+      <header className="topbar"><div><div className="eyebrow">TUESDAY, 29 DECEMBER 2026</div><h1>{active}</h1></div><div className="top-actions"><span className={backendMode==="connected"?"connection":"demo-pill"}><span className="dot"/> {backendMode==="connected"?"Live POS · "+(organization?.name ?? "connected"):"Demo workspace"}</span><button className="icon-button" aria-label="Notifications">♧<i/></button><div className="top-avatar">JD</div></div></header>
       {notice&&<div className="notice" role="status"><span>{notice}</span><button onClick={()=>setNotice("")}>×</button></div>}
       {active!=="Checkout"?<section className="empty-workspace"><div className="empty-symbol">✦</div><h2>{active} workspace</h2><p>This area is scaffolded for the connected TikPoint organization. Live records will appear after authentication and backend setup.</p><button className="primary-button" onClick={()=>setActive("Checkout")}>Return to checkout</button></section>:
       <div className="workspace">
@@ -48,18 +184,18 @@ export default function App() {
           <div className="catalog-heading"><div><h2>Product catalogue</h2><p>Select an item to add it to the current basket.</p></div><button className="outline-button" onClick={()=>setNotice("Product creation requires an authenticated manager account.")}>＋ Add product</button></div>
           <label className="search"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search products or scan barcode..." /><kbd>⌘ K</kbd></label>
           <div className="category-row">{categories.map(c=><button key={c} onClick={()=>setCategory(c)} className={category===c?"category active":"category"}>{c}</button>)}</div>
-          <div className="product-grid">{visible.map(p=><button className="product-card" key={p.id} onClick={()=>add(p)}><span className="product-art" style={{background:p.color}}><span>{p.mark}</span><small>＋</small></span><span className="product-meta"><b>{p.name}</b><small>{p.sku} · {p.stock} in stock</small><strong>{money(p.price)}</strong></span></button>)}</div>
+          <div className="product-grid">{visible.map(p=><button className="product-card" key={p.id} onClick={()=>add(p)}><span className="product-art" style={{background:p.color}}><span>{p.mark}</span><small>＋</small></span><span className="product-meta"><b>{p.name}</b><small>{p.sku} · {p.stock} in stock</small><strong>{money(p.price,p.currency ?? currency)}</strong></span></button>)}</div>
           {visible.length===0&&<div className="no-results">No products match that search.</div>}
-          <div className="catalog-foot"><span>Showing {visible.length} of {products.length} demo products</span><span>Prices shown in JMD</span></div>
+          <div className="catalog-foot"><span>Showing {visible.length} {backendMode==="connected"?"live":"demo"} products</span><span>Prices shown in JMD</span></div>
         </section>
         <aside className="cart-panel">
           <div className="cart-title"><div><h2>Current sale</h2><p>Register 01 <span>·</span> Walk-in customer</p></div><button className="more" aria-label="More sale options">···</button></div>
           <div className="sale-id"><span>SALE DRAFT</span><b>#TP-000128</b></div>
-          <div className="cart-lines">{cart.length===0?<div className="cart-empty"><div className="basket-icon">⌑</div><b>Your basket is empty</b><p>Choose products from the catalogue to get started.</p></div>:cart.map(line=><div className="cart-line" key={line.product.id}><span className="line-art" style={{background:line.product.color}}>{line.product.mark}</span><span className="line-info"><b>{line.product.name}</b><small>{money(line.product.price)} each</small><span className="qty"><button onClick={()=>adjust(line.product.id,-1)} aria-label={`Decrease ${line.product.name}`}>−</button><b>{line.quantity}</b><button onClick={()=>adjust(line.product.id,1)} aria-label={`Increase ${line.product.name}`}>＋</button></span></span><strong>{money(line.product.price*line.quantity)}</strong></div>)}</div>
+          <div className="cart-lines">{cart.length===0?<div className="cart-empty"><div className="basket-icon">⌑</div><b>Your basket is empty</b><p>Choose products from the catalogue to get started.</p></div>:cart.map(line=><div className="cart-line" key={line.product.id}><span className="line-art" style={{background:line.product.color}}>{line.product.mark}</span><span className="line-info"><b>{line.product.name}</b><small>{money(line.product.price,line.product.currency ?? currency)} each</small><span className="qty"><button onClick={()=>adjust(line.product.id,-1)} aria-label={`Decrease ${line.product.name}`}>−</button><b>{line.quantity}</b><button onClick={()=>adjust(line.product.id,1)} aria-label={`Increase ${line.product.name}`}>＋</button></span></span><strong>{money(line.product.price*line.quantity,line.product.currency ?? currency)}</strong></div>)}</div>
           <button className="customer-button" onClick={()=>setNotice("Customer selection will be enabled after backend authentication.")}><span>♙</span> Add customer <b>＋</b></button>
-          <div className="totals"><div><span>Subtotal · {count} items</span><b>{money(subtotal)}</b></div><div><span>Tax</span><button onClick={()=>setNotice("Tax rules must be configured for your business jurisdiction.")}>Configure tax</button></div><div className="grand"><span>Total due</span><strong>{money(subtotal)}</strong></div></div>
-          <button className="charge-button" onClick={completePreview} disabled={!cart.length}>Continue to payment <span>→</span></button>
-          <div className="secure-note"><span>◈</span> Secure checkout becomes available after setup</div>
+          <div className="totals"><div><span>Subtotal · {count} items</span><b>{money(subtotal,currency)}</b></div><div><span>Tax</span><button onClick={()=>setNotice("Tax rules must be configured for your business jurisdiction.")}>Configure tax</button></div><div className="grand"><span>Total due</span><strong>{money(subtotal)}</strong></div></div>
+          <button className="charge-button" onClick={completePreview} disabled={!cart.length}>{backendMode==="connected"?"Record cash payment":"Continue to payment"} <span>→</span></button>
+          <div className="secure-note"><span>◈</span> {backendMode==="connected"?"Cash sale is recorded securely · Card provider setup required":"Demo only · No payment is collected"}</div>
         </aside>
       </div>}
       <footer className="footer"><span>© 2026 TikPoint POS</span><span><i className="dot"/> All changes in this preview are local only</span></footer>

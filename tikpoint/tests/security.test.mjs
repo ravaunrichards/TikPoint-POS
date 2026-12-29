@@ -43,3 +43,12 @@ test("pending electronic payments reserve stock until backend-only finalization"
   assert.match(sql, /revoke all on function public\.pos_finalize_tender[^;]*authenticated/i);
   assert.match(sql, /grant execute on function public\.pos_finalize_tender[^;]*service_role/i);
 });
+
+test("organization onboarding is server-side and grants ownership atomically", async () => {
+  const sql = await read("../supabase/migrations/003_pos_organization_bootstrap.sql");
+  assert.match(sql, /security definer/i);
+  assert.match(sql, /auth\.uid\(\)/i);
+  assert.match(sql, /insert into public\.pos_memberships[^;]*'owner'/i);
+  assert.match(sql, /insert into public\.pos_registers/i);
+  assert.match(sql, /grant execute on function public\.pos_create_organization[^;]*authenticated/i);
+});

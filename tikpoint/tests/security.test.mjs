@@ -169,6 +169,6 @@ test("configurable tax engine snapshots sale and invoice tax and refunds tax pro
   assert.match(sql, /tax_refund_minor/i);
   assert.match(sql, /tax_rate_bps_snapshot/i);
   assert.match(sql, /pos_snapshot_invoice_item_tax/i);
-  assert.match(sql, /revoke all on function public\\.pos_commit_sale_with_tax[^;]*public,anon/i);
-  assert.match(sql, /grant execute on function public\\.pos_commit_sale_with_tax[^;]*authenticated/i);
+  assert.match(sql, /revoke all on function public\.pos_commit_sale_with_tax[^;]*public,anon/i);
+  assert.match(sql, /grant execute on function public\.pos_commit_sale_with_tax[^;]*authenticated/i);
 });

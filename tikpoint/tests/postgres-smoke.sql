@@ -372,8 +372,16 @@ begin
   if not exists(select 1 from public.pos_invoices where id=(v_invoice->>'invoice_id')::uuid and tax_rate_bps_snapshot=1500 and tax_mode_snapshot='inclusive' and tax_label_snapshot='Test Inclusive Tax') then
     raise exception 'Inclusive invoice tax treatment was not snapshotted';
   end if;
-  v_return:=public.pos_close_register_shift(v_shift,12500);
-  if (v_return->>'expected_cash_minor')::bigint<>12500 or (v_return->>'difference_minor')::bigint<>0 then
+  select id into v_line from public.pos_sale_items where sale_id=(v_sale->>'sale_id')::uuid;
+  v_return:=public.pos_process_return_with_tax('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',(v_sale->>'sale_id')::uuid,'Inclusive tax return','cash',
+    jsonb_build_array(jsonb_build_object('sale_item_id',v_line,'quantity',1,'restock',true)));
+  if (v_return->>'tax_refund_minor')::bigint<>326 or (v_return->>'refund_total_minor')::bigint<>2500 then
+    raise exception 'Inclusive tax refund double-counted tax: %',v_return;
+  end if;
+  select coalesce(sum(amount_minor),0) into v_cash from public.pos_cash_movements where shift_id=v_shift and movement_type='cash_out';
+  if v_cash<>5950 then raise exception 'Drawer tax refunds did not preserve the inclusive amount: %',v_cash; end if;
+  v_return:=public.pos_close_register_shift(v_shift,10000);
+  if (v_return->>'expected_cash_minor')::bigint<>10000 or (v_return->>'difference_minor')::bigint<>0 then
     raise exception 'Tax-inclusive sales and refunds did not reconcile the drawer: %',v_return;
   end if;
 end $tax_test$;

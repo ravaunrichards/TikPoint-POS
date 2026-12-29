@@ -15,7 +15,7 @@ npm run build
 
 Without Supabase environment variables, the interface runs in clearly labelled demo mode. Demo cart actions are local previews only; they do not create sales, collect payments, decrement inventory, or represent completed transactions.
 
-With Supabase configured, the application supports email/password authentication, first-business setup, live organization catalogue and inventory reads, and cash sale commits through the trusted database RPC.
+With Supabase configured, the application supports email/password authentication, first-business setup, live organization catalogue and inventory reads, and cash sale commits through the trusted database RPC, and idempotent invoice issuance for paid sales.
 
 ## Architecture
 
@@ -36,8 +36,8 @@ With Supabase configured, the application supports email/password authentication
 - Cash refunds can be recorded by an authorized cashier. Electronic refunds remain pending until a provider-specific signed webhook adapter is configured; service-role finalization RPCs are not exposed to browser clients.
 - Configure environment variables in the deployment provider, not in source control.
 - Never expose service-role or payment-provider secrets through `VITE_*`.
-- TikPoint POS must use the exact same Supabase project AND the exact same `main` database branch as TIKORA. Do not create a separate Supabase project, staging branch, preview branch, or separate Auth environment. The six POS migrations are applied additively to the shared `main` branch; see [shared TIKORA Supabase deployment](./docs/SHARED_TIKORA_SUPABASE.md) for recorded versions and live verification.
-- Do not deploy as a live transaction system until provider adapters, shift reconciliation, purchase receiving, returns/refunds, backup/restore, and end-to-end tests are completed.
+- TikPoint POS must use the exact same Supabase project AND the exact same `main` database branch as TIKORA. Do not create a separate Supabase project, staging branch, preview branch, or separate Auth environment. The seven POS migrations are applied additively to the shared `main` branch; see [shared TIKORA Supabase deployment](./docs/SHARED_TIKORA_SUPABASE.md) for recorded versions and live verification.
+- Do not deploy as a live transaction system until provider adapters, shift reconciliation, tax/GCT, staff administration, multi-location/register selection, durable offline synchronization, advanced reporting, payment provider adapters, backup/restore, and end-to-end tests are completed.
 
 ## CI
 

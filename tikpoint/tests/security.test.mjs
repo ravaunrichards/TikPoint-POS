@@ -118,3 +118,19 @@ test("workspace supports selecting active locations and registers", async () => 
   assert.match(app, /setShiftId\(""\)/);
   assert.match(app, /className="charge-button"[^>]*workspaceLoading/);
 });
+
+test("issued invoices can be retrieved from tenant-scoped snapshots and printed", async () => {
+  const app = await read("../src/App.tsx");
+  assert.match(app, /from\("pos_invoices"\)/);
+  assert.match(app, /from\("pos_invoice_items"\)/);
+  assert.match(app, /eq\("organization_id",organization\.id\)/);
+  assert.match(app, /eq\("invoice_id",invoice\.id\)/);
+  assert.match(app, /View invoice/);
+  assert.match(app, /Print invoice/);
+  assert.match(app, /invoice_number/);
+  assert.match(app, /name_snapshot/);
+  assert.match(app, /subtotal_minor/);
+  assert.match(app, /tax_minor/);
+  assert.match(app, /discount_minor/);
+  assert.match(app, /total_minor/);
+});

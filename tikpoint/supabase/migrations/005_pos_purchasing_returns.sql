@@ -117,6 +117,7 @@ declare
   v_user uuid:=auth.uid(); v_sale public.pos_sales%rowtype; v_return uuid; v_item jsonb;
   v_line record; v_qty numeric(14,3); v_returned numeric(14,3); v_refund_line bigint; v_total bigint:=0;
   v_restock boolean;
+  v_cash_shift_id uuid;
 begin
   if v_user is null then raise exception 'Authentication required'; end if;
   if not public.pos_has_role(p_organization_id,array['owner','admin','manager','cashier']) then raise exception 'Not authorized to process returns'; end if;
@@ -155,12 +156,20 @@ begin
         values(p_organization_id,v_sale.location_id,v_line.product_id,'return',v_qty,v_return,'Customer return restock',v_user);
     end if;
   end loop;
+  if p_method='cash' and v_total>0 then
+    select id into v_cash_shift_id from public.pos_register_shifts
+      where organization_id=p_organization_id and register_id=v_sale.register_id and status='open'
+      for update;
+    if not found then raise exception 'Open register shift required to issue a cash refund'; end if;
+  end if;
   update public.pos_returns set refund_total_minor=v_total where id=v_return;
   if v_total>0 then
     insert into public.pos_refunds(organization_id,return_id,method,status,amount_minor)
       values(p_organization_id,v_return,p_method,case when p_method='cash' then 'processed' else 'pending' end,v_total);
   end if;
   if p_method='cash' and v_total>0 then
+    insert into public.pos_cash_movements(organization_id,shift_id,movement_type,amount_minor,reason,created_by)
+      values(p_organization_id,v_cash_shift_id,'cash_out',v_total,'Cash refund for return '||v_sale.receipt_number,v_user);
     if (select coalesce(sum(rf.amount_minor),0) from public.pos_refunds rf join public.pos_returns r on r.id=rf.return_id and r.organization_id=rf.organization_id where r.sale_id=p_sale_id and rf.status='processed')>=v_sale.total_minor then
       update public.pos_sales set status='refunded' where id=p_sale_id;
     end if;

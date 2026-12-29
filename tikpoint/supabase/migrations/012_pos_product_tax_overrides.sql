@@ -44,11 +44,11 @@ as $function$
 declare
   v_result jsonb; v_sale_id uuid; v_settings public.pos_tax_settings%rowtype;
   v_sale public.pos_sales%rowtype; v_item record; v_line_tax bigint; v_tax_total bigint:=0;
-  v_total bigint; v_rate integer:=0; v_line_rate integer:=0; v_mode text:='exclusive'; v_label text:='Tax';
+  v_total bigint; v_rate integer:=0; v_line_rate integer:=0; v_enabled boolean:=false; v_mode text:='exclusive'; v_label text:='Tax';
 begin
   select * into v_settings from public.pos_tax_settings where organization_id=p_organization_id;
   if found and v_settings.enabled then
-    v_rate:=v_settings.rate_bps; v_mode:=v_settings.price_mode; v_label:=v_settings.tax_label;
+    v_enabled:=true; v_rate:=v_settings.rate_bps; v_mode:=v_settings.price_mode; v_label:=v_settings.tax_label;
   end if;
   v_result:=public.pos_commit_sale(p_organization_id,p_location_id,p_register_id,p_items,p_payment_method,p_idempotency_key,p_customer_id);
   if coalesce((v_result->>'replayed')::boolean,false) then return v_result; end if;
@@ -63,7 +63,7 @@ begin
     where si.organization_id=p_organization_id and si.sale_id=v_sale_id
     order by si.id for update of si
   loop
-    v_line_rate:=case when v_item.tax_exempt then 0 else coalesce(v_item.tax_rate_bps_override,v_rate) end;
+    v_line_rate:=case when not v_enabled or v_item.tax_exempt then 0 else coalesce(v_item.tax_rate_bps_override,v_rate) end;
     if v_line_rate=0 then v_line_tax:=0;
     elsif v_mode='inclusive' then v_line_tax:=round(v_item.line_total_minor::numeric*v_line_rate/(10000+v_line_rate))::bigint;
     else v_line_tax:=round(v_item.line_total_minor::numeric*v_line_rate/10000)::bigint;

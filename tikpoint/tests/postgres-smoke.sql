@@ -158,7 +158,7 @@ begin
   exception when raise_exception then v_denied:=true;
   end;
   if not v_denied then raise exception 'Sale unexpectedly committed without an open register shift'; end if;
-end $;
+end $$;
 
 set role authenticated;
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
@@ -221,5 +221,5 @@ begin
   if coalesce(v_created->>'organization_id','')='' then raise exception 'Organization bootstrap returned no organization id'; end if;
   select count(*) into v_org_count from public.pos_organizations;
   if v_org_count <> 1 then raise exception 'New owner cannot see exactly their own organization'; end if;
-end $;
+end $$;
 reset role;

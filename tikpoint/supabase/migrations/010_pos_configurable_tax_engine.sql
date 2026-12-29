@@ -163,3 +163,47 @@ end
 $function$;
 revoke all on function public.pos_process_return_with_tax(uuid,uuid,text,text,jsonb) from public,anon;
 grant execute on function public.pos_process_return_with_tax(uuid,uuid,text,text,jsonb) to authenticated;
+
+
+-- Preserve tax treatment on issued invoices and their line snapshots.
+alter table public.pos_invoices
+  add column if not exists tax_rate_bps_snapshot integer not null default 0 check (tax_rate_bps_snapshot between 0 and 10000),
+  add column if not exists tax_mode_snapshot text not null default 'exclusive' check (tax_mode_snapshot in ('exclusive','inclusive')),
+  add column if not exists tax_label_snapshot text not null default 'Tax';
+alter table public.pos_invoice_items
+  add column if not exists tax_minor bigint not null default 0 check (tax_minor >= 0);
+
+create or replace function public.pos_snapshot_invoice_tax()
+returns trigger language plpgsql security definer set search_path=pg_catalog,public
+as $function$
+begin
+  select s.tax_rate_bps,s.tax_mode,s.tax_label
+    into new.tax_rate_bps_snapshot,new.tax_mode_snapshot,new.tax_label_snapshot
+  from public.pos_sales s
+  where s.organization_id=new.organization_id and s.id=new.sale_id;
+  return new;
+end
+$function$;
+drop trigger if exists pos_invoice_tax_snapshot on public.pos_invoices;
+create trigger pos_invoice_tax_snapshot before insert on public.pos_invoices
+  for each row execute function public.pos_snapshot_invoice_tax();
+
+create or replace function public.pos_snapshot_invoice_item_tax()
+returns trigger language plpgsql security definer set search_path=pg_catalog,public
+as $function$
+declare v_sale_id uuid;
+begin
+  select i.sale_id into v_sale_id from public.pos_invoices i
+    where i.organization_id=new.organization_id and i.id=new.invoice_id;
+  select si.tax_minor into new.tax_minor from public.pos_sale_items si
+    where si.organization_id=new.organization_id and si.sale_id=v_sale_id
+      and si.sku_snapshot=new.sku_snapshot and si.name_snapshot=new.name_snapshot
+      and si.quantity=new.quantity and si.unit_price_minor=new.unit_price_minor;
+  return new;
+end
+$function$;
+drop trigger if exists pos_invoice_item_tax_snapshot on public.pos_invoice_items;
+create trigger pos_invoice_item_tax_snapshot before insert on public.pos_invoice_items
+  for each row execute function public.pos_snapshot_invoice_item_tax();
+
+revoke all on function public.pos_snapshot_invoice_tax(),public.pos_snapshot_invoice_item_tax() from public,anon,authenticated;

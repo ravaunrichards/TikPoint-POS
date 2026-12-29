@@ -28,6 +28,7 @@ With Supabase configured, the application supports email/password authentication
 - Supplier, purchase-order, register-shift, cash-movement, return and refund data structures.
 - Trusted product creation and inventory adjustment RPCs with organization-role checks.
 - Row-level security on tenant-owned tables, with customer writes limited to owner/admin/manager/cashier and customer deletion limited to owner/admin/manager.
+- Team directory and role management for existing TIKORA accounts, with server-enforced owner/admin/manager permission hierarchy. Email invitations are not yet implemented.
 
 ## Payment and deployment safety
 
@@ -38,7 +39,7 @@ With Supabase configured, the application supports email/password authentication
 - Cash refunds can be recorded by an authorized cashier. Electronic refunds remain pending until a provider-specific signed webhook adapter is configured; service-role finalization RPCs are not exposed to browser clients.
 - Configure environment variables in the deployment provider, not in source control.
 - Never expose service-role or payment-provider secrets through `VITE_*`.
-- TikPoint POS must use the exact same Supabase project AND the exact same `main` database branch as TIKORA. Do not create a separate Supabase project, staging branch, preview branch, or separate Auth environment. All ten POS migrations are applied additively to the shared `main` branch; see [shared TIKORA Supabase deployment](./docs/SHARED_TIKORA_SUPABASE.md) for recorded versions and live verification.
+- TikPoint POS must use the exact same Supabase project AND the exact same `main` database branch as TIKORA. Do not create a separate Supabase project, staging branch, preview branch, or separate Auth environment. All eleven POS migrations are applied additively to the shared `main` branch; see [shared TIKORA Supabase deployment](./docs/SHARED_TIKORA_SUPABASE.md) for recorded versions and live verification.
 - Do not deploy as a live transaction system until provider adapters, shift reconciliation, jurisdiction-specific product tax classes and exemptions, staff administration, multi-location operational validation, durable offline synchronization, advanced reporting, backup/restore, and end-to-end tests are completed.
 
 ## CI

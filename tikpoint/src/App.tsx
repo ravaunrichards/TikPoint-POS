@@ -198,7 +198,7 @@ export default function App() {
           if(invoiceResult.error) throw invoiceResult.error;
           if(alive) setInvoices((invoiceResult.data ?? []) as InvoiceRow[]);
         }
-        if(active==="Team & access"){
+        if(active==="Team & access"&&["owner","admin","manager"].includes(organization.role)){
           const r=await client.rpc("pos_list_team_members",{p_organization_id:organization.id});
           if(r.error) throw r.error;
           if(alive) setTeamMembers((r.data??[]) as TeamMemberRow[]);

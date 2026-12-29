@@ -203,5 +203,8 @@ test("inventory roles cannot set tax exemptions or rate overrides on products", 
   assert.match(sql, /p_tax_exempt or p_tax_rate_bps_override is not null/i);
   assert.match(sql, /pos_has_role\(p_organization_id,array\['owner','admin','manager'\]/i);
   assert.match(sql, /Not authorized to configure product tax settings/i);
+  assert.match(sql, /pos_guard_product_tax_settings/i);
+  assert.match(sql, /Not authorized to change product tax settings/i);
+  assert.match(sql, /before update on public\.pos_products/i);
   assert.match(sql, /grant execute on function public\.pos_create_product_with_tax[^;]*authenticated/i);
 });

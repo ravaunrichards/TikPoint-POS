@@ -172,3 +172,16 @@ test("configurable tax engine snapshots sale and invoice tax and refunds tax pro
   assert.match(sql, /revoke all on function public\.pos_commit_sale_with_tax[^;]*public,anon/i);
   assert.match(sql, /grant execute on function public\.pos_commit_sale_with_tax[^;]*authenticated/i);
 });
+
+test("team access RPCs enforce role hierarchy and do not expose direct membership writes", async () => {
+  const sql = await read("../supabase/migrations/011_pos_team_access_management.sql");
+  assert.match(sql, /pos_list_team_members/i);
+  assert.match(sql, /pos_add_existing_team_member/i);
+  assert.match(sql, /pos_update_team_member_role/i);
+  assert.match(sql, /pos_remove_team_member/i);
+  assert.match(sql, /auth\.users/i);
+  assert.match(sql, /v_target_role='owner'/i);
+  assert.match(sql, /Your role cannot assign the requested team role/i);
+  assert.match(sql, /revoke all on function public\.pos_list_team_members/i);
+  assert.match(sql, /grant execute on function public\.pos_list_team_members[^;]*authenticated/i);
+});

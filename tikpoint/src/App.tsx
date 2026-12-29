@@ -40,7 +40,7 @@ export default function App() {
       <div className="sidebar-bottom"><div className="avatar">JD</div><span><b>Jordan Davis</b><small>Store manager</small></span><button aria-label="Account menu" className="more">···</button></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div><div className="eyebrow">TUESDAY, 29 DECEMBER 2026</div><h1>{active}</h1></div><div className="top-actions"><span className={backendMode==="connected"?"connection":"demo-pill"}><span className="dot"/> {backendMode==="connected"?"Backend connected":"Demo workspace"}</span><button className="icon-button" aria-label="Notifications">♧<i/></button><div className="top-avatar">JD</div></div></header>
+      <header className="topbar"><div><div className="eyebrow">TUESDAY, 29 DECEMBER 2026</div><h1>{active}</h1></div><div className="top-actions"><span className={backendMode==="connected"?"connection":"demo-pill"}><span className="dot"/> {backendMode==="connected"?"Backend configured · demo data":"Demo workspace"}</span><button className="icon-button" aria-label="Notifications">♧<i/></button><div className="top-avatar">JD</div></div></header>
       {notice&&<div className="notice" role="status"><span>{notice}</span><button onClick={()=>setNotice("")}>×</button></div>}
       {active!=="Checkout"?<section className="empty-workspace"><div className="empty-symbol">✦</div><h2>{active} workspace</h2><p>This area is scaffolded for the connected TikPoint organization. Live records will appear after authentication and backend setup.</p><button className="primary-button" onClick={()=>setActive("Checkout")}>Return to checkout</button></section>:
       <div className="workspace">

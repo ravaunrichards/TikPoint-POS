@@ -142,10 +142,13 @@ begin
     update public.pos_refunds set amount_minor=amount_minor+v_tax_total where return_id=v_return_id;
     if p_method='cash' then
       update public.pos_cash_movements set amount_minor=amount_minor+v_tax_total
-      where reason='Cash refund for return '||v_sale.receipt_number
-        and shift_id in (select id from public.pos_register_shifts where organization_id=p_organization_id and register_id=v_sale.register_id)
-        and created_at >= now()-interval '2 minutes'
-        and movement_type='cash_out';
+      where id=(
+        select cm.id from public.pos_cash_movements cm
+        join public.pos_register_shifts sh on sh.id=cm.shift_id and sh.organization_id=cm.organization_id
+        where cm.organization_id=p_organization_id and cm.reason='Cash refund for return '||v_sale.receipt_number
+          and sh.register_id=v_sale.register_id and cm.movement_type='cash_out'
+        order by cm.created_at desc,cm.id desc limit 1
+      );
     end if;
   end if;
   select coalesce(sum(rf.amount_minor),0) into v_processed_total

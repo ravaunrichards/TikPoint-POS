@@ -121,7 +121,7 @@ begin
   if v_qty <> 4 then raise exception 'Captured card sale did not deduct stock'; end if;
   select quantity_reserved into v_qty from public.pos_inventory
    where product_id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
-  if v_qty <> 0 then raise exception 'Captured card sale left stock reserved'; end if;
+  if v_qty <> 1 then raise exception 'Other pending sale reservation was not preserved'; end if;
 
   select id into v_sale from public.pos_sales
    where idempotency_key='99999999-9999-4999-8999-999999999995';

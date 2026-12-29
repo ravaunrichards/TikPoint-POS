@@ -401,7 +401,6 @@ export default function App() {
   const reportPaid = reportSales.filter(row=>row.status==="paid");
   const reportDaily = Object.values(reportSales.reduce((acc,row)=>{const day=new Date(row.created_at).toLocaleDateString("en-CA");const item=acc[day]??(acc[day]={day,count:0,paidCount:0,paidValue:0});item.count+=1;if(row.status==="paid"){item.paidCount+=1;item.paidValue+=fromMinor(Number(row.total_minor),row.currency);}return acc;},{} as Record<string,{day:string;count:number;paidCount:number;paidValue:number}>)).sort((a,b)=>b.day.localeCompare(a.day));
   const count = cart.reduce((sum,line)=>sum+line.quantity,0);
-  const subtotal = cart.reduce((sum,line)=>sum+line.product.price*line.quantity,0);
   const checkoutSubtotalMinor = cart.reduce((sum,line)=>sum+Math.round(line.product.price*Math.pow(10,currencyDigits(currency))*line.quantity),0);
   const checkoutTaxMinor = taxConfig.enabled&&taxConfig.rateBps>0 ? cart.reduce((sum,line)=>{const lineMinor=Math.round(line.product.price*Math.pow(10,currencyDigits(currency))*line.quantity);return sum+(taxConfig.mode==="inclusive"?Math.round(lineMinor*taxConfig.rateBps/(10000+taxConfig.rateBps)):Math.round(lineMinor*taxConfig.rateBps/10000));},0) : 0;
   const checkoutTotalMinor = taxConfig.mode==="inclusive" ? checkoutSubtotalMinor : checkoutSubtotalMinor+checkoutTaxMinor;

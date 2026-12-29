@@ -22,12 +22,12 @@ create index if not exists pos_memberships_user_idx on public.pos_memberships(us
 create or replace function public.pos_is_member(p_org uuid)
 returns boolean language sql stable security definer
 set search_path = pg_catalog, public
-as $$ select exists (select 1 from public.pos_memberships m where m.organization_id=p_org and m.user_id=auth.uid()) $$;
+as $function$ select exists (select 1 from public.pos_memberships m where m.organization_id=p_org and m.user_id=auth.uid()) $function$;
 
 create or replace function public.pos_has_role(p_org uuid, p_roles text[])
 returns boolean language sql stable security definer
 set search_path = pg_catalog, public
-as $ select exists (select 1 from public.pos_memberships m where m.organization_id=p_org and m.user_id=auth.uid() and m.role=any(p_roles)) $;
+as $function$ select exists (select 1 from public.pos_memberships m where m.organization_id=p_org and m.user_id=auth.uid() and m.role=any(p_roles)) $function$;
 revoke all on function public.pos_is_member(uuid),public.pos_has_role(uuid,text[]) from public,anon;
 grant execute on function public.pos_is_member(uuid),public.pos_has_role(uuid,text[]) to authenticated;
 

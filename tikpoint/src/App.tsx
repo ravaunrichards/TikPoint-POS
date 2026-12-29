@@ -53,6 +53,7 @@ async function fetchWorkspaceData() {
 
 export default function App() {
   const [category,setCategory] = useState("All items");
+  const [isOnline,setIsOnline] = useState(typeof navigator==="undefined" ? true : navigator.onLine);
   const [session,setSession] = useState<Session|null>(null);
   const [authReady,setAuthReady] = useState(backendMode!=="connected");
   const [authMode,setAuthMode] = useState<"signin"|"signup">("signin");
@@ -86,6 +87,13 @@ export default function App() {
   const [notice,setNotice] = useState("");
   const [active,setActive] = useState("Checkout");
   const categories = ["All items","Apparel","Footwear","Accessories","Electronics","Home"];
+
+  useEffect(()=>{
+    const online=()=>setIsOnline(true);
+    const offline=()=>setIsOnline(false);
+    window.addEventListener("online",online);window.addEventListener("offline",offline);
+    return ()=>{window.removeEventListener("online",online);window.removeEventListener("offline",offline);};
+  },[]);
 
   useEffect(()=>{
     if(!supabase){setAuthReady(true);return;}
@@ -205,6 +213,7 @@ export default function App() {
     if(backendMode!=="connected"||!supabase||!organization||!locationId||!registerId||!shiftId){
       setNotice("Demo mode — this basket was not recorded as a sale. No payment was collected.");return;
     }
+    if(!isOnline){setNotice("Offline mode — the basket is not submitted. Reconnect before recording a sale.");return;}
     setNotice("");setAuthError("");
     const {data,error}=await supabase.rpc("pos_commit_sale",{
       p_organization_id:organization.id,p_location_id:locationId,p_register_id:registerId,
@@ -233,6 +242,7 @@ export default function App() {
     </aside>
     <main className="main">
       <header className="topbar"><div><div className="eyebrow">{new Intl.DateTimeFormat("en-JM",{weekday:"long",day:"2-digit",month:"long",year:"numeric"}).format(new Date()).toUpperCase()}</div><h1>{active}</h1></div><div className="top-actions"><span className={backendMode==="connected"?"connection":"demo-pill"}><span className="dot"/> {backendMode==="connected"?"Live POS · "+(organization?.name ?? "connected"):"Demo workspace"}</span><button className="icon-button" aria-label="Notifications">♧<i/></button><div className="top-avatar">{session?.user.email?.slice(0,2).toUpperCase() ?? "JD"}</div></div></header>
+      {!isOnline&&<div className="offline-banner">Offline — cached app shell only. Sales and inventory changes require a live connection.</div>}
       {notice&&<div className="notice" role="status"><span>{notice}</span><button onClick={()=>setNotice("")}>×</button></div>}
       {active==="Products"||active==="Inventory"?<section className="data-page">
         <div className="catalog-heading"><div><h2>{active==="Products"?"Product catalogue":"Stock on hand"}</h2><p>{active==="Products"?"Manage items, SKUs, barcodes and selling prices.":"Review stock and record controlled adjustments."}</p></div>{active==="Products"&&<button className="outline-button" onClick={()=>setShowProductForm(true)}>＋ Add product</button>}</div>
@@ -258,7 +268,7 @@ export default function App() {
           <div className="cart-lines">{cart.length===0?<div className="cart-empty"><div className="basket-icon">⌑</div><b>Your basket is empty</b><p>Choose products from the catalogue to get started.</p></div>:cart.map(line=><div className="cart-line" key={line.product.id}><span className="line-art" style={{background:line.product.color}}>{line.product.mark}</span><span className="line-info"><b>{line.product.name}</b><small>{money(line.product.price,line.product.currency ?? currency)} each</small><span className="qty"><button onClick={()=>adjust(line.product.id,-1)} aria-label={`Decrease ${line.product.name}`}>−</button><b>{line.quantity}</b><button onClick={()=>adjust(line.product.id,1)} aria-label={`Increase ${line.product.name}`}>＋</button></span></span><strong>{money(line.product.price*line.quantity,line.product.currency ?? currency)}</strong></div>)}</div>
           <button className="customer-button" onClick={()=>setNotice("Customer selection will be enabled after backend authentication.")}><span>♙</span> Add customer <b>＋</b></button>
           <div className="totals"><div><span>Subtotal · {count} items</span><b>{money(subtotal,currency)}</b></div><div><span>Tax</span><button onClick={()=>setNotice("Tax rules must be configured for your business jurisdiction.")}>Configure tax</button></div><div className="grand"><span>Total due</span><strong>{money(subtotal,currency)}</strong></div></div>
-          <button className="charge-button" onClick={completePreview} disabled={!cart.length||(backendMode==="connected"&&!shiftId)}>{backendMode==="connected"?"Record cash payment":"Continue to payment"} <span>→</span></button>
+          <button className="charge-button" onClick={completePreview} disabled={!cart.length||(backendMode==="connected"&&(!shiftId||!isOnline))}>{backendMode==="connected"?"Record cash payment":"Continue to payment"} <span>→</span></button>
           <div className="secure-note"><span>◈</span> {backendMode==="connected"?"Cash sale is recorded securely · Card provider setup required":"Demo only · No payment is collected"}</div>
         </aside>
       </div>}

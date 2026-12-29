@@ -137,6 +137,7 @@ begin
   if v_qty <> 4 then raise exception 'Failed payment incorrectly deducted on-hand stock'; end if;
 end $$;
 
+set role authenticated;
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
 do $$
 declare v_result jsonb; v_product uuid; v_qty numeric;

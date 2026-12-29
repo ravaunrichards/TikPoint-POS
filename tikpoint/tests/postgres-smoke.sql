@@ -396,7 +396,7 @@ begin
     raise exception 'Invoice did not preserve product tax override';
   end if;
 
-  v_result:=public.pos_create_product_with_tax('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-cccccccccccc',
+  v_result:=public.pos_create_product_with_tax('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
     'SKU-TAX-EXEMPT',null,'Tax exempt item','Accessories',1000,'JMD',3,true,null);
   v_product:=(v_result->>'product_id')::uuid;
   v_sale:=public.pos_commit_sale_with_tax('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','cccccccc-cccc-4ccc-8ccc-cccccccccccc',

@@ -1,0 +1,43 @@
+This email was sent automatically from AccuPoint POS v9.0
+ 
+EVALUATING - NEW WHOLESALE
+FIRST RUN: Tuesday Sep 07, 2021 6:30 PM
+RUN COUNT : 97
+DAYS REMAINING: 20
+ 
+----------------------------------------------------------------------
+OWNER   : New Name
+COMPANY : NEW WHOLESALE
+ADDRESS : New Company Address
+ADDRESS : New Company City
+ADDRESS : New Company Parish
+BRANCH  : New Branch
+TEL     : 555-5555
+EMAIL   : you@yourcompany.com
+
+
+----------------------------------------------------------------------
+USER : Admin
+GROUP : ADMINISTRATOR
+STATION NAME : MIKO-PC
+DATE : Feb Sun 20, 2022
+TIME : 01:14 PM
+
+
+----------------------------------------------------------------------
+APPLICATION VERSION : 9.2.425.4935
+WINDOWS VERSION : 6.2
+STATION SERIAL # : 7B3D-3C2C-B31B-1EA2
+STATION IP : 192.168.7.64
+INTERNET IP : 104.244.229.25
+FIRST RUN: Tue Sep 07, 2021 6:30 PM
+RUN COUNT : 97
+
+
+======================================================================
+This email was sent from AccuPoint POS v9.2.425.4935.
+Fast, Efficient, Affordable, Jamaican Point-Of-Sale Solution
+Mobile: 876-455-2985, 876-790-4994, Office: 876-616-8879, Support: 876-813-4960
+Email: kimowaugh@gmail.com, lintechsys@gmail.com, Web: www.lintechsystems.net
+AccuPoint POS v9.0 Copyright © Kimo Waugh. All Rights Reserved.
+

@@ -386,3 +386,25 @@ begin
   end if;
 end $tax_test$;
 reset role;
+
+
+-- Existing-user team membership management respects the actor's role hierarchy.
+update auth.users set email='pos-team-member@example.test'
+where id='33333333-3333-4333-8333-333333333333';
+set role authenticated;
+select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
+do $team_test$
+declare v_result jsonb; v_count integer;
+begin
+  v_result:=public.pos_add_existing_team_member('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','pos-team-member@example.test','inventory');
+  if v_result->>'role'<>'inventory' then raise exception 'Existing user was not added with inventory role: %',v_result; end if;
+  select count(*) into v_count from public.pos_list_team_members('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
+  if v_count<>3 then raise exception 'Team directory returned incorrect member count: %',v_count; end if;
+  v_result:=public.pos_update_team_member_role('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','33333333-3333-4333-8333-333333333333','cashier');
+  if v_result->>'new_role'<>'cashier' then raise exception 'Team role update failed: %',v_result; end if;
+  v_result:=public.pos_remove_team_member('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','33333333-3333-4333-8333-333333333333');
+  if v_result->>'removed'<>'true' then raise exception 'Team member removal failed: %',v_result; end if;
+  select count(*) into v_count from public.pos_list_team_members('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
+  if v_count<>2 then raise exception 'Removed team member still appears in directory'; end if;
+end $team_test$;
+reset role;

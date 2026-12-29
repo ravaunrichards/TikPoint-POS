@@ -106,3 +106,13 @@ test("paid orders expose the trusted invoice issuance action", async () => {
   assert.match(app, /pos_issue_invoice/i);
   assert.match(app, /Issue invoice/i);
 });
+
+
+test("workspace supports selecting active locations and registers", async () => {
+  const app = await read("../src/App.tsx");
+  assert.match(app, /aria-label="Active location"/);
+  assert.match(app, /aria-label="Active register"/);
+  assert.match(app, /preferredLocationId/);
+  assert.match(app, /preferredRegisterId/);
+  assert.match(app, /setLocationId\(e\.target\.value\)/);
+});

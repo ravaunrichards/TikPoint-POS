@@ -67,6 +67,7 @@ jobs:
           psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/005_pos_purchasing_returns.sql
           psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/006_pos_cash_refund_drawer_reconciliation.sql
           psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/007_pos_invoices.sql
+          psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/008_pos_policy_performance.sql
           psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "grant all privileges on all tables in schema public to service_role; grant all privileges on all sequences in schema public to service_role;"
       - name: Verify RLS, atomic checkout, idempotency and tender states
         env:

@@ -113,7 +113,7 @@ export default function App() {
       if(!alive)return;
       if(!data){setOrganization(null);setLiveProducts([]);setLocationId("");setRegisterId("");return;}
       setOrganization(data.organization);setLocationId(data.locationId);setRegisterId(data.registerId);
-      setLocationName(data.locationName);setRegisterName(data.registerName);setShiftId(data.shiftId);setOpeningFloat(String(data.openingFloatMinor));setLiveProducts(data.products);
+      setLocationName(data.locationName);setRegisterName(data.registerName);setShiftId(data.shiftId);setOpeningFloat(String(fromMinor(data.openingFloatMinor,data.organization.currency)));setLiveProducts(data.products);
     }).catch(error=>{if(alive)setWorkspaceError(error?.message ?? "Could not load POS workspace.");})
       .finally(()=>{if(alive)setWorkspaceLoading(false);});
     return ()=>{alive=false;};
@@ -162,6 +162,28 @@ export default function App() {
     if(error){setNotice(error.message);return;}
     setAdjustProductId("");setAdjustForm({delta:"",reason:""});setNotice("Inventory adjustment recorded in the stock ledger.");setWorkspaceReload(value=>value+1);
   };
+  const openShift = async () => {
+    if(!supabase||!organization||!locationId||!registerId)return;
+    setOperationBusy(true);
+    const {error}=await supabase.rpc("pos_open_register_shift",{
+      p_organization_id:organization.id,p_location_id:locationId,p_register_id:registerId,
+      p_opening_float_minor:Math.round(Number(openingFloat)*Math.pow(10,currencyDigits(currency)))
+    });
+    setOperationBusy(false);
+    if(error){setNotice(error.message);return;}
+    setNotice("Register shift opened. You can now record sales.");setWorkspaceReload(value=>value+1);
+  };
+  const closeShift = async () => {
+    if(!supabase||!shiftId)return;
+    setOperationBusy(true);
+    const {data,error}=await supabase.rpc("pos_close_register_shift",{
+      p_shift_id:shiftId,p_counted_cash_minor:Math.round(Number(countedCash)*Math.pow(10,currencyDigits(currency)))
+    });
+    setOperationBusy(false);
+    if(error){setNotice(error.message);return;}
+    const diff=fromMinor(Number(data?.difference_minor ?? 0),currency);
+    setShowCloseShift(false);setCountedCash("");setNotice("Register closed. Cash variance: "+money(diff,currency));setWorkspaceReload(value=>value+1);
+  };
 
   const catalogProducts = backendMode==="connected" ? (liveProducts ?? []) : products;
   const currency = organization?.currency ?? "JMD";
@@ -180,7 +202,7 @@ export default function App() {
     setCart(current=>current.map(x=>x.product.id===id?{...x,quantity:x.quantity+delta}:x).filter(x=>x.quantity>0));
   };
   const completePreview = async () => {
-    if(backendMode!=="connected"||!supabase||!organization||!locationId||!registerId){
+    if(backendMode!=="connected"||!supabase||!organization||!locationId||!registerId||!shiftId){
       setNotice("Demo mode — this basket was not recorded as a sale. No payment was collected.");return;
     }
     setNotice("");setAuthError("");

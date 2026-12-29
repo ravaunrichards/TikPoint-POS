@@ -146,3 +146,14 @@ test("POS management policies avoid overlapping permissive SELECT rules", async 
   assert.doesNotMatch(sql, /for select/i);
   assert.match(sql, /with check\s*\(public\.pos_has_role/i);
 });
+
+
+test("customer records are readable by members but writable only by operational roles", async () => {
+  const sql = await read("../supabase/migrations/009_pos_customer_access_hardening.sql");
+  assert.match(sql, /drop policy if exists pos_customers_access/i);
+  assert.match(sql, /create policy pos_customers_read[\s\S]*for select[\s\S]*pos_is_member/i);
+  assert.match(sql, /create policy pos_customers_insert[\s\S]*for insert[\s\S]*owner','admin','manager','cashier/i);
+  assert.match(sql, /create policy pos_customers_update[\s\S]*for update[\s\S]*using[\s\S]*with check[\s\S]*owner','admin','manager','cashier/i);
+  assert.match(sql, /create policy pos_customers_delete[\s\S]*for delete[\s\S]*owner','admin','manager/i);
+  assert.doesNotMatch(sql, /for all/i);
+});

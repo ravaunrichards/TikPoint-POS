@@ -25,3 +25,21 @@ end
 $function$;
 revoke all on function public.pos_create_product_with_tax(uuid,uuid,text,text,text,text,bigint,text,numeric,boolean,integer) from public,anon;
 grant execute on function public.pos_create_product_with_tax(uuid,uuid,text,text,text,text,bigint,text,numeric,boolean,integer) to authenticated;
+
+
+create or replace function public.pos_guard_product_tax_settings()
+returns trigger language plpgsql security definer set search_path=pg_catalog,public
+as $function$
+begin
+  if (new.tax_exempt is distinct from old.tax_exempt
+      or new.tax_rate_bps_override is distinct from old.tax_rate_bps_override)
+    and not public.pos_has_role(old.organization_id,array['owner','admin','manager']) then
+    raise exception 'Not authorized to change product tax settings';
+  end if;
+  return new;
+end
+$function$;
+drop trigger if exists pos_guard_product_tax_settings on public.pos_products;
+create trigger pos_guard_product_tax_settings before update on public.pos_products
+  for each row execute function public.pos_guard_product_tax_settings();
+revoke all on function public.pos_guard_product_tax_settings() from public,anon,authenticated;

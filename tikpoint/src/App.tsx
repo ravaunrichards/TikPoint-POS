@@ -108,6 +108,7 @@ export default function App() {
 
   const [query,setQuery] = useState("");
   const [cart,setCart] = useState<CartLine[]>([]);
+  const [selectedCustomerId,setSelectedCustomerId] = useState("");
   const [notice,setNotice] = useState("");
   const [active,setActive] = useState("Checkout");
   const categories = ["All items","Apparel","Footwear","Accessories","Electronics","Home"];
@@ -161,7 +162,7 @@ export default function App() {
           if(r.error) throw r.error;
           if(alive) setSales((r.data ?? []) as SaleRow[]);
         }
-        if(active==="Customers"){
+        if(active==="Customers" || active==="Checkout"){
           const r=await supabase.from("pos_customers").select("id,display_name,email,phone").eq("organization_id",organization.id).order("display_name").limit(200);
           if(r.error) throw r.error;
           if(alive) setCustomers((r.data ?? []) as CustomerRow[]);
@@ -346,7 +347,7 @@ export default function App() {
     const {data,error}=await supabase.rpc("pos_commit_sale",{
       p_organization_id:organization.id,p_location_id:locationId,p_register_id:registerId,
       p_items:cart.map(line=>({product_id:line.product.id,quantity:line.quantity})),
-      p_payment_method:"cash",p_idempotency_key:crypto.randomUUID()
+      p_payment_method:"cash",p_idempotency_key:crypto.randomUUID(),p_customer_id:selectedCustomerId||null
     });
     if(error){setNotice(error.message);return;}
     setCart([]);
@@ -400,7 +401,7 @@ export default function App() {
           <div className="sale-id"><span>SALE DRAFT</span><b>#DRAFT</b></div>
           {backendMode==="connected"&&!shiftId&&<div className="shift-gate"><b>Register is closed</b><p>Open a cash drawer shift before recording sales.</p><label>Opening float ({currency})<input type="number" min="0" step="0.01" value={openingFloat} onChange={e=>setOpeningFloat(e.target.value)} /></label><button className="primary-button" disabled={operationBusy||Number(openingFloat)<0} onClick={openShift}>{operationBusy?"Opening…":"Open register"}</button></div>}
           <div className="cart-lines">{cart.length===0?<div className="cart-empty"><div className="basket-icon">⌑</div><b>Your basket is empty</b><p>Choose products from the catalogue to get started.</p></div>:cart.map(line=><div className="cart-line" key={line.product.id}><span className="line-art" style={{background:line.product.color}}>{line.product.mark}</span><span className="line-info"><b>{line.product.name}</b><small>{money(line.product.price,line.product.currency ?? currency)} each</small><span className="qty"><button onClick={()=>adjust(line.product.id,-1)} aria-label={`Decrease ${line.product.name}`}>−</button><b>{line.quantity}</b><button onClick={()=>adjust(line.product.id,1)} aria-label={`Increase ${line.product.name}`}>＋</button></span></span><strong>{money(line.product.price*line.quantity,line.product.currency ?? currency)}</strong></div>)}</div>
-          <button className="customer-button" onClick={()=>setNotice("Customer selection will be enabled after backend authentication.")}><span>♙</span> Add customer <b>＋</b></button>
+          <div className="customer-picker"><span>♙</span><select value={selectedCustomerId} onChange={e=>setSelectedCustomerId(e.target.value)}><option value="">Walk-in customer</option>{customers.map(c=><option key={c.id} value={c.id}>{c.display_name}</option>)}</select><button onClick={()=>{setActive("Customers");setShowCustomerForm(true);}}>＋</button></div>
           <div className="totals"><div><span>Subtotal · {count} items</span><b>{money(subtotal,currency)}</b></div><div><span>Tax</span><button onClick={()=>setNotice("Tax rules must be configured for your business jurisdiction.")}>Configure tax</button></div><div className="grand"><span>Total due</span><strong>{money(subtotal,currency)}</strong></div></div>
           <button className="charge-button" onClick={completePreview} disabled={!cart.length||(backendMode==="connected"&&(!shiftId||!isOnline))}>{backendMode==="connected"?"Record cash payment":"Continue to payment"} <span>→</span></button>
           <div className="secure-note"><span>◈</span> {backendMode==="connected"?"Cash sale is recorded securely · Card provider setup required":"Demo only · No payment is collected"}</div>

@@ -34,3 +34,12 @@ test("trusted checkout enforces tenant roles, idempotency, stock locks and pendi
   assert.match(sql, /revoke all on function public\.pos_commit_sale/i);
   assert.match(sql, /grant execute on function public\.pos_commit_sale[^;]*authenticated/i);
 });
+
+test("pending electronic payments reserve stock until backend-only finalization", async () => {
+  const sql = await read("../supabase/migrations/002_pos_atomic_checkout.sql");
+  assert.match(sql, /quantity_reserved/i);
+  assert.match(sql, /'reservation_release'/i);
+  assert.match(sql, /pos_finalize_tender/i);
+  assert.match(sql, /revoke all on function public\.pos_finalize_tender[^;]*authenticated/i);
+  assert.match(sql, /grant execute on function public\.pos_finalize_tender[^;]*service_role/i);
+});

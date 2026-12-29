@@ -91,7 +91,7 @@ begin
   update public.pos_sales set tax_minor=v_tax_total,total_minor=v_total,tax_rate_bps=v_rate,tax_mode=v_mode,tax_label=v_label
     where id=v_sale_id;
   update public.pos_tenders set amount_minor=v_total where sale_id=v_sale_id and status in ('captured','pending');
-  return v_result||jsonb_build_object('tax_minor',v_tax_total,'total_minor',v_total,'tax_rate_bps',v_rate,'tax_mode',v_mode,'tax_label',v_label);
+  return v_result||jsonb_build_object('subtotal_minor',v_sale.subtotal_minor,'tax_minor',v_tax_total,'total_minor',v_total,'tax_rate_bps',v_rate,'tax_mode',v_mode,'tax_label',v_label);
 end
 $function$;
 revoke all on function public.pos_commit_sale_with_tax(uuid,uuid,uuid,jsonb,text,uuid,uuid) from public,anon;

@@ -19,7 +19,7 @@ With Supabase configured, the application supports email/password authentication
 
 ## Architecture
 
-- React + TypeScript + Vite frontend.
+- React + TypeScript + Vite installable web app with a cached offline shell.\n- Offline state is detected and live sales/inventory mutations are blocked while disconnected; a durable offline sale queue and conflict reconciliation are not yet enabled.
 - Supabase Auth and optional public-key client.
 - Tenant-scoped organizations, memberships, locations, registers, products, inventory, customers, sales, tenders, stock movements and audit events.
 - Atomic checkout with database-derived prices, stock row locks, idempotency keys and audit records.

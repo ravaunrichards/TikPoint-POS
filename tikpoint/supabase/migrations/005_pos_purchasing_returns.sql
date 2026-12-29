@@ -35,7 +35,8 @@ declare
 begin
   if v_user is null then raise exception 'Authentication required'; end if;
   if not public.pos_has_role(p_organization_id,array['owner','admin','manager','inventory']) then raise exception 'Not authorized to create purchase orders'; end if;
-  if p_items is null or jsonb_typeof(p_items) is distinct from 'array' or jsonb_array_length(p_items) not between 1 and 100 then raise exception 'Purchase order must contain 1 to 100 lines'; end if;
+  if p_items is null or jsonb_typeof(p_items) is distinct from 'array' then raise exception 'Purchase order lines must be a JSON array'; end if;
+  if jsonb_array_length(p_items) not between 1 and 100 then raise exception 'Purchase order must contain 1 to 100 lines'; end if;
   if exists(select 1 from jsonb_array_elements(p_items) as lines(value) group by value->>'product_id' having count(*)>1) then raise exception 'Duplicate purchase order product lines are not allowed'; end if;
   select base_currency into v_currency from public.pos_organizations where id=p_organization_id;
   if v_currency is null or p_currency is distinct from v_currency then raise exception 'Purchase order currency must match organization currency'; end if;
@@ -76,7 +77,8 @@ declare
 begin
   if v_user is null then raise exception 'Authentication required'; end if;
   if not public.pos_has_role(p_organization_id,array['owner','admin','manager','inventory']) then raise exception 'Not authorized to receive purchase orders'; end if;
-  if p_receipts is null or jsonb_typeof(p_receipts) is distinct from 'array' or jsonb_array_length(p_receipts) not between 1 and 100 then raise exception 'Receipt must contain 1 to 100 lines'; end if;
+  if p_receipts is null or jsonb_typeof(p_receipts) is distinct from 'array' then raise exception 'Receipt lines must be a JSON array'; end if;
+  if jsonb_array_length(p_receipts) not between 1 and 100 then raise exception 'Receipt must contain 1 to 100 lines'; end if;
   if exists(select 1 from jsonb_array_elements(p_receipts) as lines(value) group by value->>'purchase_order_item_id' having count(*)>1) then raise exception 'Duplicate receipt lines are not allowed'; end if;
   select * into v_po from public.pos_purchase_orders where id=p_purchase_order_id and organization_id=p_organization_id for update;
   if not found or v_po.status not in ('submitted','partially_received') then raise exception 'Purchase order is not open for receiving'; end if;
@@ -89,9 +91,9 @@ begin
     if not found then raise exception 'Purchase order line not found'; end if;
     if v_line.quantity_received+v_qty>v_line.quantity_ordered then raise exception 'Received quantity exceeds outstanding order quantity'; end if;
     update public.pos_purchase_order_items set quantity_received=quantity_received+v_qty where id=v_line.id;
-    insert into public.pos_inventory(organization_id,location_id,product_id,quantity_on_hand)
+    insert into public.pos_inventory as inv(organization_id,location_id,product_id,quantity_on_hand)
       values(p_organization_id,v_po.location_id,v_line.product_id,v_qty)
-      on conflict(location_id,product_id) do update set quantity_on_hand=public.pos_inventory.quantity_on_hand+excluded.quantity_on_hand,updated_at=now();
+      on conflict(location_id,product_id) do update set quantity_on_hand=inv.quantity_on_hand+excluded.quantity_on_hand,updated_at=now();
     insert into public.pos_stock_movements(organization_id,location_id,product_id,movement_type,quantity_delta,reference_id,note,created_by)
       values(p_organization_id,v_po.location_id,v_line.product_id,'purchase',v_qty,p_purchase_order_id,'Purchase order receiving',v_user);
     v_received:=v_received+1;
@@ -120,7 +122,8 @@ begin
   if not public.pos_has_role(p_organization_id,array['owner','admin','manager','cashier']) then raise exception 'Not authorized to process returns'; end if;
   if length(trim(coalesce(p_reason,''))) not between 3 and 240 then raise exception 'Return reason is required'; end if;
   if p_method is null or p_method not in ('cash','card','wallet','other') then raise exception 'Invalid refund method'; end if;
-  if p_items is null or jsonb_typeof(p_items) is distinct from 'array' or jsonb_array_length(p_items) not between 1 and 100 then raise exception 'Return must contain 1 to 100 lines'; end if;
+  if p_items is null or jsonb_typeof(p_items) is distinct from 'array' then raise exception 'Return lines must be a JSON array'; end if;
+  if jsonb_array_length(p_items) not between 1 and 100 then raise exception 'Return must contain 1 to 100 lines'; end if;
   if exists(select 1 from jsonb_array_elements(p_items) as lines(value) group by value->>'sale_item_id' having count(*)>1) then raise exception 'Duplicate return lines are not allowed'; end if;
   select * into v_sale from public.pos_sales where id=p_sale_id and organization_id=p_organization_id for update;
   if not found or v_sale.status not in ('paid','refunded') then raise exception 'Only paid sales can be returned'; end if;
@@ -186,7 +189,6 @@ begin
   end if;
   select * into v_refund from public.pos_refunds where id=p_refund_id for update;
   if not found or v_refund.status<>'pending' then raise exception 'Pending refund not found'; end if;
-  select * into v_return from public.pos_returns where id=v_refund.return_id;
   select sale_id into v_sale_id from public.pos_returns where id=v_refund.return_id;
   update public.pos_refunds set status=case when p_success then 'processed' else 'failed' end,
     provider_reference=p_provider_reference,provider_event_id=p_provider_event_id where id=p_refund_id;

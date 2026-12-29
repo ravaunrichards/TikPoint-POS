@@ -222,6 +222,22 @@ export default function App() {
     if(error){setNotice(error.message);return;}
     setAdjustProductId("");setAdjustForm({delta:"",reason:""});setNotice("Inventory adjustment recorded in the stock ledger.");setWorkspaceReload(value=>value+1);
   };
+  const createCustomer = async () => {
+    if(!supabase || !organization) return;
+    setOperationBusy(true);
+    const {error}=await supabase.from("pos_customers").insert({organization_id:organization.id,display_name:customerForm.name,email:customerForm.email||null,phone:customerForm.phone||null});
+    setOperationBusy(false);
+    if(error){setNotice(error.message);return;}
+    setShowCustomerForm(false);setCustomerForm({name:"",email:"",phone:""});setNotice("Customer saved.");setWorkspaceReload(value=>value+1);
+  };
+  const createSupplier = async () => {
+    if(!supabase || !organization) return;
+    setOperationBusy(true);
+    const {error}=await supabase.rpc("pos_create_supplier",{p_organization_id:organization.id,p_name:supplierForm.name,p_contact_name:supplierForm.contact||null,p_email:supplierForm.email||null,p_phone:supplierForm.phone||null,p_tax_reference:supplierForm.tax||null});
+    setOperationBusy(false);
+    if(error){setNotice(error.message);return;}
+    setShowSupplierForm(false);setSupplierForm({name:"",contact:"",email:"",phone:"",tax:""});setNotice("Supplier saved.");setWorkspaceReload(value=>value+1);
+  };
   const openShift = async () => {
     if(!supabase||!organization||!locationId||!registerId)return;
     setOperationBusy(true);

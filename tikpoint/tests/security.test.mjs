@@ -157,3 +157,18 @@ test("customer records are readable by members but writable only by operational 
   assert.match(sql, /create policy pos_customers_delete[\s\S]*for delete[\s\S]*owner','admin','manager/i);
   assert.doesNotMatch(sql, /for all/i);
 });
+
+test("configurable tax engine snapshots sale and invoice tax and refunds tax proportionally", async () => {
+  const sql = await read("../supabase/migrations/010_pos_configurable_tax_engine.sql");
+  assert.match(sql, /pos_tax_settings/i);
+  assert.match(sql, /rate_bps integer not null default 0/i);
+  assert.match(sql, /enabled boolean not null default false/i);
+  assert.match(sql, /pos_update_tax_settings/i);
+  assert.match(sql, /pos_commit_sale_with_tax/i);
+  assert.match(sql, /pos_process_return_with_tax/i);
+  assert.match(sql, /tax_refund_minor/i);
+  assert.match(sql, /tax_rate_bps_snapshot/i);
+  assert.match(sql, /pos_snapshot_invoice_item_tax/i);
+  assert.match(sql, /revoke all on function public\\.pos_commit_sale_with_tax[^;]*public,anon/i);
+  assert.match(sql, /grant execute on function public\\.pos_commit_sale_with_tax[^;]*authenticated/i);
+});

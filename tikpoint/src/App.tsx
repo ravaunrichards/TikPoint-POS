@@ -166,7 +166,7 @@ export default function App() {
           if(r.error) throw r.error;
           if(alive) setCustomers((r.data ?? []) as CustomerRow[]);
         }
-        if(active==="Suppliers"){
+        if(active==="Suppliers" || active==="Purchasing"){
           const r=await supabase.from("pos_suppliers").select("id,name,contact_name,email,phone").eq("organization_id",organization.id).order("name").limit(200);
           if(r.error) throw r.error;
           if(alive) setSuppliers((r.data ?? []) as SupplierRow[]);

@@ -1,4 +1,17 @@
--- Trusted, atomic sale commit. Card/wallet tenders remain pending until a verified provider webhook confirms capture.
+-- Inventory reservations keep pending electronic tenders from being treated as completed sales.
+alter table public.pos_inventory
+  add column if not exists quantity_reserved numeric(14,3) not null default 0
+  check (quantity_reserved >= 0 and quantity_reserved <= quantity_on_hand);
+alter table public.pos_stock_movements
+  drop constraint if exists pos_stock_movements_movement_type_check;
+alter table public.pos_stock_movements
+  add constraint pos_stock_movements_movement_type_check
+  check (movement_type in ('opening','purchase','sale','return','adjustment','transfer_in','transfer_out','reservation','reservation_release'));
+alter table public.pos_tenders add column if not exists provider_event_id text;
+create unique index if not exists pos_tenders_provider_event_unique
+  on public.pos_tenders(provider_event_id) where provider_event_id is not null;
+
+-- Trusted, atomic sale commit. Card/wallet tenders reserve stock and remain pending until a verified provider webhook confirms capture.
 create or replace function public.pos_commit_sale(
   p_organization_id uuid,
   p_location_id uuid,
@@ -88,7 +101,7 @@ begin
     if not found then raise exception 'Active product not found'; end if;
     if v_product.currency <> v_currency then raise exception 'Product currency does not match organization currency'; end if;
     if v_product.track_inventory then
-      select i.id,i.quantity_on_hand into v_inventory_id,v_on_hand
+      select i.id,(i.quantity_on_hand-i.quantity_reserved) into v_inventory_id,v_on_hand
         from public.pos_inventory i
         where i.organization_id=p_organization_id and i.location_id=p_location_id and i.product_id=v_product.id
         for update;
@@ -119,11 +132,19 @@ begin
     insert into public.pos_sale_items(organization_id,sale_id,product_id,sku_snapshot,name_snapshot,quantity,unit_price_minor,line_total_minor)
       values(p_organization_id,v_sale_id,v_product.id,v_product.sku,v_product.name,v_qty,v_product.unit_price_minor,v_line_total);
     if v_product.track_inventory then
-      update public.pos_inventory set quantity_on_hand=quantity_on_hand-v_qty,updated_at=now()
-        where organization_id=p_organization_id and location_id=p_location_id and product_id=v_product.id
-        returning id into v_inventory_id;
-      insert into public.pos_stock_movements(organization_id,location_id,product_id,movement_type,quantity_delta,reference_id,note,created_by)
-        values(p_organization_id,p_location_id,v_product.id,'sale',-v_qty,v_sale_id,'POS sale commit',v_user);
+      if p_payment_method='cash' then
+        update public.pos_inventory set quantity_on_hand=quantity_on_hand-v_qty,updated_at=now()
+          where organization_id=p_organization_id and location_id=p_location_id and product_id=v_product.id
+          returning id into v_inventory_id;
+        insert into public.pos_stock_movements(organization_id,location_id,product_id,movement_type,quantity_delta,reference_id,note,created_by)
+          values(p_organization_id,p_location_id,v_product.id,'sale',-v_qty,v_sale_id,'Cash sale committed',v_user);
+      else
+        update public.pos_inventory set quantity_reserved=quantity_reserved+v_qty,updated_at=now()
+          where organization_id=p_organization_id and location_id=p_location_id and product_id=v_product.id
+          returning id into v_inventory_id;
+        insert into public.pos_stock_movements(organization_id,location_id,product_id,movement_type,quantity_delta,reference_id,note,created_by)
+          values(p_organization_id,p_location_id,v_product.id,'reservation',v_qty,v_sale_id,'Pending electronic payment reservation',v_user);
+      end if;
     end if;
   end loop;
 
@@ -138,3 +159,83 @@ $$;
 
 revoke all on function public.pos_commit_sale(uuid,uuid,uuid,jsonb,text,uuid,uuid) from public, anon;
 grant execute on function public.pos_commit_sale(uuid,uuid,uuid,jsonb,text,uuid,uuid) to authenticated;
+
+
+-- Backend-only finalization. Call only after an edge function verifies the payment provider's webhook signature.
+create or replace function public.pos_finalize_tender(
+  p_sale_id uuid,
+  p_provider_event_id text,
+  p_provider_reference text,
+  p_success boolean
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+declare
+  v_sale public.pos_sales%rowtype;
+  v_tender public.pos_tenders%rowtype;
+  v_item record;
+  v_existing public.pos_tenders%rowtype;
+begin
+  if p_sale_id is null or coalesce(trim(p_provider_event_id),'')='' or p_success is null then
+    raise exception 'Sale, provider event and outcome are required';
+  end if;
+  perform pg_advisory_xact_lock(hashtextextended(p_provider_event_id,0));
+  select * into v_existing from public.pos_tenders where provider_event_id=p_provider_event_id;
+  if found then
+    if v_existing.sale_id <> p_sale_id then raise exception 'Provider event already belongs to another sale'; end if;
+    return jsonb_build_object('sale_id',v_existing.sale_id,'payment_status',v_existing.status,'replayed',true);
+  end if;
+  select * into v_sale from public.pos_sales where id=p_sale_id for update;
+  if not found then raise exception 'Sale not found'; end if;
+  select * into v_tender from public.pos_tenders where sale_id=p_sale_id order by created_at desc limit 1 for update;
+  if not found then raise exception 'Tender not found'; end if;
+  if v_sale.status <> 'pending_payment' or v_tender.status <> 'pending' then
+    raise exception 'Sale is not awaiting payment confirmation';
+  end if;
+
+  for v_item in
+    select si.product_id,si.quantity,p.track_inventory
+      from public.pos_sale_items si
+      join public.pos_products p on p.id=si.product_id and p.organization_id=si.organization_id
+      where si.organization_id=v_sale.organization_id and si.sale_id=p_sale_id
+  loop
+    if v_item.track_inventory then
+      if p_success then
+        update public.pos_inventory
+          set quantity_on_hand=quantity_on_hand-v_item.quantity,
+              quantity_reserved=quantity_reserved-v_item.quantity,
+              updated_at=now()
+          where organization_id=v_sale.organization_id and location_id=v_sale.location_id and product_id=v_item.product_id
+            and quantity_reserved >= v_item.quantity and quantity_on_hand >= v_item.quantity;
+        if not found then raise exception 'Reserved inventory could not be finalized'; end if;
+        insert into public.pos_stock_movements(organization_id,location_id,product_id,movement_type,quantity_delta,reference_id,note,created_by)
+          values(v_sale.organization_id,v_sale.location_id,v_item.product_id,'sale',-v_item.quantity,p_sale_id,'Electronic payment captured',v_sale.cashier_user_id);
+      else
+        update public.pos_inventory
+          set quantity_reserved=quantity_reserved-v_item.quantity,updated_at=now()
+          where organization_id=v_sale.organization_id and location_id=v_sale.location_id and product_id=v_item.product_id
+            and quantity_reserved >= v_item.quantity;
+        if not found then raise exception 'Reserved inventory could not be released'; end if;
+        insert into public.pos_stock_movements(organization_id,location_id,product_id,movement_type,quantity_delta,reference_id,note,created_by)
+          values(v_sale.organization_id,v_sale.location_id,v_item.product_id,'reservation_release',-v_item.quantity,p_sale_id,'Electronic payment failed; reservation released',v_sale.cashier_user_id);
+      end if;
+    end if;
+  end loop;
+
+  update public.pos_tenders set status=case when p_success then 'captured' else 'failed' end,
+    provider_reference=p_provider_reference,provider_event_id=p_provider_event_id
+    where id=v_tender.id;
+  update public.pos_sales set status=case when p_success then 'paid' else 'voided' end where id=p_sale_id;
+  insert into public.pos_audit_events(organization_id,actor_user_id,event_type,entity_type,entity_id,metadata)
+    values(v_sale.organization_id,null,case when p_success then 'payment.captured' else 'payment.failed' end,'sale',p_sale_id,
+      jsonb_build_object('provider_event_id',p_provider_event_id,'provider_reference',p_provider_reference));
+  return jsonb_build_object('sale_id',p_sale_id,'status',case when p_success then 'paid' else 'voided' end,
+    'payment_status',case when p_success then 'captured' else 'failed' end,'replayed',false);
+end;
+$$;
+
+revoke all on function public.pos_finalize_tender(uuid,text,text,boolean) from public, anon, authenticated;
+grant execute on function public.pos_finalize_tender(uuid,text,text,boolean) to service_role;

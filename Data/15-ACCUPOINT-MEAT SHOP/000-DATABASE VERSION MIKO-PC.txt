@@ -1,0 +1,41 @@
+This email was sent automatically from AccuPoint POS v9.3
+ 
+SERVER STARTED
+ 
+----------------------------------------------------------------------
+OWNER   : Owner Name
+COMPANY : NEW COMPANY
+ADDRESS : New Company Address
+ADDRESS : New Company City
+ADDRESS : New Company Parish
+BRANCH  : New Branch
+TEL     : 876-555-5555
+EMAIL   : you@yourcompany.com
+
+
+----------------------------------------------------------------------
+USER : 
+GROUP : 
+STATION NAME : MIKO-PC
+DATE : Feb Sun 20, 2022
+TIME : 01:50 PM
+
+
+----------------------------------------------------------------------
+APPLICATION VERSION : 9.3.425.4940
+WINDOWS VERSION : 6.2
+STATION SERIAL # : 7B3D-3C2C-B31B-1EA2
+STATION IP : 192.168.7.64
+INTERNET IP : 104.244.229.25
+FIRST RUN: Tue Sep 07, 2021 6:30 PM
+RUN COUNT : 109
+
+
+======================================================================
+This email was sent from AccuPoint POS v9.3.425.4940.
+Fast, Efficient, Affordable, Jamaican Point-Of-Sale Solution
+Sales/Support: 876-455-2985, 876-883-9642, 876-487-5344, Office: 876-649-5918
+WhatsApp: 876-455-2985, 876-883-9642, Instagram: @accupointpos
+Email: accupointpos@gmail.com, Website: www.accupointpos.com
+AccuPoint POS v9.3 Copyright © Kimo Waugh. All Rights Reserved.
+

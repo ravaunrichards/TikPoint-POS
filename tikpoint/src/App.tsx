@@ -69,6 +69,11 @@ export default function App() {
   const [organizationName,setOrganizationName] = useState("");
   const [organizationCurrency,setOrganizationCurrency] = useState("JMD");
   const [workspaceError,setWorkspaceError] = useState("");
+  const [showProductForm,setShowProductForm] = useState(false);
+  const [productForm,setProductForm] = useState({sku:"",barcode:"",name:"",category:"Accessories",price:"",quantity:"0"});
+  const [adjustProductId,setAdjustProductId] = useState("");
+  const [adjustForm,setAdjustForm] = useState({delta:"",reason:""});
+  const [operationBusy,setOperationBusy] = useState(false);
 
   const [query,setQuery] = useState("");
   const [cart,setCart] = useState<CartLine[]>([]);
@@ -126,6 +131,30 @@ export default function App() {
     if(error)setWorkspaceError(error.message);
     else setWorkspaceReload(value=>value+1);
     setWorkspaceLoading(false);
+  };
+  const createProduct = async () => {
+    if(!supabase||!organization||!locationId){setNotice("Demo mode — product changes are not saved.");return;}
+    setOperationBusy(true);
+    const {error}=await supabase.rpc("pos_create_product",{
+      p_organization_id:organization.id,p_location_id:locationId,p_sku:productForm.sku,p_barcode:productForm.barcode||null,
+      p_name:productForm.name,p_category:productForm.category,p_unit_price_minor:Math.round(Number(productForm.price)*Math.pow(10,currencyDigits(currency))),
+      p_currency:currency,p_initial_quantity:Number(productForm.quantity)
+    });
+    setOperationBusy(false);
+    if(error){setNotice(error.message);return;}
+    setShowProductForm(false);setProductForm({sku:"",barcode:"",name:"",category:"Accessories",price:"",quantity:"0"});
+    setNotice("Product created and opening stock recorded.");setWorkspaceReload(value=>value+1);
+  };
+  const adjustInventory = async () => {
+    if(!supabase||!organization||!locationId){setNotice("Demo mode — inventory changes are not saved.");return;}
+    setOperationBusy(true);
+    const {error}=await supabase.rpc("pos_adjust_inventory",{
+      p_organization_id:organization.id,p_location_id:locationId,p_product_id:adjustProductId,
+      p_quantity_delta:Number(adjustForm.delta),p_note:adjustForm.reason
+    });
+    setOperationBusy(false);
+    if(error){setNotice(error.message);return;}
+    setAdjustProductId("");setAdjustForm({delta:"",reason:""});setNotice("Inventory adjustment recorded in the stock ledger.");setWorkspaceReload(value=>value+1);
   };
 
   const catalogProducts = backendMode==="connected" ? (liveProducts ?? []) : products;

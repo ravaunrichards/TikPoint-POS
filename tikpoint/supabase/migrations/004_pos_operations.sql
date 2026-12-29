@@ -209,3 +209,128 @@ begin
 end $$;
 revoke all on function public.pos_adjust_inventory(uuid,uuid,uuid,numeric,text) from public,anon;
 grant execute on function public.pos_adjust_inventory(uuid,uuid,uuid,numeric,text) to authenticated;
+
+
+-- Register shifts connect a cash drawer's opening float, paid cash sales and cash movements.
+alter table public.pos_sales add column if not exists shift_id uuid;
+do $$
+begin
+  if not exists(select 1 from pg_constraint where conname='pos_sales_shift_fk') then
+    alter table public.pos_sales add constraint pos_sales_shift_fk
+      foreign key (organization_id,shift_id) references public.pos_register_shifts(organization_id,id);
+  end if;
+end $$;
+
+create or replace function public.pos_assign_open_shift()
+returns trigger language plpgsql security definer
+set search_path = pg_catalog, public
+as $$
+declare v_shift uuid;
+begin
+  select id into v_shift from public.pos_register_shifts
+    where organization_id=new.organization_id and location_id=new.location_id
+      and register_id=new.register_id and status='open'
+    for update;
+  if not found then raise exception 'Open a register shift before recording a sale'; end if;
+  new.shift_id:=v_shift;
+  return new;
+end $$;
+drop trigger if exists pos_sales_require_open_shift on public.pos_sales;
+create trigger pos_sales_require_open_shift before insert on public.pos_sales
+for each row execute function public.pos_assign_open_shift();
+revoke all on function public.pos_assign_open_shift() from public,anon,authenticated;
+
+create or replace function public.pos_open_register_shift(
+  p_organization_id uuid,
+  p_location_id uuid,
+  p_register_id uuid,
+  p_opening_float_minor bigint default 0
+)
+returns jsonb language plpgsql security definer
+set search_path = pg_catalog, public
+as $$
+declare v_user uuid:=auth.uid(); v_shift uuid;
+begin
+  if v_user is null then raise exception 'Authentication required'; end if;
+  if not public.pos_has_role(p_organization_id,array['owner','admin','manager','cashier']) then raise exception 'Not authorized to open this register'; end if;
+  if coalesce(p_opening_float_minor,0)<0 then raise exception 'Opening float cannot be negative'; end if;
+  if not exists(select 1 from public.pos_registers where id=p_register_id and organization_id=p_organization_id and location_id=p_location_id and active) then
+    raise exception 'Active register not found';
+  end if;
+  if exists(select 1 from public.pos_register_shifts where register_id=p_register_id and status='open') then
+    raise exception 'Register already has an open shift';
+  end if;
+  insert into public.pos_register_shifts(organization_id,location_id,register_id,opened_by,opening_float_minor)
+    values(p_organization_id,p_location_id,p_register_id,v_user,coalesce(p_opening_float_minor,0))
+    returning id into v_shift;
+  insert into public.pos_audit_events(organization_id,actor_user_id,event_type,entity_type,entity_id,metadata)
+    values(p_organization_id,v_user,'register.shift_opened','register_shift',v_shift,jsonb_build_object('opening_float_minor',p_opening_float_minor));
+  return jsonb_build_object('shift_id',v_shift,'status','open');
+end $$;
+revoke all on function public.pos_open_register_shift(uuid,uuid,uuid,bigint) from public,anon;
+grant execute on function public.pos_open_register_shift(uuid,uuid,uuid,bigint) to authenticated;
+
+create or replace function public.pos_record_cash_movement(
+  p_shift_id uuid,
+  p_movement_type text,
+  p_amount_minor bigint,
+  p_reason text
+)
+returns jsonb language plpgsql security definer
+set search_path = pg_catalog, public
+as $$
+declare v_user uuid:=auth.uid(); v_shift public.pos_register_shifts%rowtype; v_movement uuid;
+begin
+  if v_user is null then raise exception 'Authentication required'; end if;
+  if p_movement_type not in ('cash_in','cash_out') or coalesce(p_amount_minor,0)<=0 then raise exception 'Valid cash movement and amount are required'; end if;
+  if length(trim(coalesce(p_reason,''))) not between 3 and 180 then raise exception 'Cash movement reason is required'; end if;
+  select * into v_shift from public.pos_register_shifts where id=p_shift_id for update;
+  if not found or v_shift.status<>'open' then raise exception 'Open register shift not found'; end if;
+  if not public.pos_has_role(v_shift.organization_id,array['owner','admin','manager','cashier']) then raise exception 'Not authorized to record cash movement'; end if;
+  insert into public.pos_cash_movements(organization_id,shift_id,movement_type,amount_minor,reason,created_by)
+    values(v_shift.organization_id,p_shift_id,p_movement_type,p_amount_minor,trim(p_reason),v_user)
+    returning id into v_movement;
+  return jsonb_build_object('movement_id',v_movement,'status','recorded');
+end $$;
+revoke all on function public.pos_record_cash_movement(uuid,text,bigint,text) from public,anon;
+grant execute on function public.pos_record_cash_movement(uuid,text,bigint,text) to authenticated;
+
+create or replace function public.pos_close_register_shift(
+  p_shift_id uuid,
+  p_counted_cash_minor bigint
+)
+returns jsonb language plpgsql security definer
+set search_path = pg_catalog, public
+as $$
+declare
+  v_user uuid:=auth.uid();
+  v_shift public.pos_register_shifts%rowtype;
+  v_expected bigint;
+  v_difference bigint;
+begin
+  if v_user is null then raise exception 'Authentication required'; end if;
+  if coalesce(p_counted_cash_minor,-1)<0 then raise exception 'Counted cash cannot be negative'; end if;
+  select * into v_shift from public.pos_register_shifts where id=p_shift_id for update;
+  if not found or v_shift.status<>'open' then raise exception 'Open register shift not found'; end if;
+  if not public.pos_has_role(v_shift.organization_id,array['owner','admin','manager','cashier']) then raise exception 'Not authorized to close this register'; end if;
+  if v_shift.opened_by<>v_user and not public.pos_has_role(v_shift.organization_id,array['owner','admin','manager']) then
+    raise exception 'Cashiers may only close their own shifts';
+  end if;
+  select v_shift.opening_float_minor
+    +coalesce((select sum(t.amount_minor) from public.pos_tenders t join public.pos_sales s on s.id=t.sale_id and s.organization_id=t.organization_id
+      where s.shift_id=p_shift_id and t.method='cash' and t.status='captured'),0)
+    +coalesce((select sum(case when movement_type='cash_in' then amount_minor else -amount_minor end)
+      from public.pos_cash_movements where shift_id=p_shift_id),0)
+    into v_expected;
+  v_difference:=p_counted_cash_minor-v_expected;
+  update public.pos_register_shifts set status='closed',closed_by=v_user,expected_cash_minor=v_expected,
+    counted_cash_minor=p_counted_cash_minor,difference_minor=v_difference,closed_at=now()
+    where id=p_shift_id;
+  insert into public.pos_audit_events(organization_id,actor_user_id,event_type,entity_type,entity_id,metadata)
+    values(v_shift.organization_id,v_user,'register.shift_closed','register_shift',p_shift_id,
+      jsonb_build_object('expected_cash_minor',v_expected,'counted_cash_minor',p_counted_cash_minor,'difference_minor',v_difference));
+  return jsonb_build_object('shift_id',p_shift_id,'status','closed','expected_cash_minor',v_expected,
+    'counted_cash_minor',p_counted_cash_minor,'difference_minor',v_difference);
+end $$;
+revoke all on function public.pos_close_register_shift(uuid,bigint) from public,anon;
+grant execute on function public.pos_close_register_shift(uuid,bigint) to authenticated;

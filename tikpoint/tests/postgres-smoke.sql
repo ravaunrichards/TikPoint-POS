@@ -75,6 +75,15 @@ begin
    where product_id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
   if v_qty <> 1 then raise exception 'Pending card tender did not reserve stock'; end if;
 
+  -- Create a second pending electronic sale to exercise failure and reservation release.
+  v_result := public.pos_commit_sale(
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+    'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+    '[{"product_id":"eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee","quantity":1}]'::jsonb,
+    'card',
+    '99999999-9999-4999-8999-999999999995'
+  );
   -- Browser can create a pending tender but cannot finalize provider events.
   begin
     perform public.pos_finalize_tender(
@@ -114,15 +123,8 @@ begin
    where product_id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
   if v_qty <> 0 then raise exception 'Captured card sale left stock reserved'; end if;
 
-  v_result := public.pos_commit_sale(
-    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
-    'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
-    'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
-    '[{"product_id":"eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee","quantity":1}]'::jsonb,
-    'card',
-    '99999999-9999-4999-8999-999999999995'
-  );
-  v_sale := (v_result->>'sale_id')::uuid;
+  select id into v_sale from public.pos_sales
+   where idempotency_key='99999999-9999-4999-8999-999999999995';
   perform public.pos_finalize_tender(v_sale,'provider-event-failed','provider-ref-failed',false);
   if (select status from public.pos_sales where id=v_sale) <> 'voided' then
     raise exception 'Failed payment did not void pending sale';

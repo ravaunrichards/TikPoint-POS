@@ -5,8 +5,8 @@ import { backendMode, supabase } from "./lib/supabase";
 type Product = { id: string; name: string; sku: string; category: string; price: number; stock: number; color: string; mark: string; currency?: string; barcode?: string; trackInventory?: boolean; onHand?: number; reserved?: number };
 type CartLine = { product: Product; quantity: number };
 type SaleRow = { id:string; receipt_number:string; status:string; currency:string; subtotal_minor:number; tax_minor:number; discount_minor:number; total_minor:number; created_at:string };
-type InvoiceRow = { id:string; sale_id:string; invoice_number:string; currency:string; customer_name:string; customer_email:string|null; customer_phone:string|null; subtotal_minor:number; tax_minor:number; discount_minor:number; total_minor:number; issued_at:string };
-type InvoiceItemRow = { id:string; sku_snapshot:string; name_snapshot:string; quantity:number; unit_price_minor:number; line_total_minor:number };
+type InvoiceRow = { id:string; sale_id:string; invoice_number:string; currency:string; customer_name:string; customer_email:string|null; customer_phone:string|null; subtotal_minor:number; tax_minor:number; tax_rate_bps_snapshot:number; tax_mode_snapshot:string; tax_label_snapshot:string; discount_minor:number; total_minor:number; issued_at:string };
+type InvoiceItemRow = { id:string; sku_snapshot:string; name_snapshot:string; quantity:number; unit_price_minor:number; line_total_minor:number; tax_minor:number };
 type CustomerRow = { id:string; display_name:string; email:string|null; phone:string|null };
 type SupplierRow = { id:string; name:string; contact_name:string|null; email:string|null; phone:string|null };
 type PurchaseRow = { id:string; order_number:string; status:string; currency:string; total_minor:number; created_at:string; supplier_id:string };
@@ -59,7 +59,7 @@ async function fetchWorkspaceData(preferredLocationId="",preferredRegisterId="")
     price:fromMinor(Number(p.unit_price_minor),p.currency),currency:p.currency,stock:stock.get(p.id) ?? 0,onHand:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_on_hand ?? 0),reserved:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_reserved ?? 0),
     trackInventory:p.track_inventory,color:palette[p.category ?? ""] ?? "#e8edf0",mark:(p.name ?? "P").slice(0,1).toUpperCase()
   }));
-  return {organization:{id:orgResult.data.id,name:orgResult.data.name,currency:orgResult.data.base_currency},locations,registers,locationId:selectedLocation.id,locationName:selectedLocation.name,registerId:selectedRegister.id,registerName:selectedRegister.name,shiftId:shiftResult.data?.id ?? "",openingFloatMinor:Number(shiftResult.data?.opening_float_minor ?? 0),products:mapped};
+  return {organization:{id:orgResult.data.id,name:orgResult.data.name,currency:orgResult.data.base_currency,role:String(memberships.data[0].role)},locations,registers,locationId:selectedLocation.id,locationName:selectedLocation.name,registerId:selectedRegister.id,registerName:selectedRegister.name,shiftId:shiftResult.data?.id ?? "",openingFloatMinor:Number(shiftResult.data?.opening_float_minor ?? 0),products:mapped};
 }
 
 export default function App() {
@@ -72,7 +72,7 @@ export default function App() {
   const [authPassword,setAuthPassword] = useState("");
   const [authBusy,setAuthBusy] = useState(false);
   const [authError,setAuthError] = useState("");
-  const [organization,setOrganization] = useState<{id:string;name:string;currency:string}|null>(null);
+  const [organization,setOrganization] = useState<{id:string;name:string;currency:string;role:string}|null>(null);
   const [locationId,setLocationId] = useState("");
   const [registerId,setRegisterId] = useState("");
   const [shiftId,setShiftId] = useState("");
@@ -103,6 +103,8 @@ export default function App() {
   const [suppliers,setSuppliers] = useState<SupplierRow[]>([]);
   const [purchaseOrders,setPurchaseOrders] = useState<PurchaseRow[]>([]);
   const [returns,setReturns] = useState<ReturnRow[]>([]);
+  const [taxConfig,setTaxConfig] = useState({enabled:false,label:"Tax",rateBps:0,mode:"exclusive" as "exclusive"|"inclusive"});
+  const [taxRateInput,setTaxRateInput] = useState("0.00");
   const [showCustomerForm,setShowCustomerForm] = useState(false);
   const [customerForm,setCustomerForm] = useState({name:"",email:"",phone:""});
   const [showSupplierForm,setShowSupplierForm] = useState(false);
@@ -122,7 +124,7 @@ export default function App() {
   const [cart,setCart] = useState<CartLine[]>([]);
   const [selectedCustomerId,setSelectedCustomerId] = useState("");
   const [notice,setNotice] = useState("");
-  const [lastReceipt,setLastReceipt] = useState<{receiptNumber:string;currency:string;total:number;lines:{name:string;quantity:number;unitPrice:number}[];createdAt:string}|null>(null);
+  const [lastReceipt,setLastReceipt] = useState<{receiptNumber:string;currency:string;subtotal:number;tax:number;taxLabel:string;total:number;lines:{name:string;quantity:number;unitPrice:number}[];createdAt:string}|null>(null);
   const [active,setActive] = useState("Checkout");
   const categories = ["All items","Apparel","Footwear","Accessories","Electronics","Home"];
 
@@ -167,6 +169,18 @@ export default function App() {
   },[session?.user.id,workspaceReload,locationId,registerId]);
 
   useEffect(()=>{
+    if(!supabase || !organization || !session?.user) return;
+    let alive=true;
+    supabase.from("pos_tax_settings").select("enabled,tax_label,rate_bps,price_mode").eq("organization_id",organization.id).maybeSingle().then(({data,error})=>{
+      if(!alive)return;
+      if(error){setWorkspaceError(error.message);return;}
+      const next={enabled:Boolean(data?.enabled),label:String(data?.tax_label??"Tax"),rateBps:Number(data?.rate_bps??0),mode:(data?.price_mode??"exclusive") as "exclusive"|"inclusive"};
+      setTaxConfig(next);setTaxRateInput((next.rateBps/100).toFixed(2));
+    });
+    return ()=>{alive=false;};
+  },[organization?.id,workspaceReload,session?.user.id]);
+
+  useEffect(()=>{
     const client=supabase;
     if(!client || !organization || !session?.user) return;
     let alive=true;
@@ -176,7 +190,7 @@ export default function App() {
           const r=await client.from("pos_sales").select("id,receipt_number,status,currency,subtotal_minor,tax_minor,discount_minor,total_minor,created_at").eq("organization_id",organization.id).order("created_at",{ascending:false}).limit(1000);
           if(r.error) throw r.error;
           if(alive) setSales((r.data ?? []) as SaleRow[]);
-          const invoiceResult=await client.from("pos_invoices").select("id,sale_id,invoice_number,currency,customer_name,customer_email,customer_phone,subtotal_minor,tax_minor,discount_minor,total_minor,issued_at").eq("organization_id",organization.id).order("issued_at",{ascending:false}).limit(100);
+          const invoiceResult=await client.from("pos_invoices").select("id,sale_id,invoice_number,currency,customer_name,customer_email,customer_phone,subtotal_minor,tax_minor,tax_rate_bps_snapshot,tax_mode_snapshot,tax_label_snapshot,discount_minor,total_minor,issued_at").eq("organization_id",organization.id).order("issued_at",{ascending:false}).limit(100);
           if(invoiceResult.error) throw invoiceResult.error;
           if(alive) setInvoices((invoiceResult.data ?? []) as InvoiceRow[]);
         }
@@ -295,7 +309,7 @@ export default function App() {
   const processReturn = async () => {
     if(!supabase||!organization||!isOnline)return;
     setOperationBusy(true);
-    const {data,error}=await supabase.rpc("pos_process_return",{
+    const {data,error}=await supabase.rpc("pos_process_return_with_tax",{
       p_organization_id:organization.id,p_sale_id:returnSaleId,p_reason:returnForm.reason,p_method:returnForm.method,
       p_items:[{sale_item_id:returnForm.saleItemId,quantity:Number(returnForm.quantity),restock:returnForm.restock}]
     });
@@ -351,10 +365,23 @@ export default function App() {
   const viewInvoice = async (invoice:InvoiceRow) => {
     if(!supabase||!organization||!isOnline){setNotice("Reconnect to retrieve this invoice.");return;}
     setInvoiceLoading(true);setSelectedInvoice(invoice);setInvoiceItems([]);
-    const {data,error}=await supabase.from("pos_invoice_items").select("id,sku_snapshot,name_snapshot,quantity,unit_price_minor,line_total_minor").eq("organization_id",organization.id).eq("invoice_id",invoice.id).order("id");
+    const {data,error}=await supabase.from("pos_invoice_items").select("id,sku_snapshot,name_snapshot,quantity,unit_price_minor,line_total_minor,tax_minor").eq("organization_id",organization.id).eq("invoice_id",invoice.id).order("id");
     setInvoiceLoading(false);
     if(error){setSelectedInvoice(null);setNotice(error.message);return;}
     setInvoiceItems((data ?? []) as InvoiceItemRow[]);
+  };
+
+  const updateTaxSettings = async () => {
+    if(!supabase||!organization||!isOnline)return;
+    const rate=Number(taxRateInput);
+    if(!Number.isFinite(rate)||rate<0||rate>100){setNotice("Tax rate must be between 0% and 100%.");return;}
+    if(!taxConfig.label.trim()||taxConfig.label.trim().length>40){setNotice("Tax label must contain 1 to 40 characters.");return;}
+    setOperationBusy(true);
+    const {error}=await supabase.rpc("pos_update_tax_settings",{p_organization_id:organization.id,p_enabled:taxConfig.enabled,p_tax_label:taxConfig.label.trim(),p_rate_bps:Math.round(rate*100),p_price_mode:taxConfig.mode});
+    setOperationBusy(false);
+    if(error){setNotice(error.message);return;}
+    setNotice("Tax settings saved. They apply to new sales only; existing sales retain their original tax snapshots.");
+    setWorkspaceReload(value=>value+1);
   };
 
   const issueInvoice = async (saleId:string) => {
@@ -375,6 +402,9 @@ export default function App() {
   const reportDaily = Object.values(reportSales.reduce((acc,row)=>{const day=new Date(row.created_at).toLocaleDateString("en-CA");const item=acc[day]??(acc[day]={day,count:0,paidCount:0,paidValue:0});item.count+=1;if(row.status==="paid"){item.paidCount+=1;item.paidValue+=fromMinor(Number(row.total_minor),row.currency);}return acc;},{} as Record<string,{day:string;count:number;paidCount:number;paidValue:number}>)).sort((a,b)=>b.day.localeCompare(a.day));
   const count = cart.reduce((sum,line)=>sum+line.quantity,0);
   const subtotal = cart.reduce((sum,line)=>sum+line.product.price*line.quantity,0);
+  const checkoutSubtotalMinor = cart.reduce((sum,line)=>sum+Math.round(line.product.price*Math.pow(10,currencyDigits(currency))*line.quantity),0);
+  const checkoutTaxMinor = taxConfig.enabled&&taxConfig.rateBps>0 ? cart.reduce((sum,line)=>{const lineMinor=Math.round(line.product.price*Math.pow(10,currencyDigits(currency))*line.quantity);return sum+(taxConfig.mode==="inclusive"?Math.round(lineMinor*taxConfig.rateBps/(10000+taxConfig.rateBps)):Math.round(lineMinor*taxConfig.rateBps/10000));},0) : 0;
+  const checkoutTotalMinor = taxConfig.mode==="inclusive" ? checkoutSubtotalMinor : checkoutSubtotalMinor+checkoutTaxMinor;
   const add = (product:Product) => {
     const current=cart.find(x=>x.product.id===product.id);
     if((product.trackInventory??true) && (current?.quantity??0)>=product.stock){setNotice("Not enough available stock for that quantity.");return;}
@@ -392,13 +422,13 @@ export default function App() {
     }
     if(!isOnline){setNotice("Offline mode — the basket is not submitted. Reconnect before recording a sale.");return;}
     setNotice("");setAuthError("");
-    const {data,error}=await supabase.rpc("pos_commit_sale",{
+    const {data,error}=await supabase.rpc("pos_commit_sale_with_tax",{
       p_organization_id:organization.id,p_location_id:locationId,p_register_id:registerId,
       p_items:cart.map(line=>({product_id:line.product.id,quantity:line.quantity})),
       p_payment_method:"cash",p_idempotency_key:crypto.randomUUID(),p_customer_id:selectedCustomerId||null
     });
     if(error){setNotice(error.message);return;}
-    setLastReceipt({receiptNumber:data?.receipt_number??"",currency,total:subtotal,lines:cart.map(line=>({name:line.product.name,quantity:line.quantity,unitPrice:line.product.price})),createdAt:new Date().toISOString()});
+    setLastReceipt({receiptNumber:data?.receipt_number??"",currency,subtotal:fromMinor(Number(data?.subtotal_minor??0),currency),tax:fromMinor(Number(data?.tax_minor??0),currency),taxLabel:String(data?.tax_label??"Tax"),total:fromMinor(Number(data?.total_minor??0),currency),lines:cart.map(line=>({name:line.product.name,quantity:line.quantity,unitPrice:line.product.price})),createdAt:new Date().toISOString()});
     setCart([]);
     setNotice(`Cash sale ${data?.receipt_number ?? ""} recorded successfully.`);
     setWorkspaceReload(value=>value+1);
@@ -415,7 +445,7 @@ export default function App() {
       <div className="nav-label">WORKSPACE</div>
       {["Checkout","Orders","Products","Inventory","Customers","Suppliers","Purchasing","Returns","Reports"].map((item,i)=><button key={item} className={active===item?"nav-item selected":"nav-item"} onClick={()=>{setActive(item);setNotice("");}}><span className="nav-icon">{["▦","↗","◇","▤","♙","♧","▣","↩","▥"][i]}</span>{item}</button>)}
       <div className="nav-label management-label">MANAGEMENT</div>
-      {["Team & access","Settings","Help centre"].map((item,i)=><button key={item} className="nav-item" onClick={()=>setNotice(`${item} is available after organization setup.`)}><span className="nav-icon">{["♧","⚙","?"][i]}</span>{item}</button>)}
+      {["Team & access","Settings","Help centre"].map((item,i)=><button key={item} className="nav-item" onClick={()=>item==="Settings"?setActive("Settings"):setNotice(`${item} is not yet available in this release.`)}><span className="nav-icon">{["♧","⚙","?"][i]}</span>{item}</button>)}
       <div className="sidebar-bottom"><div className="avatar">JD</div><span><b>{session?.user.email ?? "Demo Cashier"}</b><small>{organization?"Authenticated team member":"Demo operator"}</small></span><button aria-label="Account menu" className="more">···</button></div>
     </aside>
     <main className="main">
@@ -451,15 +481,15 @@ export default function App() {
           {backendMode==="connected"&&!shiftId&&<div className="shift-gate"><b>Register is closed</b><p>Open a cash drawer shift before recording sales.</p><label>Opening float ({currency})<input type="number" min="0" step="0.01" value={openingFloat} onChange={e=>setOpeningFloat(e.target.value)} /></label><button className="primary-button" disabled={operationBusy||Number(openingFloat)<0} onClick={openShift}>{operationBusy?"Opening…":"Open register"}</button></div>}
           <div className="cart-lines">{cart.length===0?<div className="cart-empty"><div className="basket-icon">⌑</div><b>Your basket is empty</b><p>Choose products from the catalogue to get started.</p></div>:cart.map(line=><div className="cart-line" key={line.product.id}><span className="line-art" style={{background:line.product.color}}>{line.product.mark}</span><span className="line-info"><b>{line.product.name}</b><small>{money(line.product.price,line.product.currency ?? currency)} each</small><span className="qty"><button onClick={()=>adjust(line.product.id,-1)} aria-label={`Decrease ${line.product.name}`}>−</button><b>{line.quantity}</b><button onClick={()=>adjust(line.product.id,1)} aria-label={`Increase ${line.product.name}`}>＋</button></span></span><strong>{money(line.product.price*line.quantity,line.product.currency ?? currency)}</strong></div>)}</div>
           <div className="customer-picker"><span>♙</span><select value={selectedCustomerId} onChange={e=>setSelectedCustomerId(e.target.value)}><option value="">Walk-in customer</option>{customers.map(c=><option key={c.id} value={c.id}>{c.display_name}</option>)}</select><button onClick={()=>{setActive("Customers");setShowCustomerForm(true);}}>＋</button></div>
-          <div className="totals"><div><span>Subtotal · {count} items</span><b>{money(subtotal,currency)}</b></div><div><span>Tax</span><button onClick={()=>setNotice("Tax rules must be configured for your business jurisdiction.")}>Configure tax</button></div><div className="grand"><span>Total due</span><strong>{money(subtotal,currency)}</strong></div></div>
+          <div className="totals"><div><span>Subtotal · {count} items</span><b>{money(fromMinor(checkoutSubtotalMinor,currency),currency)}</b></div><div><span>{taxConfig.enabled?taxConfig.label+` (${(taxConfig.rateBps/100).toFixed(2)}%)`:"Tax not configured"}</span><b>{money(fromMinor(checkoutTaxMinor,currency),currency)}</b></div><div className="grand"><span>Total due</span><strong>{money(fromMinor(checkoutTotalMinor,currency),currency)}</strong></div></div>
           <button className="charge-button" onClick={completePreview} disabled={!cart.length||(backendMode==="connected"&&(!shiftId||!isOnline||workspaceLoading))}>{backendMode==="connected"?"Record cash payment":"Continue to payment"} <span>→</span></button>
           <div className="secure-note"><span>◈</span> {backendMode==="connected"?"Cash sale is recorded securely · Card provider setup required":"Demo only · No payment is collected"}</div>
         </aside>
       </div>}
       {showPurchaseForm&&<div className="modal-backdrop"><div className="modal-card"><div className="modal-heading"><h2>Create purchase order</h2><button onClick={()=>setShowPurchaseForm(false)}>×</button></div><p>Choose a supplier and a product line. Stock changes only when quantities are received.</p><div className="modal-grid"><label>Supplier<select value={purchaseForm.supplierId} onChange={e=>setPurchaseForm({...purchaseForm,supplierId:e.target.value})}><option value="">Select supplier</option>{suppliers.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label><label>Product<select value={purchaseForm.productId} onChange={e=>setPurchaseForm({...purchaseForm,productId:e.target.value})}><option value="">Select product</option>{catalogProducts.map(x=><option key={x.id} value={x.id}>{x.name} · {x.sku}</option>)}</select></label><label>Quantity<input type="number" min="0.001" step="0.001" value={purchaseForm.quantity} onChange={e=>setPurchaseForm({...purchaseForm,quantity:e.target.value})} /></label><label>Unit cost ({currency})<input type="number" min="0" step="0.01" value={purchaseForm.unitCost} onChange={e=>setPurchaseForm({...purchaseForm,unitCost:e.target.value})} /></label></div><div className="modal-actions"><button className="outline-button" onClick={()=>setShowPurchaseForm(false)}>Cancel</button><button className="primary-button" disabled={operationBusy||!purchaseForm.supplierId||!purchaseForm.productId||Number(purchaseForm.quantity)<=0||Number(purchaseForm.unitCost)<0} onClick={createPurchaseOrder}>{operationBusy?"Creating…":"Create order"}</button></div></div></div>}
       {receivePoId&&<div className="modal-backdrop"><div className="modal-card"><div className="modal-heading"><h2>Receive purchase order</h2><button onClick={()=>setReceivePoId("")}>×</button></div><p>Record the quantity physically received. TikPoint updates available stock and the purchase ledger.</p><div className="modal-grid"><label>Order line<select value={receiveLineId} onChange={e=>{setReceiveLineId(e.target.value);const line=receiveLines.find(x=>x.id===e.target.value);if(line)setReceiveQuantity(String(line.quantity_ordered-line.quantity_received));}}>{receiveLines.map(x=><option key={x.id} value={x.id}>{x.sku} · {x.quantity_ordered-x.quantity_received} outstanding</option>)}</select></label><label>Quantity received<input type="number" min="0.001" step="0.001" value={receiveQuantity} onChange={e=>setReceiveQuantity(e.target.value)} /></label></div><div className="modal-actions"><button className="outline-button" onClick={()=>setReceivePoId("")}>Cancel</button><button className="primary-button" disabled={operationBusy||Number(receiveQuantity)<=0} onClick={receivePurchaseOrder}>{operationBusy?"Saving…":"Record receipt"}</button></div></div></div>}
-      {selectedInvoice&&<div className="modal-backdrop"><div className="modal-card invoice-document"><div className="modal-heading"><div><h2>Invoice {selectedInvoice.invoice_number}</h2><p>Issued {new Date(selectedInvoice.issued_at).toLocaleString()}</p></div><button className="no-print" onClick={()=>setSelectedInvoice(null)}>×</button></div>{invoiceLoading?<p>Loading invoice details…</p>:<><div className="invoice-parties"><div><small>FROM</small><b>{organization?.name ?? "Business"}</b></div><div><small>BILL TO</small><b>{selectedInvoice.customer_name}</b><span>{selectedInvoice.customer_email ?? ""}</span><span>{selectedInvoice.customer_phone ?? ""}</span></div></div><div className="data-table-wrap"><table className="data-table"><thead><tr><th>Item</th><th>SKU</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>{invoiceItems.map(item=><tr key={item.id}><td><b>{item.name_snapshot}</b></td><td>{item.sku_snapshot}</td><td>{item.quantity}</td><td>{money(fromMinor(Number(item.unit_price_minor),selectedInvoice.currency),selectedInvoice.currency)}</td><td>{money(fromMinor(Number(item.line_total_minor),selectedInvoice.currency),selectedInvoice.currency)}</td></tr>)}</tbody></table></div><div className="invoice-totals"><div><span>Subtotal</span><b>{money(fromMinor(Number(selectedInvoice.subtotal_minor),selectedInvoice.currency),selectedInvoice.currency)}</b></div><div><span>Tax</span><b>{money(fromMinor(Number(selectedInvoice.tax_minor),selectedInvoice.currency),selectedInvoice.currency)}</b></div><div><span>Discount</span><b>{money(fromMinor(Number(selectedInvoice.discount_minor),selectedInvoice.currency),selectedInvoice.currency)}</b></div><div className="grand"><span>Total</span><b>{money(fromMinor(Number(selectedInvoice.total_minor),selectedInvoice.currency),selectedInvoice.currency)}</b></div></div><div className="modal-actions no-print"><button className="outline-button" onClick={()=>setSelectedInvoice(null)}>Close</button><button className="primary-button" onClick={()=>window.print()}>Print invoice</button></div></>}</div></div>}
-      {lastReceipt&&<div className="receipt-print"><div className="receipt-brand">tikpoint POS</div><p>SALES RECEIPT</p><p>{lastReceipt.receiptNumber}</p><p>{new Date(lastReceipt.createdAt).toLocaleString()}</p><hr/>{lastReceipt.lines.map((line,i)=><div className="receipt-line" key={i}><span>{line.name} × {line.quantity}</span><b>{money(line.unitPrice*line.quantity,lastReceipt.currency)}</b></div>)}<hr/><div className="receipt-total"><span>TOTAL PAID</span><b>{money(lastReceipt.total,lastReceipt.currency)}</b></div><p className="receipt-thanks">Thank you for shopping with us.</p></div>}
+      {selectedInvoice&&<div className="modal-backdrop"><div className="modal-card invoice-document"><div className="modal-heading"><div><h2>Invoice {selectedInvoice.invoice_number}</h2><p>Issued {new Date(selectedInvoice.issued_at).toLocaleString()}</p></div><button className="no-print" onClick={()=>setSelectedInvoice(null)}>×</button></div>{invoiceLoading?<p>Loading invoice details…</p>:<><div className="invoice-parties"><div><small>FROM</small><b>{organization?.name ?? "Business"}</b></div><div><small>BILL TO</small><b>{selectedInvoice.customer_name}</b><span>{selectedInvoice.customer_email ?? ""}</span><span>{selectedInvoice.customer_phone ?? ""}</span></div></div><div className="data-table-wrap"><table className="data-table"><thead><tr><th>Item</th><th>SKU</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>{invoiceItems.map(item=><tr key={item.id}><td><b>{item.name_snapshot}</b></td><td>{item.sku_snapshot}</td><td>{item.quantity}</td><td>{money(fromMinor(Number(item.unit_price_minor),selectedInvoice.currency),selectedInvoice.currency)}</td><td>{money(fromMinor(Number(item.line_total_minor),selectedInvoice.currency),selectedInvoice.currency)}<small>{selectedInvoice.tax_label_snapshot}: {money(fromMinor(Number(item.tax_minor),selectedInvoice.currency),selectedInvoice.currency)}</small></td></tr>)}</tbody></table></div><div className="invoice-totals"><div><span>Subtotal</span><b>{money(fromMinor(Number(selectedInvoice.subtotal_minor),selectedInvoice.currency),selectedInvoice.currency)}</b></div><div><span>{selectedInvoice.tax_label_snapshot} {selectedInvoice.tax_mode_snapshot==="inclusive"?"(included)":""}</span><b>{money(fromMinor(Number(selectedInvoice.tax_minor),selectedInvoice.currency),selectedInvoice.currency)}</b></div><div><span>Discount</span><b>{money(fromMinor(Number(selectedInvoice.discount_minor),selectedInvoice.currency),selectedInvoice.currency)}</b></div><div className="grand"><span>Total</span><b>{money(fromMinor(Number(selectedInvoice.total_minor),selectedInvoice.currency),selectedInvoice.currency)}</b></div></div><div className="modal-actions no-print"><button className="outline-button" onClick={()=>setSelectedInvoice(null)}>Close</button><button className="primary-button" onClick={()=>window.print()}>Print invoice</button></div></>}</div></div>}
+      {lastReceipt&&<div className="receipt-print"><div className="receipt-brand">tikpoint POS</div><p>SALES RECEIPT</p><p>{lastReceipt.receiptNumber}</p><p>{new Date(lastReceipt.createdAt).toLocaleString()}</p><hr/>{lastReceipt.lines.map((line,i)=><div className="receipt-line" key={i}><span>{line.name} × {line.quantity}</span><b>{money(line.unitPrice*line.quantity,lastReceipt.currency)}</b></div>)}<hr/><div className="receipt-line"><span>Subtotal</span><b>{money(lastReceipt.subtotal,lastReceipt.currency)}</b></div><div className="receipt-line"><span>{lastReceipt.taxLabel}</span><b>{money(lastReceipt.tax,lastReceipt.currency)}</b></div><div className="receipt-total"><span>TOTAL PAID</span><b>{money(lastReceipt.total,lastReceipt.currency)}</b></div><p className="receipt-thanks">Thank you for shopping with us.</p></div>}
       {showReturnForm&&<div className="modal-backdrop"><div className="modal-card"><div className="modal-heading"><h2>Process return</h2><button onClick={()=>setShowReturnForm(false)}>×</button></div><p>Returned stock is added back only when restocking is selected. Electronic refunds remain pending provider confirmation.</p><div className="modal-grid"><label>Sale item<select value={returnForm.saleItemId} onChange={e=>setReturnForm({...returnForm,saleItemId:e.target.value})}>{returnItems.map(x=><option key={x.id} value={x.id}>{x.name} · sold {x.quantity}</option>)}</select></label><label>Return quantity<input type="number" min="0.001" step="0.001" value={returnForm.quantity} onChange={e=>setReturnForm({...returnForm,quantity:e.target.value})} /></label><label>Refund method<select value={returnForm.method} onChange={e=>setReturnForm({...returnForm,method:e.target.value})}><option value="cash">Cash</option><option value="card">Card</option><option value="wallet">Wallet</option><option value="other">Other</option></select></label><label>Reason<input value={returnForm.reason} onChange={e=>setReturnForm({...returnForm,reason:e.target.value})} /></label></div><label className="restock-choice"><input type="checkbox" checked={returnForm.restock} onChange={e=>setReturnForm({...returnForm,restock:e.target.checked})} /> Restock returned items</label><div className="modal-actions"><button className="outline-button" onClick={()=>setShowReturnForm(false)}>Cancel</button><button className="primary-button" disabled={operationBusy||!returnForm.saleItemId||Number(returnForm.quantity)<=0||returnForm.reason.trim().length<3} onClick={processReturn}>{operationBusy?"Processing…":"Process return"}</button></div></div></div>}
       {showCustomerForm&&<div className="modal-backdrop"><div className="modal-card"><div className="modal-heading"><h2>Add customer</h2><button onClick={()=>setShowCustomerForm(false)}>×</button></div><div className="modal-grid"><label>Customer name<input value={customerForm.name} onChange={e=>setCustomerForm({...customerForm,name:e.target.value})} /></label><label>Email<input type="email" value={customerForm.email} onChange={e=>setCustomerForm({...customerForm,email:e.target.value})} /></label><label>Phone<input value={customerForm.phone} onChange={e=>setCustomerForm({...customerForm,phone:e.target.value})} /></label></div><div className="modal-actions"><button className="outline-button" onClick={()=>setShowCustomerForm(false)}>Cancel</button><button className="primary-button" disabled={operationBusy||!customerForm.name.trim()} onClick={createCustomer}>{operationBusy?"Saving…":"Save customer"}</button></div></div></div>}
       {showSupplierForm&&<div className="modal-backdrop"><div className="modal-card"><div className="modal-heading"><h2>Add supplier</h2><button onClick={()=>setShowSupplierForm(false)}>×</button></div><div className="modal-grid"><label>Supplier name<input value={supplierForm.name} onChange={e=>setSupplierForm({...supplierForm,name:e.target.value})} /></label><label>Contact name<input value={supplierForm.contact} onChange={e=>setSupplierForm({...supplierForm,contact:e.target.value})} /></label><label>Email<input type="email" value={supplierForm.email} onChange={e=>setSupplierForm({...supplierForm,email:e.target.value})} /></label><label>Phone<input value={supplierForm.phone} onChange={e=>setSupplierForm({...supplierForm,phone:e.target.value})} /></label><label>Tax reference<input value={supplierForm.tax} onChange={e=>setSupplierForm({...supplierForm,tax:e.target.value})} /></label></div><div className="modal-actions"><button className="outline-button" onClick={()=>setShowSupplierForm(false)}>Cancel</button><button className="primary-button" disabled={operationBusy||!supplierForm.name.trim()} onClick={createSupplier}>{operationBusy?"Saving…":"Save supplier"}</button></div></div></div>}

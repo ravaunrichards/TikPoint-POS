@@ -91,6 +91,8 @@ begin
   update public.pos_sales set tax_minor=v_tax_total,total_minor=v_total,tax_rate_bps=v_rate,tax_mode=v_mode,tax_label=v_label
     where id=v_sale_id;
   update public.pos_tenders set amount_minor=v_total where sale_id=v_sale_id and status in ('captured','pending');
+  update public.pos_audit_events set metadata=metadata||jsonb_build_object('subtotal_minor',v_sale.subtotal_minor,'tax_minor',v_tax_total,'total_minor',v_total,'tax_rate_bps',v_rate,'tax_mode',v_mode,'tax_label',v_label)
+    where organization_id=p_organization_id and entity_type='sale' and entity_id=v_sale_id and event_type='sale.committed';
   return v_result||jsonb_build_object('subtotal_minor',v_sale.subtotal_minor,'tax_minor',v_tax_total,'total_minor',v_total,'tax_rate_bps',v_rate,'tax_mode',v_mode,'tax_label',v_label);
 end
 $function$;
@@ -158,6 +160,8 @@ begin
     update public.pos_sales set status='refunded' where id=p_sale_id;
   end if;
   v_return_total:=coalesce((v_result->>'refund_total_minor')::bigint,0)+case when v_sale.tax_mode='exclusive' then v_tax_total else 0 end;
+  update public.pos_audit_events set metadata=metadata||jsonb_build_object('refund_total_minor',v_return_total,'tax_refund_minor',v_tax_total,'tax_mode',v_sale.tax_mode)
+    where organization_id=p_organization_id and entity_type='return' and entity_id=v_return_id and event_type='sale.returned';
   return v_result||jsonb_build_object('refund_total_minor',v_return_total,'tax_refund_minor',v_tax_total);
 end
 $function$;

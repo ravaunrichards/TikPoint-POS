@@ -34,7 +34,10 @@ begin
     raise exception 'Not authorized to operate this register';
   end if;
   if p_idempotency_key is null then raise exception 'Idempotency key required'; end if;
-  if p_items is null or jsonb_typeof(p_items) is distinct from 'array' or jsonb_array_length(p_items) not between 1 and 100 then
+  if p_items is null or jsonb_typeof(p_items) is distinct from 'array' then
+    raise exception 'Sale items must be a JSON array';
+  end if;
+  if jsonb_array_length(p_items) not between 1 and 100 then
     raise exception 'Sale must contain between 1 and 100 distinct items';
   end if;
   if p_payment_method is null or p_payment_method not in ('cash','card','wallet','gift_card','other') then

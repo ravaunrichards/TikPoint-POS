@@ -29,7 +29,11 @@ declare
   v_replay jsonb;
   v_qty numeric;
   v_count integer;
+  v_shift uuid;
 begin
+  v_shift := (public.pos_open_register_shift('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','cccccccc-cccc-4ccc-8ccc-cccccccccccc',5000)->>'shift_id')::uuid;
+  perform public.pos_record_cash_movement(v_shift,'cash_in',500,'Cash float addition');
+  perform public.pos_record_cash_movement(v_shift,'cash_out',100,'Small cash expense');
   v_result := public.pos_commit_sale(
     'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
     'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
@@ -136,6 +140,25 @@ begin
    where product_id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
   if v_qty <> 4 then raise exception 'Failed payment incorrectly deducted on-hand stock'; end if;
 end $$;
+
+reset role;
+set role authenticated;
+select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
+do $
+declare v_shift uuid; v_result jsonb; v_denied boolean:=false;
+begin
+  select id into v_shift from public.pos_register_shifts
+   where register_id='cccccccc-cccc-4ccc-8ccc-cccccccccccc' and status='open';
+  v_result:=public.pos_close_register_shift(v_shift,7400);
+  if (v_result->>'expected_cash_minor')::bigint<>7400 or (v_result->>'difference_minor')::bigint<>0 then
+    raise exception 'Register shift reconciliation mismatch: %',v_result;
+  end if;
+  begin
+    perform public.pos_commit_sale('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','cccccccc-cccc-4ccc-8ccc-cccccccccccc','[{"product_id":"dddddddd-dddd-4ddd-8ddd-dddddddddddd","quantity":1}]'::jsonb,'cash','99999999-9999-4999-8999-999999999996');
+  exception when raise_exception then v_denied:=true;
+  end;
+  if not v_denied then raise exception 'Sale unexpectedly committed without an open register shift'; end if;
+end $;
 
 set role authenticated;
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);

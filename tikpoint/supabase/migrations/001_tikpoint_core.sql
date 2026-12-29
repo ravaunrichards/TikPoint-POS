@@ -1,5 +1,5 @@
 -- TikPoint POS clean-room core schema.
--- Apply only to a dedicated/staging Supabase project after reviewing the deployment plan.
+-- Apply additively to the same Supabase project and main branch used by TIKORA.
 create extension if not exists pgcrypto;
 
 create table if not exists public.pos_organizations (
@@ -27,7 +27,9 @@ as $$ select exists (select 1 from public.pos_memberships m where m.organization
 create or replace function public.pos_has_role(p_org uuid, p_roles text[])
 returns boolean language sql stable security definer
 set search_path = pg_catalog, public
-as $$ select exists (select 1 from public.pos_memberships m where m.organization_id=p_org and m.user_id=auth.uid() and m.role=any(p_roles)) $$;
+as $ select exists (select 1 from public.pos_memberships m where m.organization_id=p_org and m.user_id=auth.uid() and m.role=any(p_roles)) $;
+revoke all on function public.pos_is_member(uuid),public.pos_has_role(uuid,text[]) from public,anon;
+grant execute on function public.pos_is_member(uuid),public.pos_has_role(uuid,text[]) to authenticated;
 
 create table if not exists public.pos_locations (
   id uuid primary key default gen_random_uuid(),

@@ -19,7 +19,8 @@ With Supabase configured, the application supports email/password authentication
 
 ## Architecture
 
-- React + TypeScript + Vite installable web app with a cached offline shell.\n- Offline state is detected and live sales/inventory mutations are blocked while disconnected; a durable offline sale queue and conflict reconciliation are not yet enabled.
+- React + TypeScript + Vite installable web app with a cached offline shell.
+- Offline state is detected and live sales/inventory mutations are blocked while disconnected; a durable offline sale queue and conflict reconciliation are not yet enabled.
 - Supabase Auth and optional public-key client.
 - Tenant-scoped organizations, memberships, locations, registers, products, inventory, customers, sales, tenders, stock movements and audit events.
 - Atomic checkout with database-derived prices, stock row locks, idempotency keys and audit records.
@@ -36,8 +37,8 @@ With Supabase configured, the application supports email/password authentication
 - Cash refunds can be recorded by an authorized cashier. Electronic refunds remain pending until a provider-specific signed webhook adapter is configured; service-role finalization RPCs are not exposed to browser clients.
 - Configure environment variables in the deployment provider, not in source control.
 - Never expose service-role or payment-provider secrets through `VITE_*`.
-- TikPoint POS must use the exact same Supabase project AND the exact same `main` database branch as TIKORA. Do not create a separate Supabase project, staging branch, preview branch, or separate Auth environment. The seven POS migrations are applied additively to the shared `main` branch; see [shared TIKORA Supabase deployment](./docs/SHARED_TIKORA_SUPABASE.md) for recorded versions and live verification.
-- Do not deploy as a live transaction system until provider adapters, shift reconciliation, tax/GCT, staff administration, multi-location/register selection, durable offline synchronization, advanced reporting, payment provider adapters, backup/restore, and end-to-end tests are completed.
+- TikPoint POS must use the exact same Supabase project AND the exact same `main` database branch as TIKORA. Do not create a separate Supabase project, staging branch, preview branch, or separate Auth environment. All eight POS migrations are applied additively to the shared `main` branch; see [shared TIKORA Supabase deployment](./docs/SHARED_TIKORA_SUPABASE.md) for recorded versions and live verification.
+- Do not deploy as a live transaction system until provider adapters, shift reconciliation, configurable tax/GCT, staff administration, multi-location operational validation, durable offline synchronization, advanced reporting, backup/restore, and end-to-end tests are completed.
 
 ## CI
 

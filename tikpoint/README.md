@@ -36,7 +36,7 @@ With Supabase configured, the application supports email/password authentication
 - Cash refunds can be recorded by an authorized cashier. Electronic refunds remain pending until a provider-specific signed webhook adapter is configured; service-role finalization RPCs are not exposed to browser clients.
 - Configure environment variables in the deployment provider, not in source control.
 - Never expose service-role or payment-provider secrets through `VITE_*`.
-- Apply migrations to a development branch of the approved shared TIKORA Supabase project first and run the PostgreSQL CI suite before production. Do not create an unrelated production Auth project; standalone TikPoint and integrated TIKORA should use the same approved Supabase Auth project.
+- TikPoint POS must use the exact same Supabase project AND the exact same `main` database branch as TIKORA. Do not create a separate Supabase project, staging branch, preview branch, or separate Auth environment. Apply TikPoint migrations additively to the shared `main` branch only after checking for naming conflicts and verifying every migration against CI.
 - Do not deploy as a live transaction system until provider adapters, shift reconciliation, purchase receiving, returns/refunds, backup/restore, and end-to-end tests are completed.
 
 ## CI

@@ -184,7 +184,8 @@ export default function App() {
           if(alive) setReturns((r.data ?? []) as ReturnRow[]);
         }
       } catch(error) {
-        if(alive) setWorkspaceError(error?.message ?? "Could not load this workspace.");
+        const message=error instanceof Error ? error.message : String(error);
+        if(alive) setWorkspaceError(message || "Could not load this workspace.");
       }
     };
     void load();

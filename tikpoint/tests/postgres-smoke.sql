@@ -380,9 +380,34 @@ begin
   end if;
   select coalesce(sum(amount_minor),0) into v_cash from public.pos_cash_movements where shift_id=v_shift and movement_type='cash_out';
   if v_cash<>5950 then raise exception 'Drawer tax refunds did not preserve the inclusive amount: %',v_cash; end if;
-  v_return:=public.pos_close_register_shift(v_shift,10000);
-  if (v_return->>'expected_cash_minor')::bigint<>10000 or (v_return->>'difference_minor')::bigint<>0 then
-    raise exception 'Tax-inclusive sales and refunds did not reconcile the drawer: %',v_return;
+
+  -- Product-specific rate override and exemption override the organization default.
+  v_result:=public.pos_create_product_with_tax('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+    'SKU-TAX-OVERRIDE',null,'Tax override item','Accessories',1000,'JMD',3,false,500);
+  v_product:=(v_result->>'product_id')::uuid;
+  v_sale:=public.pos_commit_sale_with_tax('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+    jsonb_build_array(jsonb_build_object('product_id',v_product,'quantity',1)),'cash','99999999-9999-4999-8999-999999999903');
+  if (v_sale->>'tax_minor')::bigint<>48 or (v_sale->>'total_minor')::bigint<>1000 then raise exception 'Product tax rate override mismatch: %',v_sale; end if;
+  if not exists(select 1 from public.pos_sale_items where sale_id=(v_sale->>'sale_id')::uuid and tax_rate_bps_snapshot=500 and tax_mode_snapshot='inclusive' and not tax_exempt_snapshot) then
+    raise exception 'Product tax rate was not snapshotted';
+  end if;
+  v_invoice:=public.pos_issue_invoice('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',(v_sale->>'sale_id')::uuid);
+  if not exists(select 1 from public.pos_invoice_items where invoice_id=(v_invoice->>'invoice_id')::uuid and tax_rate_bps_snapshot=500 and tax_minor=48) then
+    raise exception 'Invoice did not preserve product tax override';
+  end if;
+
+  v_result:=public.pos_create_product_with_tax('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-cccccccccccc',
+    'SKU-TAX-EXEMPT',null,'Tax exempt item','Accessories',1000,'JMD',3,true,null);
+  v_product:=(v_result->>'product_id')::uuid;
+  v_sale:=public.pos_commit_sale_with_tax('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+    jsonb_build_array(jsonb_build_object('product_id',v_product,'quantity',1)),'cash','99999999-9999-4999-8999-999999999904');
+  if (v_sale->>'tax_minor')::bigint<>0 or (v_sale->>'total_minor')::bigint<>1000 then raise exception 'Product tax exemption mismatch: %',v_sale; end if;
+  if not exists(select 1 from public.pos_sale_items where sale_id=(v_sale->>'sale_id')::uuid and tax_exempt_snapshot and tax_rate_bps_snapshot=0) then
+    raise exception 'Product exemption was not snapshotted';
+  end if;
+  v_return:=public.pos_close_register_shift(v_shift,12000);
+  if (v_return->>'expected_cash_minor')::bigint<>12000 or (v_return->>'difference_minor')::bigint<>0 then
+    raise exception 'Tax-inclusive and product override sales did not reconcile the drawer: %',v_return;
   end if;
 end $tax_test$;
 reset role;

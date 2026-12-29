@@ -36,7 +36,7 @@ begin
     raise exception 'Not authorized to manage tax settings';
   end if;
   if p_enabled is null or p_rate_bps is null or p_rate_bps not between 0 and 10000
-    or p_price_mode not in ('exclusive','inclusive')
+    or p_price_mode is null or p_price_mode not in ('exclusive','inclusive')
     or length(trim(coalesce(p_tax_label,''))) not between 1 and 40 then
     raise exception 'Invalid tax configuration';
   end if;

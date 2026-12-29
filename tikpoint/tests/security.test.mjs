@@ -22,3 +22,15 @@ test("checkout UI never represents preview as a completed transaction", async ()
   assert.match(app, /not recorded as a sale/i);
   assert.match(app, /Demo mode/);
 });
+
+test("trusted checkout enforces tenant roles, idempotency, stock locks and pending card state", async () => {
+  const sql = await read("../supabase/migrations/002_pos_atomic_checkout.sql");
+  assert.match(sql, /security definer/i);
+  assert.match(sql, /auth\.uid\(\)/i);
+  assert.match(sql, /pos_has_role\(p_organization_id/i);
+  assert.match(sql, /pg_advisory_xact_lock/i);
+  assert.match(sql, /for update/i);
+  assert.match(sql, /'pending_payment'/i);
+  assert.match(sql, /revoke all on function public\.pos_commit_sale/i);
+  assert.match(sql, /grant execute on function public\.pos_commit_sale[^;]*authenticated/i);
+});

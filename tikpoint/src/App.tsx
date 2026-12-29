@@ -259,6 +259,29 @@ export default function App() {
     if(error){setNotice(error.message);return;}
     setReceivePoId("");setReceiveLines([]);setNotice("Purchase receipt recorded and stock updated.");setWorkspaceReload(value=>value+1);
   };
+  const openReturn = async (saleId:string) => {
+    if(!supabase||!organization)return;
+    const {data,error}=await supabase.from("pos_sale_items").select("id,name_snapshot,quantity,unit_price_minor").eq("organization_id",organization.id).eq("sale_id",saleId);
+    if(error){setNotice(error.message);return;}
+    const items=(data??[]).map((row:any)=>({id:row.id,name:row.name_snapshot,quantity:Number(row.quantity),unitPrice:Number(row.unit_price_minor)}));
+    if(!items.length){setNotice("No returnable items found for this sale.");return;}
+    setReturnSaleId(saleId);setReturnItems(items);
+    setReturnForm({saleItemId:items[0].id,quantity:"1",method:"cash",reason:"",restock:true});
+    setShowReturnForm(true);
+  };
+  const processReturn = async () => {
+    if(!supabase||!organization||!isOnline)return;
+    setOperationBusy(true);
+    const {data,error}=await supabase.rpc("pos_process_return",{
+      p_organization_id:organization.id,p_sale_id:returnSaleId,p_reason:returnForm.reason,p_method:returnForm.method,
+      p_items:[{sale_item_id:returnForm.saleItemId,quantity:Number(returnForm.quantity),restock:returnForm.restock}]
+    });
+    setOperationBusy(false);
+    if(error){setNotice(error.message);return;}
+    setShowReturnForm(false);
+    setNotice(data?.refund_status==="pending"?"Return recorded. Electronic refund is pending provider confirmation.":"Return and cash refund recorded.");
+    setWorkspaceReload(value=>value+1);
+  };
   const createCustomer = async () => {
     if(!supabase || !organization) return;
     setOperationBusy(true);

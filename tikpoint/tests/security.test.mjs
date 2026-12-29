@@ -185,3 +185,15 @@ test("team access RPCs enforce role hierarchy and do not expose direct membershi
   assert.match(sql, /revoke all on function public\.pos_list_team_members/i);
   assert.match(sql, /grant execute on function public\.pos_list_team_members[^;]*authenticated/i);
 });
+
+test("product-level tax overrides and exemptions are snapshotted and applied by trusted checkout", async () => {
+  const sql = await read("../supabase/migrations/012_pos_product_tax_overrides.sql");
+  assert.match(sql, /tax_exempt boolean not null default false/i);
+  assert.match(sql, /tax_rate_bps_override integer null/i);
+  assert.match(sql, /pos_create_product_with_tax/i);
+  assert.match(sql, /tax_rate_bps_snapshot/i);
+  assert.match(sql, /tax_exempt_snapshot/i);
+  assert.match(sql, /v_item\.tax_exempt/i);
+  assert.match(sql, /coalesce\(v_item\.tax_rate_bps_override,v_rate\)/i);
+  assert.match(sql, /pos_commit_sale_with_tax/i);
+});

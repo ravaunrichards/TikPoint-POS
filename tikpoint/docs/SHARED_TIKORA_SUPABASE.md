@@ -35,4 +35,4 @@ GitHub Actions separately runs the same ordered SQL migrations against PostgreSQ
 
 ## Operational constraints
 
-Card/wallet processing and electronic refunds must remain disabled until signed provider-webhook handlers and provider credentials are configured. Offline writes are blocked; there is no durable offline queue yet. Invoice issuance is now implemented in migration 007 and verified on the shared `main` database. Tax/GCT, staff administration, advanced reports, multiple location/register selection, and backup/restore validation remain incomplete.
+Card/wallet processing and electronic refunds must remain disabled until signed provider-webhook handlers and provider credentials are configured. Offline writes are blocked; there is no durable offline queue yet. Invoice issuance is now implemented in migration 007 and verified on the shared `main` database. Tax/GCT, staff administration, advanced reports and backup/restore validation remain incomplete. Active location and register selectors are implemented in the frontend; multi-location operational validation remains pending.

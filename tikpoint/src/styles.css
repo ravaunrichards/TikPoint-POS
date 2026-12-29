@@ -12,3 +12,5 @@
 .offline-banner{margin-top:13px;padding:10px 13px;border-radius:8px;background:#fff2df;border:1px solid #f0d6aa;color:#815a24;font-size:10px;font-weight:600}
 
 .report-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}.report-cards>div{background:#fff;border:1px solid #e8eaed;border-radius:10px;padding:17px}.report-cards small{display:block;color:#8a949d;font-size:9px}.report-cards strong{display:block;font:800 21px Manrope;color:#26313b;margin-top:10px}@media(max-width:900px){.report-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.restock-choice{display:flex;align-items:center;gap:8px;margin-top:14px;color:#5e6973;font-size:10px}.restock-choice input{accent-color:#8ba94b}

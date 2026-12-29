@@ -144,7 +144,7 @@ end $$;
 reset role;
 set role authenticated;
 select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
-do $
+do $$
 declare v_shift uuid; v_result jsonb; v_denied boolean:=false;
 begin
   select id into v_shift from public.pos_register_shifts

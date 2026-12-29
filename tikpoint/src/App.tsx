@@ -77,7 +77,6 @@ export default function App() {
   const [openingFloat,setOpeningFloat] = useState("0");
   const [countedCash,setCountedCash] = useState("");
   const [showCloseShift,setShowCloseShift] = useState(false);
-  const [locationName,setLocationName] = useState("");
   const [registerName,setRegisterName] = useState("");
   const [locationOptions,setLocationOptions] = useState<{id:string;name:string}[]>([]);
   const [registerOptions,setRegisterOptions] = useState<{id:string;name:string}[]>([]);
@@ -154,7 +153,7 @@ export default function App() {
       if(!data){setOrganization(null);setLiveProducts([]);setLocationId("");setRegisterId("");setShiftId("");return;}
       setOrganization(data.organization);setLocationId(data.locationId);setRegisterId(data.registerId);
       setLocationOptions(data.locations);setRegisterOptions(data.registers);
-      setLocationName(data.locationName);setRegisterName(data.registerName);setShiftId(data.shiftId);setOpeningFloat(String(fromMinor(data.openingFloatMinor,data.organization.currency)));setLiveProducts(data.products);
+      setRegisterName(data.registerName);setShiftId(data.shiftId);setOpeningFloat(String(fromMinor(data.openingFloatMinor,data.organization.currency)));setLiveProducts(data.products);
     }).catch(error=>{if(alive)setWorkspaceError(error?.message ?? "Could not load POS workspace.");})
       .finally(()=>{if(alive)setWorkspaceLoading(false);});
     return ()=>{alive=false;};

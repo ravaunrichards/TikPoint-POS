@@ -23,15 +23,16 @@ The following migrations have been applied to the shared TIKORA `main` branch:
 | `tikpoint_pos_operations` | `20261229095714` |
 | `tikpoint_pos_purchasing_returns` | `20261229095718` |
 | `tikpoint_pos_cash_refund_drawer_reconciliation` | `20261229095836` |
+| `tikpoint_pos_invoices` | `20261229101147` |
 
-All POS tables use the `pos_*` namespace. The live schema check found no previous POS tables before installation. All 20 POS tables now have RLS enabled and policies; anonymous table SELECT is not granted. POS RPCs deny anonymous execution; provider-finalization RPCs are restricted to `service_role`.
+All POS tables use the `pos_*` namespace. The live schema check found no previous POS tables before installation. The original 20 POS tables have RLS enabled and policies; the three invoice tables also have RLS enabled. Anonymous table SELECT is not granted on invoice tables. The invoice issuance RPC denies anonymous execution, uses a fixed search path, and is executable by authenticated users only after organization-role validation. Provider-finalization RPCs remain restricted to `service_role`.
 
 ## Verification performed
 
-A transaction-scoped live smoke test ran as an authenticated role against the shared `main` database. It exercised organization bootstrap, product creation, register opening, cash checkout, idempotent replay, supplier creation, purchase-order creation, partial receiving, a cash return/restock, and register cash reconciliation. The transaction was rolled back and a follow-up query confirmed no smoke-test organization remained.
+A transaction-scoped live smoke test ran as an authenticated role against the shared `main` database. It exercised organization bootstrap, product creation, register opening, cash checkout, idempotent replay, supplier creation, purchase-order creation, partial receiving, a cash return/restock, and register cash reconciliation. The transaction was rolled back and a follow-up query confirmed no smoke-test organization remained. After invoice migration 007, a second transaction-scoped live smoke test created a cash sale, issued an invoice, verified its immutable line snapshot and idempotent retry, then rolled back. A follow-up query confirmed zero smoke-test organizations or invoices remained.
 
 GitHub Actions separately runs the same ordered SQL migrations against PostgreSQL 16 and checks RLS, checkout, idempotency, tender lifecycle, purchasing, returns, and the production frontend build.
 
 ## Operational constraints
 
-Card/wallet processing and electronic refunds must remain disabled until signed provider-webhook handlers and provider credentials are configured. Offline writes are blocked; there is no durable offline queue yet. Tax/GCT, invoice issuance, staff administration, advanced reports, multiple location/register selection, and backup/restore validation are not represented as completed.
+Card/wallet processing and electronic refunds must remain disabled until signed provider-webhook handlers and provider credentials are configured. Offline writes are blocked; there is no durable offline queue yet. Invoice issuance is now implemented in migration 007 and verified on the shared `main` database. Tax/GCT, staff administration, advanced reports, multiple location/register selection, and backup/restore validation remain incomplete.

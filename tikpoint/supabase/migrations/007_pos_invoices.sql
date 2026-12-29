@@ -70,6 +70,7 @@ begin
   if not public.pos_has_role(p_organization_id,array['owner','admin','manager','cashier']) then
     raise exception 'Not authorized to issue invoices';
   end if;
+  perform pg_advisory_xact_lock(hashtextextended(p_organization_id::text||':invoice:'||p_sale_id::text,0));
   select * into v_existing from public.pos_invoices
     where organization_id=p_organization_id and sale_id=p_sale_id;
   if found then

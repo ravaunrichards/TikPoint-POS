@@ -87,3 +87,21 @@ test("purchasing and returns operations use trusted role-gated functions", async
   assert.match(sql, /v_cash_shift_id/i);
   assert.match(sql, /grant execute on function public\.pos_finalize_refund[^;]*service_role/i);
 });
+
+
+test("invoice issuance is immutable, tenant-scoped and limited to paid sales", async () => {
+  const sql = await read("../supabase/migrations/007_pos_invoices.sql");
+  assert.match(sql, /alter table public\.pos_invoices enable row level security/i);
+  assert.match(sql, /public\.pos_is_member\(organization_id\)/i);
+  assert.match(sql, /v_sale\.status <> 'paid'/i);
+  assert.match(sql, /unique \(organization_id,sale_id\)/i);
+  assert.match(sql, /pos_issue_invoice/i);
+  assert.match(sql, /revoke all on function public\.pos_issue_invoice\(uuid,uuid\) from public,anon/i);
+  assert.match(sql, /grant execute on function public\.pos_issue_invoice\(uuid,uuid\) to authenticated/i);
+  assert.match(sql, /invoice\.issued/i);
+});
+test("paid orders expose the trusted invoice issuance action", async () => {
+  const app = await read("../src/App.tsx");
+  assert.match(app, /pos_issue_invoice/i);
+  assert.match(app, /Issue invoice/i);
+});

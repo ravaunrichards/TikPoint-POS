@@ -34,10 +34,10 @@ begin
     raise exception 'Not authorized to operate this register';
   end if;
   if p_idempotency_key is null then raise exception 'Idempotency key required'; end if;
-  if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) not between 1 and 100 then
+  if p_items is null or jsonb_typeof(p_items) is distinct from 'array' or jsonb_array_length(p_items) not between 1 and 100 then
     raise exception 'Sale must contain between 1 and 100 distinct items';
   end if;
-  if p_payment_method not in ('cash','card','wallet','gift_card','other') then
+  if p_payment_method is null or p_payment_method not in ('cash','card','wallet','gift_card','other') then
     raise exception 'Unsupported payment method';
   end if;
   if exists (
@@ -45,6 +45,7 @@ begin
     group by item->>'product_id' having count(*) > 1
   ) then raise exception 'Duplicate product lines are not allowed'; end if;
 
+  perform pg_advisory_xact_lock(hashtextextended(p_organization_id::text||':'||p_idempotency_key::text,0));
   select * into v_existing from public.pos_sales
     where organization_id=p_organization_id and idempotency_key=p_idempotency_key;
   if found then
@@ -68,7 +69,7 @@ begin
   end if;
 
   -- Lock all tracked inventory rows before committing any sale data.
-  for v_item in select value from jsonb_array_elements(p_items)
+  for v_item in select value from jsonb_array_elements(p_items) order by value->>'product_id'
   loop
     if coalesce(v_item->>'product_id','') = '' or coalesce(v_item->>'quantity','') = '' then
       raise exception 'Each sale line requires product_id and quantity';
@@ -91,11 +92,13 @@ begin
       if not found then raise exception 'Inventory record missing for product %',v_product.sku; end if;
       if v_on_hand < v_qty then raise exception 'Insufficient stock for product %',v_product.sku; end if;
     end if;
+    if round(v_product.unit_price_minor*v_qty) > 9000000000000000 then raise exception 'Sale line exceeds supported limit'; end if;
     v_line_total := round(v_product.unit_price_minor*v_qty)::bigint;
     v_subtotal := v_subtotal + v_line_total;
     if v_subtotal > 9000000000000000 then raise exception 'Sale total exceeds supported limit'; end if;
   end loop;
 
+  if v_subtotal <= 0 then raise exception 'Sale total must be greater than zero'; end if;
   v_sale_status := case when p_payment_method='cash' then 'paid' else 'pending_payment' end;
   v_tender_status := case when p_payment_method='cash' then 'captured' else 'pending' end;
   v_receipt := 'TP-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,12));

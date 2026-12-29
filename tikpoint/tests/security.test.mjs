@@ -7,6 +7,8 @@ test("tenant tables are included in the RLS enablement block", async () => {
   const sql = await read("../supabase/migrations/001_tikpoint_core.sql");
   assert.match(sql, /foreach t in array array\[/i);
   assert.match(sql, /enable row level security/i);
+  assert.match(sql, /revoke all on function public\.pos_is_member\(uuid\),public\.pos_has_role\(uuid,text\[\]\) from public,anon/i);
+  assert.match(sql, /grant execute on function public\.pos_is_member\(uuid\),public\.pos_has_role\(uuid,text\[\]\) to authenticated/i);
   for (const table of ["pos_organizations","pos_memberships","pos_locations","pos_registers","pos_products","pos_inventory","pos_customers","pos_sales","pos_sale_items","pos_tenders","pos_stock_movements","pos_audit_events"]) {
     assert.ok(sql.includes("'" + table + "'"), table + " missing from RLS table list");
   }

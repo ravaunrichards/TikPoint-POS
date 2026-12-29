@@ -161,8 +161,9 @@ begin
 end $test$;
 
 do $test$
-declare v_sale uuid; v_sale_item uuid; v_result jsonb; v_qty numeric;
+declare v_sale uuid; v_sale_item uuid; v_result jsonb; v_qty numeric; v_shift uuid; v_count integer;
 begin
+  v_shift:=(public.pos_open_register_shift('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','cccccccc-cccc-4ccc-8ccc-cccccccccccc',1000)->>'shift_id')::uuid;
   select id into v_sale from public.pos_sales where idempotency_key='99999999-9999-4999-8999-999999999991';
   select id into v_sale_item from public.pos_sale_items where sale_id=v_sale;
   v_result:=public.pos_process_return(
@@ -174,6 +175,12 @@ begin
   end if;
   select quantity_on_hand into v_qty from public.pos_inventory where product_id='dddddddd-dddd-4ddd-8ddd-dddddddddddd';
   if v_qty<>9 then raise exception 'Returned stock was not restocked'; end if;
+  select count(*) into v_count from public.pos_cash_movements where shift_id=v_shift and movement_type='cash_out' and amount_minor=1000;
+  if v_count<>1 then raise exception 'Cash refund was not recorded as a drawer cash-out movement'; end if;
+  v_result:=public.pos_close_register_shift(v_shift,0);
+  if (v_result->>'expected_cash_minor')::bigint<>0 or (v_result->>'difference_minor')::bigint<>0 then
+    raise exception 'Cash refund drawer reconciliation mismatch: %',v_result;
+  end if;
   begin
     perform public.pos_process_return(
       'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',v_sale,'Excess return','cash',

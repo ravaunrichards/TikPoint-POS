@@ -30,6 +30,8 @@ declare
   v_qty numeric;
   v_count integer;
   v_shift uuid;
+  v_invoice jsonb;
+  v_invoice_replay jsonb;
 begin
   v_shift := (public.pos_open_register_shift('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','cccccccc-cccc-4ccc-8ccc-cccccccccccc',5000)->>'shift_id')::uuid;
   perform public.pos_record_cash_movement(v_shift,'cash_in',500,'Cash float addition');
@@ -60,6 +62,15 @@ begin
   select count(*) into v_count from public.pos_sales
    where idempotency_key='99999999-9999-4999-8999-999999999991';
   if v_count <> 1 then raise exception 'Duplicate sale created for idempotency key'; end if;
+
+  v_invoice := public.pos_issue_invoice('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',(v_result->>'sale_id')::uuid);
+  if coalesce(v_invoice->>'invoice_number','') = '' or v_invoice->>'replayed' <> 'false' then
+    raise exception 'Paid sale invoice was not issued: %',v_invoice;
+  end if;
+  v_invoice_replay := public.pos_issue_invoice('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',(v_result->>'sale_id')::uuid);
+  if v_invoice_replay->>'invoice_id' <> v_invoice->>'invoice_id' or v_invoice_replay->>'replayed' <> 'true' then
+    raise exception 'Invoice issuance retry was not idempotent: %',v_invoice_replay;
+  end if;
 
   v_result := public.pos_commit_sale(
     'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',

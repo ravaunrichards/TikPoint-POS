@@ -69,7 +69,6 @@ export default function App() {
   const [organizationName,setOrganizationName] = useState("");
   const [organizationCurrency,setOrganizationCurrency] = useState("JMD");
   const [workspaceError,setWorkspaceError] = useState("");
-  const [saleReceipt,setSaleReceipt] = useState("");
 
   const [query,setQuery] = useState("");
   const [cart,setCart] = useState<CartLine[]>([]);
@@ -156,7 +155,7 @@ export default function App() {
       p_payment_method:"cash",p_idempotency_key:crypto.randomUUID()
     });
     if(error){setNotice(error.message);return;}
-    setSaleReceipt(data?.receipt_number ?? "");setCart([]);
+    setCart([]);
     setNotice(`Cash sale ${data?.receipt_number ?? ""} recorded successfully.`);
     setWorkspaceReload(value=>value+1);
   };

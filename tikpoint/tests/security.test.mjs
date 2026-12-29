@@ -96,6 +96,7 @@ test("invoice issuance is immutable, tenant-scoped and limited to paid sales", a
   assert.match(sql, /v_sale\.status <> 'paid'/i);
   assert.match(sql, /unique \(organization_id,sale_id\)/i);
   assert.match(sql, /pos_issue_invoice/i);
+  assert.match(sql, /pg_advisory_xact_lock/i);
   assert.match(sql, /revoke all on function public\.pos_issue_invoice\(uuid,uuid\) from public,anon/i);
   assert.match(sql, /grant execute on function public\.pos_issue_invoice\(uuid,uuid\) to authenticated/i);
   assert.match(sql, /invoice\.issued/i);

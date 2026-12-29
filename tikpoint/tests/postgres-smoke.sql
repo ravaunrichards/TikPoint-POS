@@ -310,3 +310,71 @@ begin
   if v_org_count <> 1 then raise exception 'New owner cannot see exactly their own organization'; end if;
 end $test$;
 reset role;
+
+
+-- Configurable tax is zero until explicitly configured; configured tax is snapshotted,
+-- carried into invoices, and proportionally refunded using original sale-line tax.
+set role authenticated;
+select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
+do $tax_test$
+declare
+  v_shift uuid; v_sale jsonb; v_sale_id uuid; v_line uuid; v_return jsonb;
+  v_invoice jsonb; v_tax bigint; v_total bigint; v_refund bigint; v_cash bigint;
+begin
+  v_shift:=(public.pos_open_register_shift('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','cccccccc-cccc-4ccc-8ccc-cccccccccccc',10000)->>'shift_id')::uuid;
+  perform public.pos_update_tax_settings('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',true,'Test Tax',1500,'exclusive');
+  v_sale:=public.pos_commit_sale_with_tax(
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+    '[{"product_id":"dddddddd-dddd-4ddd-8ddd-dddddddddddd","quantity":3}]'::jsonb,'cash',
+    '99999999-9999-4999-8999-999999999901'
+  );
+  v_sale_id:=(v_sale->>'sale_id')::uuid;
+  if (v_sale->>'tax_minor')::bigint<>450 or (v_sale->>'total_minor')::bigint<>3450 then
+    raise exception 'Exclusive tax calculation mismatch: %',v_sale;
+  end if;
+  select tax_minor into v_tax from public.pos_sale_items where sale_id=v_sale_id;
+  if v_tax<>450 then raise exception 'Sale line tax snapshot mismatch'; end if;
+  v_invoice:=public.pos_issue_invoice('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',v_sale_id);
+  if not exists(select 1 from public.pos_invoices where id=(v_invoice->>'invoice_id')::uuid and tax_rate_bps_snapshot=1500 and tax_label_snapshot='Test Tax' and tax_mode_snapshot='exclusive' and tax_minor=450) then
+    raise exception 'Invoice header did not preserve tax settings';
+  end if;
+  if not exists(select 1 from public.pos_invoice_items where invoice_id=(v_invoice->>'invoice_id')::uuid and tax_minor=450) then
+    raise exception 'Invoice line did not preserve tax';
+  end if;
+  select id into v_line from public.pos_sale_items where sale_id=v_sale_id;
+  v_return:=public.pos_process_return_with_tax('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',v_sale_id,'Tax partial return one','cash',
+    jsonb_build_array(jsonb_build_object('sale_item_id',v_line,'quantity',1,'restock',true)));
+  if (v_return->>'tax_refund_minor')::bigint<>150 or (v_return->>'refund_total_minor')::bigint<>1150 then
+    raise exception 'First proportional tax refund mismatch: %',v_return;
+  end if;
+  v_return:=public.pos_process_return_with_tax('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',v_sale_id,'Tax partial return remainder','cash',
+    jsonb_build_array(jsonb_build_object('sale_item_id',v_line,'quantity',2,'restock',true)));
+  if (v_return->>'tax_refund_minor')::bigint<>300 or (v_return->>'refund_total_minor')::bigint<>2300 then
+    raise exception 'Final proportional tax refund mismatch: %',v_return;
+  end if;
+  select coalesce(sum(amount_minor),0) into v_refund from public.pos_refunds where return_id in
+    (select id from public.pos_returns where sale_id=v_sale_id) and status='processed';
+  if v_refund<>3450 then raise exception 'Processed refunds do not equal tax-inclusive sale total: %',v_refund; end if;
+  select coalesce(sum(amount_minor),0) into v_cash from public.pos_cash_movements where shift_id=v_shift and movement_type='cash_out';
+  if v_cash<>3450 then raise exception 'Cash drawer did not record tax-inclusive refunds: %',v_cash; end if;
+  if (select status from public.pos_sales where id=v_sale_id)<>'refunded' then raise exception 'Fully refunded taxed sale status was not updated'; end if;
+
+  perform public.pos_update_tax_settings('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',true,'Test Inclusive Tax',1500,'inclusive');
+  v_sale:=public.pos_commit_sale_with_tax(
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+    '[{"product_id":"eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee","quantity":1}]'::jsonb,'cash',
+    '99999999-9999-4999-8999-999999999902'
+  );
+  if (v_sale->>'tax_minor')::bigint<>326 or (v_sale->>'total_minor')::bigint<>2500 then
+    raise exception 'Inclusive tax calculation mismatch: %',v_sale;
+  end if;
+  v_invoice:=public.pos_issue_invoice('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',(v_sale->>'sale_id')::uuid);
+  if not exists(select 1 from public.pos_invoices where id=(v_invoice->>'invoice_id')::uuid and tax_rate_bps_snapshot=1500 and tax_mode_snapshot='inclusive' and tax_label_snapshot='Test Inclusive Tax') then
+    raise exception 'Inclusive invoice tax treatment was not snapshotted';
+  end if;
+  v_return:=public.pos_close_register_shift(v_shift,12500);
+  if (v_return->>'expected_cash_minor')::bigint<>12500 or (v_return->>'difference_minor')::bigint<>0 then
+    raise exception 'Tax-inclusive sales and refunds did not reconcile the drawer: %',v_return;
+  end if;
+end $tax_test$;
+reset role;

@@ -116,5 +116,5 @@ test("workspace supports selecting active locations and registers", async () => 
   assert.match(app, /preferredRegisterId/);
   assert.match(app, /setLocationId\(e\.target\.value\)/);
   assert.match(app, /setShiftId\(""\)/);
-  assert.match(app, /!workspaceLoading/);
+  assert.match(app, /className="charge-button"[^>]*workspaceLoading/);
 });

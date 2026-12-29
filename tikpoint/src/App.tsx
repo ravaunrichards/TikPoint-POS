@@ -15,7 +15,7 @@ const products: Product[] = [
   { id:"p7",name:"Leather Wallet",sku:"ACC-012",category:"Accessories",price:3950,stock:12,color:"#f3e8d7",mark:"W" },
   { id:"p8",name:"Smart Watch",sku:"ELC-033",category:"Electronics",price:12400,stock:6,color:"#e3e7f3",mark:"W" },
 ];
-const currencyDigits = (currency:string) => new Intl.NumberFormat("en", { style:"currency", currency }).resolvedOptions().maximumFractionDigits;
+const currencyDigits = (currency:string):number => Number(new Intl.NumberFormat("en", { style:"currency", currency }).resolvedOptions().maximumFractionDigits ?? 2);
 const money = (value:number,currency="JMD") => new Intl.NumberFormat("en-JM",{style:"currency",currency}).format(value);
 const fromMinor = (value:number,currency:string) => value / Math.pow(10,currencyDigits(currency));
 

@@ -232,6 +232,33 @@ export default function App() {
     if(error){setNotice(error.message);return;}
     setAdjustProductId("");setAdjustForm({delta:"",reason:""});setNotice("Inventory adjustment recorded in the stock ledger.");setWorkspaceReload(value=>value+1);
   };
+  const createPurchaseOrder = async () => {
+    if(!supabase||!organization||!locationId||!isOnline)return;
+    setOperationBusy(true);
+    const {error}=await supabase.rpc("pos_create_purchase_order",{
+      p_organization_id:organization.id,p_location_id:locationId,p_supplier_id:purchaseForm.supplierId,p_currency:currency,
+      p_items:[{product_id:purchaseForm.productId,quantity:Number(purchaseForm.quantity),unit_cost_minor:Math.round(Number(purchaseForm.unitCost)*Math.pow(10,currencyDigits(currency)))}]
+    });
+    setOperationBusy(false);
+    if(error){setNotice(error.message);return;}
+    setShowPurchaseForm(false);setPurchaseForm({supplierId:"",productId:"",quantity:"1",unitCost:"0"});setNotice("Purchase order created.");setWorkspaceReload(value=>value+1);
+  };
+  const openReceive = async (poId:string) => {
+    if(!supabase||!organization)return;
+    const {data,error}=await supabase.from("pos_purchase_order_items").select("id,product_id,quantity_ordered,quantity_received").eq("organization_id",organization.id).eq("purchase_order_id",poId);
+    if(error){setNotice(error.message);return;}
+    const lines=(data??[]).map((row:any)=>({id:row.id,sku:catalogProducts.find(p=>p.id===row.product_id)?.sku??row.product_id.slice(0,8),quantity_ordered:Number(row.quantity_ordered),quantity_received:Number(row.quantity_received)})).filter(row=>row.quantity_ordered>row.quantity_received);
+    if(!lines.length){setNotice("No outstanding quantities remain on this order.");return;}
+    setReceivePoId(poId);setReceiveLines(lines);setReceiveLineId(lines[0].id);setReceiveQuantity(String(lines[0].quantity_ordered-lines[0].quantity_received));
+  };
+  const receivePurchaseOrder = async () => {
+    if(!supabase||!organization||!isOnline)return;
+    setOperationBusy(true);
+    const {error}=await supabase.rpc("pos_receive_purchase_order",{p_organization_id:organization.id,p_purchase_order_id:receivePoId,p_receipts:[{purchase_order_item_id:receiveLineId,quantity:Number(receiveQuantity)}]});
+    setOperationBusy(false);
+    if(error){setNotice(error.message);return;}
+    setReceivePoId("");setReceiveLines([]);setNotice("Purchase receipt recorded and stock updated.");setWorkspaceReload(value=>value+1);
+  };
   const createCustomer = async () => {
     if(!supabase || !organization) return;
     setOperationBusy(true);

@@ -45,7 +45,7 @@ async function fetchWorkspaceData() {
   const palette:Record<string,string> = {Apparel:"#e8e4ff",Footwear:"#e0f0e9",Accessories:"#f7eadc",Electronics:"#e3edf8",Home:"#f6e4eb"};
   const mapped:Product[] = (productsResult.data ?? []).map((p:any)=>({
     id:p.id,name:p.name,sku:p.sku,barcode:p.barcode ?? "",category:p.category ?? "Other",
-    price:fromMinor(Number(p.unit_price_minor),p.currency),currency:p.currency,stock:stock.get(p.id) ?? 0,onHand:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_on_hand ?? 0),reserved:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_reserved ?? 0),onHand:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_on_hand ?? 0),reserved:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_reserved ?? 0),
+    price:fromMinor(Number(p.unit_price_minor),p.currency),currency:p.currency,stock:stock.get(p.id) ?? 0,onHand:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_on_hand ?? 0),reserved:Number((inventoryResult.data ?? []).find((row:any)=>row.product_id===p.id)?.quantity_reserved ?? 0),
     trackInventory:p.track_inventory,color:palette[p.category ?? ""] ?? "#e8edf0",mark:(p.name ?? "P").slice(0,1).toUpperCase()
   }));
   return {organization:{id:orgResult.data.id,name:orgResult.data.name,currency:orgResult.data.base_currency},locationId:locationResult.data.id,locationName:locationResult.data.name,registerId:registerResult.data.id,registerName:registerResult.data.name,shiftId:shiftResult.data?.id ?? "",openingFloatMinor:Number(shiftResult.data?.opening_float_minor ?? 0),products:mapped};
@@ -111,7 +111,7 @@ export default function App() {
     setWorkspaceLoading(true);setWorkspaceError("");
     fetchWorkspaceData().then(data=>{
       if(!alive)return;
-      if(!data){setOrganization(null);setLiveProducts([]);setLocationId("");setRegisterId("");return;}
+      if(!data){setOrganization(null);setLiveProducts([]);setLocationId("");setRegisterId("");setShiftId("");return;}
       setOrganization(data.organization);setLocationId(data.locationId);setRegisterId(data.registerId);
       setLocationName(data.locationName);setRegisterName(data.registerName);setShiftId(data.shiftId);setOpeningFloat(String(fromMinor(data.openingFloatMinor,data.organization.currency)));setLiveProducts(data.products);
     }).catch(error=>{if(alive)setWorkspaceError(error?.message ?? "Could not load POS workspace.");})

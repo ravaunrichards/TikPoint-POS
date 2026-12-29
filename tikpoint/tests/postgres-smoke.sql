@@ -70,8 +70,20 @@ begin
   end if;
   select quantity_on_hand into v_qty from public.pos_inventory
    where product_id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
-  if v_qty <> 4 then raise exception 'Card sale inventory reservation did not update'; end if;
+  if v_qty <> 5 then raise exception 'Pending card tender incorrectly reduced on-hand stock'; end if;
+  select quantity_reserved into v_qty from public.pos_inventory
+   where product_id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+  if v_qty <> 1 then raise exception 'Pending card tender did not reserve stock'; end if;
 
+  -- Browser can create a pending tender but cannot finalize provider events.
+  begin
+    perform public.pos_finalize_tender(
+      (v_result->>'sale_id')::uuid,'provider-event-browser','provider-ref-browser',true
+    );
+    raise exception 'Authenticated browser role unexpectedly finalized provider payment';
+  exception when insufficient_privilege then
+    null;
+  end;
   begin
     insert into public.pos_sales(organization_id,location_id,register_id,cashier_user_id,receipt_number,currency,idempotency_key)
     values('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','cccccccc-cccc-4ccc-8ccc-cccccccccccc','22222222-2222-4222-8222-222222222222','FORBIDDEN','JMD','99999999-9999-4999-8999-999999999993');
@@ -81,6 +93,50 @@ begin
   end;
 end $$;
 
+
+reset role;
+set role service_role;
+do $$
+declare v_result jsonb; v_replay jsonb; v_qty numeric; v_sale uuid;
+begin
+  select id into v_sale from public.pos_sales
+   where idempotency_key='99999999-9999-4999-8999-999999999992';
+  v_result := public.pos_finalize_tender(v_sale,'provider-event-success','provider-ref-success',true);
+  if v_result->>'status' <> 'paid' or v_result->>'payment_status' <> 'captured' then
+    raise exception 'Verified provider success did not finalize sale: %',v_result;
+  end if;
+  v_replay := public.pos_finalize_tender(v_sale,'provider-event-success','provider-ref-success',true);
+  if v_replay->>'replayed' <> 'true' then raise exception 'Provider webhook replay was not idempotent'; end if;
+  select quantity_on_hand into v_qty from public.pos_inventory
+   where product_id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+  if v_qty <> 4 then raise exception 'Captured card sale did not deduct stock'; end if;
+  select quantity_reserved into v_qty from public.pos_inventory
+   where product_id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+  if v_qty <> 0 then raise exception 'Captured card sale left stock reserved'; end if;
+
+  v_result := public.pos_commit_sale(
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+    'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+    '[{"product_id":"eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee","quantity":1}]'::jsonb,
+    'card',
+    '99999999-9999-4999-8999-999999999995'
+  );
+  v_sale := (v_result->>'sale_id')::uuid;
+  perform public.pos_finalize_tender(v_sale,'provider-event-failed','provider-ref-failed',false);
+  if (select status from public.pos_sales where id=v_sale) <> 'voided' then
+    raise exception 'Failed payment did not void pending sale';
+  end if;
+  select quantity_reserved into v_qty from public.pos_inventory
+   where product_id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+  if v_qty <> 0 then raise exception 'Failed payment did not release reserved stock'; end if;
+  select quantity_on_hand into v_qty from public.pos_inventory
+   where product_id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+  if v_qty <> 4 then raise exception 'Failed payment incorrectly deducted on-hand stock'; end if;
+end $$;
+reset role;
+
+set role authenticated;
 select set_config('request.jwt.claim.sub','33333333-3333-4333-8333-333333333333',false);
 do $$
 declare v_denied boolean := false; v_visible integer;

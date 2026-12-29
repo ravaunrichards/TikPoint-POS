@@ -95,6 +95,16 @@ export default function App() {
   const [customerForm,setCustomerForm] = useState({name:"",email:"",phone:""});
   const [showSupplierForm,setShowSupplierForm] = useState(false);
   const [supplierForm,setSupplierForm] = useState({name:"",contact:"",email:"",phone:"",tax:""});
+  const [showPurchaseForm,setShowPurchaseForm] = useState(false);
+  const [purchaseForm,setPurchaseForm] = useState({supplierId:"",productId:"",quantity:"1",unitCost:"0"});
+  const [receivePoId,setReceivePoId] = useState("");
+  const [receiveLines,setReceiveLines] = useState<{id:string;sku:string;quantity_ordered:number;quantity_received:number}[]>([]);
+  const [receiveLineId,setReceiveLineId] = useState("");
+  const [receiveQuantity,setReceiveQuantity] = useState("1");
+  const [showReturnForm,setShowReturnForm] = useState(false);
+  const [returnSaleId,setReturnSaleId] = useState("");
+  const [returnItems,setReturnItems] = useState<{id:string;name:string;quantity:number;unitPrice:number}[]>([]);
+  const [returnForm,setReturnForm] = useState({saleItemId:"",quantity:"1",method:"cash",reason:"",restock:true});
 
   const [query,setQuery] = useState("");
   const [cart,setCart] = useState<CartLine[]>([]);

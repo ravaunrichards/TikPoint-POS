@@ -20,4 +20,5 @@ test("database foundation includes RLS and stock movement ledger", async () => {
   assert.match(sql, /stock_movements/i);
   assert.match(sql, /auth.uid()/i);
 });
-\ntest("reports include bounded period filters, gross paid totals and CSV export", async () => { const app = await read("../src/App.tsx"); assert.match(app,/Last 7 days/); assert.match(app,/Last 30 days/); assert.match(app,/Last 90 days/); assert.match(app,/Export CSV/); assert.match(app,/Gross paid-sale value/); assert.match(app,/subtotal_minor,tax_minor,discount_minor,total_minor/); });\n
+
+test("reports include bounded period filters, gross paid totals and CSV export", async () => { const app = await read("../src/App.tsx"); assert.match(app,/Last 7 days/); assert.match(app,/Last 30 days/); assert.match(app,/Last 90 days/); assert.match(app,/Export CSV/); assert.match(app,/Gross paid-sale value/); assert.match(app,/subtotal_minor,tax_minor,discount_minor,total_minor/); });

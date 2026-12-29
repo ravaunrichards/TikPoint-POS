@@ -16,3 +16,6 @@
 .restock-choice{display:flex;align-items:center;gap:8px;margin-top:14px;color:#5e6973;font-size:10px}.restock-choice input{accent-color:#8ba94b}
 
 .customer-picker{display:flex;align-items:center;gap:8px;border:1px solid #e4e8eb;border-radius:7px;padding:0 9px;height:39px;color:#87919a}.customer-picker select{flex:1;min-width:0;border:0;background:transparent;outline:0;color:#68727c;font:10px 'DM Sans'}.customer-picker button{border:0;background:none;color:#718b48;font-size:17px;cursor:pointer}
+
+.print-link{border:0;background:#edf4dd;color:#526b32;border-radius:6px;padding:6px 9px;font:700 9px 'DM Sans';cursor:pointer}.receipt-print{display:none}
+@media print{@page{size:80mm auto;margin:5mm}body *{visibility:hidden!important}.receipt-print,.receipt-print *{visibility:visible!important}.receipt-print{display:block!important;position:absolute;left:0;top:0;width:70mm;padding:2mm;color:#111;background:#fff;font:10px monospace}.receipt-brand{text-align:center;font:bold 19px monospace;margin-bottom:8px}.receipt-print>p{text-align:center;margin:4px 0}.receipt-print hr{border:0;border-top:1px dashed #555;margin:10px 0}.receipt-line,.receipt-total{display:flex;justify-content:space-between;gap:5px;margin:7px 0}.receipt-total{font-size:13px;font-weight:bold}.receipt-thanks{margin-top:16px!important}}

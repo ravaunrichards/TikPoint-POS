@@ -136,6 +136,41 @@ begin
    where product_id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
   if v_qty <> 4 then raise exception 'Failed payment incorrectly deducted on-hand stock'; end if;
 end $$;
+
+select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
+do $$
+declare v_result jsonb; v_product uuid; v_qty numeric;
+begin
+  v_result:=public.pos_create_product(
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+    'SKU-NEW','123456789012','Inventory test item','Accessories',750,'JMD',5
+  );
+  v_product:=(v_result->>'product_id')::uuid;
+  perform public.pos_adjust_inventory('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',v_product,2,'Received opening stock');
+  perform public.pos_adjust_inventory('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',v_product,-1,'Correct count');
+  select quantity_on_hand into v_qty from public.pos_inventory where product_id=v_product;
+  if v_qty<>6 then raise exception 'Inventory adjustment ledger produced incorrect stock: %',v_qty; end if;
+  begin
+    perform public.pos_adjust_inventory('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',v_product,-10,'Invalid negative stock test');
+    raise exception 'Negative inventory adjustment unexpectedly succeeded';
+  exception when raise_exception then
+    if sqlerrm='Negative inventory adjustment unexpectedly succeeded' then raise; end if;
+  end;
+  select quantity_on_hand into v_qty from public.pos_inventory where product_id=v_product;
+  if v_qty<>6 then raise exception 'Rejected adjustment changed stock'; end if;
+end $$;
+
+select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
+do $$
+declare v_denied boolean:=false;
+begin
+  begin
+    perform public.pos_create_product('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','CASHIER-SKU',null,'Forbidden product','Other',100,'JMD',0);
+  exception when raise_exception then v_denied:=true;
+  end;
+  if not v_denied then raise exception 'Cashier unexpectedly created a product'; end if;
+end $$;
 reset role;
 
 set role authenticated;
